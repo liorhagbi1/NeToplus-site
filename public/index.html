@@ -1,0 +1,687 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeTo+ | תבניות פיננסיות מותאמות, סימולטור ומחולל תוכנית חיסכון מאשראי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --bg-obsidian: #070a10;
+  --bg-card: rgba(17, 25, 42, 0.78);
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-gold: rgba(212, 175, 55, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --gold: #d4af37;
+  --gold-bright: #f3d268;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --rose: #fb7185;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-lux: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.11), transparent 36%),
+              radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 34%),
+              var(--bg-obsidian);
+  color: var(--text-primary);
+  line-height: 1.65;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+a { color: inherit; text-decoration: none; }
+.container { width: min(1180px, 92%); margin: 0 auto; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
+  background: rgba(7, 10, 16, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #070a10;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+}
+
+.brand-logo span.plus { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: #080b12;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25);
+}
+
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(212, 175, 55, 0.38); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-gold); }
+
+.btn-emerald {
+  background: linear-gradient(135deg, #34d399, var(--emerald));
+  color: #04130d;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.24);
+}
+
+.btn-emerald:hover { transform: translateY(-2px); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lux);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(212, 175, 55, 0.11);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: var(--gold-bright);
+}
+
+.section { padding: 72px 0; }
+.section-header { text-align: center; max-width: 700px; margin: 0 auto 44px; }
+.section-header h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 12px 0; }
+.section-header p { color: var(--text-secondary); font-size: 1.04rem; }
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 34px 0;
+  margin-top: 40px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 820px) { .nav-links { display: none; } }
+
+    .hero { padding: 64px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .hero h1 { font-size: clamp(2.15rem, 4.3vw, 3.45rem); line-height: 1.15; font-weight: 900; letter-spacing: -0.025em; margin: 16px 0; }
+    .hero h1 .accent { background: linear-gradient(135deg, var(--gold-bright), var(--gold), #fef08a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p.lead { font-size: 1.12rem; color: var(--text-secondary); max-width: 590px; margin-bottom: 24px; }
+    .profile-switcher { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .profile-chip { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-secondary); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease; }
+    .profile-chip.active, .profile-chip:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212,175,55,0.12); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+
+    .showcase-card { padding: 26px; }
+    .kpi-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    .kpi-box { background: rgba(7, 10, 16, 0.72); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: var(--radius-md); padding: 15px; }
+    .kpi-box .label { font-size: 0.82rem; color: var(--text-secondary); }
+    .kpi-box .val { font-size: 1.42rem; font-weight: 800; margin-top: 4px; }
+    .val-gold { color: var(--gold-bright); }
+    .val-emerald { color: #34d399; }
+
+    .sim-box { padding: 32px; }
+    .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start; }
+    .slider-group { margin-bottom: 20px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; }
+    .slider-val { color: var(--gold-bright); font-weight: 800; font-size: 1.05rem; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); height: 7px; border-radius: 999px; cursor: pointer; }
+    .sim-result-panel { background: rgba(7, 10, 16, 0.78); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 24px; }
+    .result-big { font-size: 2.25rem; font-weight: 900; color: #34d399; margin: 6px 0 4px; }
+
+    .analyzer-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: start; }
+    .form-control-lux { width: 100%; background: rgba(7, 10, 16, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-md); color: var(--text-primary); font-family: inherit; font-size: 0.95rem; padding: 12px 14px; outline: none; }
+    .form-control-lux:focus { border-color: var(--gold); }
+    textarea.form-control-lux { min-height: 185px; resize: vertical; line-height: 1.55; }
+    .upload-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(212, 175, 55, 0.35); font-size: 0.88rem; color: var(--text-secondary); }
+    .plan-item-row { background: rgba(7, 10, 16, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 10px; }
+    .plan-item-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+    .plan-item-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px; }
+    .save-tag { color: #34d399; font-weight: 700; }
+    .leak-card { background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.28); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; font-size: 0.88rem; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .price-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .price-card:hover { transform: translateY(-6px); border-color: var(--border-gold); }
+    .price-card.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(212, 175, 55, 0.10), rgba(17, 25, 42, 0.88)); }
+    .price-amount { font-size: 2.5rem; font-weight: 900; margin: 12px 0 6px; }
+    .price-amount span { font-size: 0.92rem; font-weight: 500; color: var(--text-secondary); }
+    .arch-tag { display: inline-block; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); font-size: 0.82rem; color: var(--gold-bright); margin-bottom: 12px; }
+    .feature-list { list-style: none; margin: 16px 0 24px; display: grid; gap: 10px; color: var(--text-secondary); font-size: 0.92rem; }
+    .feature-list li::before { content: "✦ "; color: var(--gold-bright); font-weight: 700; margin-left: 6px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout, .analyzer-layout, .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-mark">N+</div>
+        <div>Ne<span class="plus">To+</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#simulator">סימולטור הון ותרחישים</a>
+        <a href="#statement-plan">מאתר דליפות מאשראי</a>
+        <a href="#pricing">3 תבניות ייעודיות</a>
+        <a href="/portal.html">פורטל לקוחות</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/portal.html" class="btn btn-ghost">כניסה לפורטל</a>
+        <a href="#pricing" class="btn btn-gold">בחר תבנית</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">✦ Private Financial Architecture • NeTo+</div>
+        <h1>
+          לכל שלב בחיים יש <span class="accent">תבנית פיננסית אחרת</span> — מדויקת עבורך
+        </h1>
+        <p class="lead">
+          בחר פרופיל לדוגמה בלחיצה, בדוק כמה נטו פנוי תייצר בסימולטור, העלה פירוט אשראי כדי לאתר דליפות כסף ולייצא קובץ אקסל שכבר מאוכלס בתנועות שלך.
+        </p>
+
+        <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:8px;">הדגמה חיה לפי פרופיל:</div>
+        <div class="profile-switcher" id="profileSwitcher">
+          <button type="button" class="profile-chip" data-profile="single">רווק/ה — שליטה יומית</button>
+          <button type="button" class="profile-chip active" data-profile="family">משפחה — תכנון 360°</button>
+          <button type="button" class="profile-chip" data-profile="freelancer">עצמאי / עסק — מס ונטו</button>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-gold">השוואת 3 התבניות</a>
+          <a href="#statement-plan" class="btn btn-ghost">נתח פירוט אשראי + ייצוא אקסל</a>
+        </div>
+      </div>
+
+      <div class="card showcase-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.05rem;" id="heroProfileTitle">פרופיל פעיל: משפחה (₪99)</strong>
+          <span class="pill" style="background:var(--emerald-soft); border-color:rgba(16,185,129,0.35); color:#34d399;">סימולציה חיה</span>
+        </div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-box">
+            <div class="label">נטו פנוי חודשי משופר</div>
+            <div class="val val-emerald" id="heroNetVal">₪7,290</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">הון מצטבר ב-12 חודשים</div>
+            <div class="val val-gold" id="heroAnnualVal">₪87,480</div>
+          </div>
+        </div>
+        <div style="background:rgba(7,10,16,0.65); border-radius:var(--radius-md); padding:15px; border:1px solid rgba(255,255,255,0.06); font-size:0.88rem; color:var(--text-secondary);" id="heroProfileDesc">
+          מבנה של 3 לשוניות נפרדות: דשבורד 12 חודשים, הפרדת הוצאות קבועות/משתנות, וחישוב אוטומטי לקרן חירום משפחתית.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIMULATOR + WHAT-IF SCENARIO -->
+  <section id="simulator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">סימולטור הון ותרחישי "מה יקרה אם"</div>
+        <h2>בדוק תוך שניות איך החלטות משפיעות על הנטו שלך</h2>
+        <p>הזז את ההכנסה, ההוצאות, אחוז ההתייעלות או הוסף התחייבות/חיסכון חדש כדי לראות את ההשפעה השנתית.</p>
+      </div>
+
+      <div class="card sim-box">
+        <div class="sim-layout">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>הכנסה חודשית נטו</span>
+                <span class="slider-val" id="simIncomeLabel">₪18,000</span>
+              </div>
+              <input type="range" id="simIncome" min="6000" max="60000" step="500" value="18000" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>הוצאות חודשיות שוטפות</span>
+                <span class="slider-val" id="simExpenseLabel">₪12,600</span>
+              </div>
+              <input type="range" id="simExpense" min="3000" max="50000" step="500" value="12600" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>התייעלות בהוצאות המשתנות (%)</span>
+                <span class="slider-val" id="simOptLabel">15%</span>
+              </div>
+              <input type="range" id="simOpt" min="0" max="40" step="1" value="15" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>תרחיש: הוצאה קבועה חדשה (למשל רכב/הלוואה)</span>
+                <span class="slider-val" style="color:var(--rose);" id="simScenarioLabel">₪0 / חודש</span>
+              </div>
+              <input type="range" id="simScenario" min="0" max="6000" step="250" value="0" />
+            </div>
+          </div>
+
+          <div class="sim-result-panel">
+            <div style="font-size:0.88rem; color:var(--text-secondary);">חיסכון נטו מצטבר לשנה (אחרי תרחיש)</div>
+            <div class="result-big" id="simYearlySavings">₪87,480</div>
+            <div style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:16px;">
+              נטו פנוי חודשי: <strong style="color:var(--gold-bright);" id="simMonthlyNet">₪7,290</strong> | קרן חירום מומלצת (4 חודשים): <strong id="simEmergencyFund">₪50,400</strong>
+            </div>
+            <div style="padding:13px; border-radius:var(--radius-md); background:rgba(255,255,255,0.03); margin-bottom:16px; font-size:0.9rem;">
+              התבנית המומלצת עבורך: <strong id="simRecommendedPlan" style="color:var(--gold-bright);">ניהול משפחתי מתקדם (₪99)</strong>
+            </div>
+            <a id="simCheckoutBtn" href="/checkout.html?plan=family" class="btn btn-gold" style="width:100%;">
+              המשך עם התבנית המומלצת ←
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIT STATEMENT ANALYZER + LEAK DETECTOR + AUTO XLSX -->
+  <section id="statement-plan" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">מאתר דליפות כסף + מחולל קובץ אקסל אישי</div>
+        <h2>העלה פירוט אשראי, גלה איפה הכסף נוזל והורד קובץ מוכן</h2>
+        <p>המערכת מזהה אוטומטית את 3 דליפות הכסף הגדולות שלך, בונה תקציב יעד ומייצרת קובץ <code>.xlsx</code> שכבר מאוכלס בתנועות שלך.</p>
+      </div>
+
+      <div class="analyzer-layout">
+        <div class="card" style="padding:26px;">
+          <div style="display:grid; grid-template-columns:1fr auto; gap:12px; align-items:end; margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-size:0.88rem; color:var(--text-secondary); margin-bottom:6px;">
+                הכנסה חודשית נטו משוערת (₪)
+              </label>
+              <input type="number" id="stmtIncome" class="form-control-lux" value="18000" min="0" />
+            </div>
+            <button type="button" id="loadSampleBtn" class="btn btn-ghost" style="padding:12px 14px; font-size:0.85rem;">
+              טען דוגמת פירוט
+            </button>
+          </div>
+
+          <div class="upload-strip">
+            <span>העלה קובץ CSV / TXT או הדבק שורות מהאשראי:</span>
+            <label class="btn btn-ghost" style="padding:7px 12px; font-size:0.82rem; cursor:pointer;">
+              בחר קובץ
+              <input type="file" id="stmtFileInput" accept=".csv,.txt,.tsv" style="display:none;" />
+            </label>
+          </div>
+
+          <textarea id="stmtText" class="form-control-lux" placeholder="02/11/2026 שופרסל דיל 640.00&#10;05/11/2026 Wolt משלוח 148.50&#10;08/11/2026 פז תחנת דלק 310.00&#10;11/11/2026 Zara קניון 590.00"></textarea>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" id="analyzeStmtBtn" class="btn btn-emerald">
+              נתח דליפות ותוכנית
+            </button>
+            <button type="button" id="exportXlsxBtn" class="btn btn-gold">
+              ייצא קובץ Excel מאוכלס
+            </button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:26px;" id="stmtResultsCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <strong style="font-size:1.1rem;">דוח דליפות ותוכנית חיסכון אישית</strong>
+            <span class="pill" id="stmtRowBadge">ממתין לניתוח</span>
+          </div>
+
+          <div class="kpi-mini-grid" style="margin-top:0;">
+            <div class="kpi-box">
+              <div class="label">סה״כ הוצאות שזוהו</div>
+              <div class="val" id="stmtTotalSpend">₪0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">חיסכון חודשי אפשרי</div>
+              <div class="val val-emerald" id="stmtMonthlySave">₪0</div>
+            </div>
+          </div>
+
+          <div id="stmtLeaksBox"></div>
+          <div id="stmtBreakdownList">
+            <p style="color:var(--text-secondary); font-size:0.94rem;">
+              הדבק שורות מהאשראי או לחץ על <strong>"טען דוגמת פירוט"</strong> כדי לראות את מוקדי הדליפה והורדת קובץ אקסל מותאם.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 DISTINCT TEMPLATES PRICING -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">3 תבניות שונות לחלוטין • NeTo+</div>
+        <h2>כל חבילה בנויה אחרת — בדיוק למבנה הפיננסי שלך</h2>
+        <p>לא עוד קובץ זהה עם שם אחר: לכל מסלול יש מבנה לשוניות, נוסחאות, גרפים וכלים ייעודיים משלו.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Basic: 69 -->
+        <div class="card price-card">
+          <div>
+            <span class="pill">התחלה חכמה • ליחיד</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">תזרים ביתי בסיסי</h3>
+            <div class="price-amount">₪69 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 2 לשוניות — בקרת תקרה חודשית + יומן תנועות</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">ממוקד בשליטה יומית בהוצאות השוטפות וזיהוי מיידי של דליפות תקציב.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>home-basic.xlsx</code> עם טבלת תקרה מול ביצוע</li>
+              <li>התראת <strong>"דליפת תקציב"</strong> אוטומטית באדום בכל חריגה</li>
+              <li>גרף עמודות השוואתי מתעדכן מיומן התנועות</li>
+              <li>גישה לפורטל + מחולל תוכנית חיסכון מאשראי</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=basic" class="btn btn-ghost" style="width:100%;">בחירת בסיסי — ₪69</a>
+        </div>
+
+        <!-- Family: 99 -->
+        <div class="card price-card featured">
+          <div>
+            <span class="pill" style="background:rgba(212,175,55,0.2); border-color:var(--gold);">✦ הכי פופולרי • למשק הבית</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">ניהול משפחתי מתקדם 360°</h3>
+            <div class="price-amount" style="color:var(--gold-bright);">₪99 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 3 לשוניות — דשבורד שנתי + יומן משפחתי + יעדים וקרן חירום</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">ראייה שנתית מלאה ל-12 חודשים עם הפרדה בין הוצאות קבועות למשתנות.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>family-pro.xlsx</code> שנתי עם גרף מגמת חיסכון</li>
+              <li>חישוב אוטומטי של <strong>קרן חירום מומלצת</strong> לפי חודשי ביטחון</li>
+              <li>טאב יעדי משפחה (קרן חירום, חופשה, רכב, חינוך)</li>
+              <li>ייצוא פירוט אשראי ישירות לקובץ אקסל מאוכלס</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=family" class="btn btn-gold" style="width:100%;">בחירת משפחתי — ₪99</a>
+        </div>
+
+        <!-- Freelancer: 129 -->
+        <div class="card price-card">
+          <div>
+            <span class="pill">מקצועי לעסק • עצמאים</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">עצמאי / עסק קטן Pro</h3>
+            <div class="price-amount">₪129 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 3 לשוניות — רווח והפסד + גבייה וחשבוניות + הוצאות מוכרות</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">בנוי לעסקים: חישוב מע״מ, הפרשת מס וביטוח לאומי ונטו אמיתי למשיכה.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>freelancer.xlsx</code> עם התאמה לעוסק פטור / מורשה</li>
+              <li>סכימה אוטומטית רק של חשבוניות שסומנו <strong>"שולם"</strong></li>
+              <li>קיזוז הוצאות מוכרות וחישוב הפרשת מס חודשית</li>
+              <li>מדריך הפעלה מלא + ייצוא אקסל אישי בפורטל</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=freelancer" class="btn btn-ghost" style="width:100%;">בחירת עצמאי — ₪129</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>NeTo+</strong> — תבניות פיננסיות מותאמות, סימולטור ומאתר דליפות מאשראי.</div>
+      <div><a href="/portal.html" style="color:var(--gold-bright);">אזור לקוחות והורדת תבניות</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const fmtILS = (n) => "₪" + Math.round(Number(n) || 0).toLocaleString("he-IL");
+
+    const PROFILES = {
+      single: {
+        title: "פרופיל פעיל: רווק/ה (₪69)",
+        desc: "מבנה של 2 לשוניות: בקרת תקרה חודשית + יומן תנועות אישי עם התראת דליפת תקציב בכל חריגה.",
+        income: 12500,
+        expense: 8400,
+        opt: 18,
+        sample: `01/11/2026 שופרסל אקספרס 420.00
+04/11/2026 Wolt משלוח 145.00
+08/11/2026 פז דלק 290.00
+12/11/2026 Spotify & Apple 79.00
+17/11/2026 Zara 480.00`
+      },
+      family: {
+        title: "פרופיל פעיל: משפחה 360° (₪99)",
+        desc: "מבנה של 3 לשוניות נפרדות: דשבורד 12 חודשים, הפרדת הוצאות קבועות/משתנות, וחישוב אוטומטי לקרן חירום משפחתית.",
+        income: 22500,
+        expense: 15800,
+        opt: 15,
+        sample: `01/11/2026 רמי לוי קנייה שבועית 890.00
+03/11/2026 Wolt משפחתי 210.00
+06/11/2026 חברת החשמל 640.00
+10/11/2026 סופר פארם 320.00
+14/11/2026 דור אלון דלק 410.00
+19/11/2026 קסטרו ילדים 540.00`
+      },
+      freelancer: {
+        title: "פרופיל פעיל: עצמאי / עסק (₪129)",
+        desc: "מבנה של 3 לשוניות עסקיות: רווח והפסד שנתי, מעקב גבייה וחשבוניות, הוצאות מוכרות והפרשת מס וביטוח לאומי.",
+        income: 34000,
+        expense: 14500,
+        opt: 12,
+        sample: `02/11/2026 Google Cloud & ChatGPT 320.00
+05/11/2026 דלק ונסיעות פגישות 520.00
+09/11/2026 מסעדה פגישה עסקית 280.00
+15/11/2026 KSP ציוד משרדי 890.00
+20/11/2026 בזק אינטרנט עסקי 190.00`
+      }
+    };
+
+    const simIncome = document.getElementById("simIncome");
+    const simExpense = document.getElementById("simExpense");
+    const simOpt = document.getElementById("simOpt");
+    const simScenario = document.getElementById("simScenario");
+
+    function updateSimulator() {
+      const inc = Number(simIncome.value);
+      const exp = Number(simExpense.value);
+      const opt = Number(simOpt.value) / 100;
+      const scen = Number(simScenario.value);
+
+      const extraSaved = Math.max(0, exp * opt);
+      const improvedMonthly = inc - exp + extraSaved - scen;
+      const yearlySavings = Math.max(0, improvedMonthly * 12);
+      const emergencyFund = (exp + scen) * 4;
+
+      document.getElementById("simIncomeLabel").textContent = fmtILS(inc);
+      document.getElementById("simExpenseLabel").textContent = fmtILS(exp);
+      document.getElementById("simOptLabel").textContent = Math.round(opt * 100) + "%";
+      document.getElementById("simScenarioLabel").textContent = fmtILS(scen) + " / חודש";
+      document.getElementById("simMonthlyNet").textContent = fmtILS(improvedMonthly);
+      document.getElementById("simYearlySavings").textContent = fmtILS(yearlySavings);
+      document.getElementById("simEmergencyFund").textContent = fmtILS(emergencyFund);
+      document.getElementById("heroNetVal").textContent = fmtILS(improvedMonthly);
+      document.getElementById("heroAnnualVal").textContent = fmtILS(yearlySavings);
+
+      const recBtn = document.getElementById("simCheckoutBtn");
+      const recLabel = document.getElementById("simRecommendedPlan");
+      if (inc >= 28000) {
+        recLabel.textContent = "עצמאי / עסק קטן Pro (₪129)";
+        recBtn.href = "/checkout.html?plan=freelancer";
+      } else if (inc >= 15000) {
+        recLabel.textContent = "ניהול משפחתי מתקדם 360° (₪99)";
+        recBtn.href = "/checkout.html?plan=family";
+      } else {
+        recLabel.textContent = "תזרים ביתי בסיסי (₪69)";
+        recBtn.href = "/checkout.html?plan=basic";
+      }
+    }
+
+    [simIncome, simExpense, simOpt, simScenario].forEach((el) => el.addEventListener("input", updateSimulator));
+
+    document.querySelectorAll(".profile-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".profile-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PROFILES[btn.dataset.profile];
+        document.getElementById("heroProfileTitle").textContent = p.title;
+        document.getElementById("heroProfileDesc").textContent = p.desc;
+        simIncome.value = p.income;
+        simExpense.value = p.expense;
+        simOpt.value = p.opt;
+        document.getElementById("stmtIncome").value = p.income;
+        document.getElementById("stmtText").value = p.sample;
+        updateSimulator();
+        runStatementAnalysis();
+      });
+    });
+
+    updateSimulator();
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      document.getElementById("stmtText").value = PROFILES.family.sample;
+      runStatementAnalysis();
+    });
+
+    document.getElementById("stmtFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("stmtText").value = ev.target.result || "";
+        runStatementAnalysis();
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    async function runStatementAnalysis() {
+      const statementText = document.getElementById("stmtText").value;
+      const monthlyIncome = document.getElementById("stmtIncome").value;
+      localStorage.setItem("netoplus_last_stmt", JSON.stringify({ statementText, monthlyIncome }));
+
+      const res = await fetch("/api/analyze-statement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statementText, monthlyIncome }),
+      });
+      const data = await res.json();
+      if (!data.ok) return;
+      const a = data.analysis;
+
+      document.getElementById("stmtRowBadge").textContent = a.usedFallbackSample ? "דוגמה" : a.parsedRows + " תנועות נותחו";
+      document.getElementById("stmtTotalSpend").textContent = fmtILS(a.totalSpend);
+      document.getElementById("stmtMonthlySave").textContent = fmtILS(a.monthlySavingsPotential);
+
+      const leaksHtml = (a.leaks || []).map((lk) => `
+        <div class="leak-card">
+          <strong style="color:#fda4af;">דליפת כסף מזוהה: ${lk.title} (${fmtILS(lk.monthlyLeak)}/חודש)</strong>
+          <div style="color:var(--text-secondary); margin-top:2px;">פעולה מומלצת: ${lk.action}</div>
+        </div>
+      `).join("");
+      document.getElementById("stmtLeaksBox").innerHTML = leaksHtml;
+
+      document.getElementById("stmtBreakdownList").innerHTML = a.breakdown.map((item) => `
+        <div class="plan-item-row">
+          <div class="plan-item-top">
+            <span>${item.category}</span>
+            <span class="save-tag">חיסכון: ${fmtILS(item.suggestedCut)}/חודש (${item.cutRatePct}%)</span>
+          </div>
+          <div class="plan-item-sub">
+            <span>הוצאה נוכחית: ${fmtILS(item.spend)} (${item.txCount} תנועות)</span>
+            <span>תקציב יעד: ${fmtILS(item.targetSpend)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("analyzeStmtBtn").addEventListener("click", runStatementAnalysis);
+
+    document.getElementById("exportXlsxBtn").addEventListener("click", async () => {
+      const statementText = document.getElementById("stmtText").value;
+      const monthlyIncome = document.getElementById("stmtIncome").value;
+      const res = await fetch("/api/export-statement-xlsx", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statementText, monthlyIncome, planType: "NeTo+ Personal Plan" }),
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "NeToPlus-Personal-Savings-Plan.xlsx";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>

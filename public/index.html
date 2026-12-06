@@ -1363,5 +1363,223 @@ a { color: inherit; text-decoration: none; }
 })();
 </script>
 <!-- NeTo+ Valuable Insights & Polish End -->
+<!-- NeTo+ Clean Unified Tool Start -->
+<style>
+  #neto-clean-hub, #neto-clean-hub * { box-sizing: border-box; }
+  #neto-clean-hub {
+    max-width: 880px;
+    margin: 24px auto 32px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #121620;
+    color: #f4f6fb;
+    font-family: 'Heebo', Arial, sans-serif;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .neto-hub-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .neto-hub-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .neto-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: #0b0e15;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .neto-tab-btn {
+    border: none;
+    background: transparent;
+    color: #a8b2c7;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .neto-tab-btn.is-active {
+    background: rgba(74,222,128,0.16);
+    color: #4ade80;
+  }
+  .neto-tab-panel {
+    display: none;
+    background: #0c0f16;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .neto-tab-panel.is-active {
+    display: block;
+  }
+  .neto-one-line-tip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    color: #dbe2f0;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .neto-mini-input {
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid #2a3246;
+    background: #131824;
+    color: #fff;
+    font-size: 13px;
+    width: 140px;
+  }
+  .neto-mini-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    background: #4ade80;
+    color: #091017;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+</style>
+
+<section id="neto-clean-hub" dir="rtl">
+  <div class="neto-hub-top">
+    <h3 class="neto-hub-title">כלי עבודה ממוקד (בלי עומס)</h3>
+    <div class="neto-tabs" role="tablist">
+      <button type="button" class="neto-tab-btn is-active" data-tab="pace">הקצב שלי</button>
+      <button type="button" class="neto-tab-btn" data-tab="catchup">סגירת פער</button>
+      <button type="button" class="neto-tab-btn" data-tab="check">לפני הוצאה</button>
+    </div>
+  </div>
+
+  <div class="neto-tab-panel is-active" id="panel-pace"></div>
+
+  <div class="neto-tab-panel" id="panel-catchup">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+      <label style="font-size:12.5px;color:#cbd5e1;">פער ב-₪: <input id="clean-gap" class="neto-mini-input" type="number" value="1000" min="0" step="100"></label>
+      <label style="font-size:12.5px;color:#cbd5e1;">חודשים: <input id="clean-months" class="neto-mini-input" type="number" value="6" min="1" max="60"></label>
+    </div>
+    <div id="clean-catchup-out"></div>
+  </div>
+
+  <div class="neto-tab-panel" id="panel-check">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+      <input id="clean-impulse" class="neto-mini-input" type="number" placeholder="סכום ההוצאה (₪)" min="0" step="50">
+      <button id="clean-impulse-btn" class="neto-mini-btn" type="button">בדוק</button>
+    </div>
+    <div id="clean-impulse-out">הזן סכום כדי לראות כמה ימי עבודה/צבירה הוא שווה לפני שמחליטים.</div>
+  </div>
+
+  <div class="neto-one-line-tip" id="clean-next-step"></div>
+</section>
+
+<script>
+(function () {
+  const hub = document.getElementById('neto-clean-hub');
+  if (!hub) return;
+
+  // הסתרת מקטעים כבדים קודמים אם קיימים כדי לשמור על ממשק נקי
+  ['neto-quick-guide', 'neto-value-studio', 'neto-adherence-tools'].forEach((id) => {
+    const oldEl = document.getElementById(id);
+    if (oldEl) oldEl.style.display = 'none';
+  });
+
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+
+  const pacePanel = document.getElementById('panel-pace');
+  const gapEl = document.getElementById('clean-gap');
+  const monthsCatchEl = document.getElementById('clean-months');
+  const catchOut = document.getElementById('clean-catchup-out');
+  const impEl = document.getElementById('clean-impulse');
+  const impBtn = document.getElementById('clean-impulse-btn');
+  const impOut = document.getElementById('clean-impulse-out');
+  const nextStepEl = document.getElementById('clean-next-step');
+
+  const fmt = (n) => '₪' + Math.round(n).toLocaleString('he-IL');
+
+  function renderPace() {
+    const prevM = Number(prevMonthlyEl && prevMonthlyEl.value) || 400;
+    const newM = Number(newMonthlyEl && newMonthlyEl.value) || 1800;
+    const months = Number(monthsEl && monthsEl.value) || 12;
+    const extraTotal = (newM - prevM) * months;
+    const estEmergencyMonths = ((newM * months) / 8500).toFixed(1);
+
+    if (pacePanel) {
+      pacePanel.innerHTML =
+        `ב-${months} חודשים בקצב של <strong>${fmt(newM)}/חודש</strong> תצבור <strong>${fmt(newM * months)}</strong> ` +
+        `(כ-<strong>${estEmergencyMonths}</strong> חודשי הוצאות בסיס ממוצעות). ` +
+        (extraTotal > 0 ? `זהו פער חיובי של <strong>+${fmt(extraTotal)}</strong> לעומת הקצב הקודם.` : '');
+    }
+
+    if (nextStepEl) {
+      nextStepEl.innerHTML =
+        `<span><strong>הצעד הבא שלך:</strong> העבר בתחילת החודש <strong>${fmt(newM)}</strong> ליעד לפני הוצאות שוטפות.</span>` +
+        `<span style="color:#4ade80;font-weight:600;">פשוט וקבוע</span>`;
+    }
+  }
+
+  function renderCatchup() {
+    if (!gapEl || !monthsCatchEl || !catchOut) return;
+    const gap = Math.max(0, Number(gapEl.value) || 0);
+    const m = Math.max(1, Number(monthsCatchEl.value) || 1);
+    catchOut.innerHTML =
+      gap === 0
+        ? 'אין פער — אתה עומד בקצב.'
+        : `תוספת של <strong>${fmt(gap / m)}</strong> לחודש סוגרת פער של <strong>${fmt(gap)}</strong> בתוך ${m} חודשים.`;
+  }
+
+  function renderImpulse() {
+    if (!impEl || !impOut) return;
+    const amt = Math.max(0, Number(impEl.value) || 0);
+    const pace = Math.max(300, Number(newMonthlyEl && newMonthlyEl.value) || 1800);
+    if (!amt) {
+      impOut.textContent = 'הזן סכום כדי לראות כמה ימי עבודה/צבירה הוא שווה לפני שמחליטים.';
+      return;
+    }
+    const days = Math.max(1, Math.round((amt / pace) * 30));
+    impOut.innerHTML = `סכום של <strong>${fmt(amt)}</strong> שווה לכ-<strong>${days}</strong> ימי צבירה בקצב הנוכחי. אם זה לא דחוף — תן לזה 48 שעות.`;
+  }
+
+  hub.querySelectorAll('.neto-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      hub.querySelectorAll('.neto-tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      hub.querySelectorAll('.neto-tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + target));
+    });
+  });
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', renderPace);
+    el.addEventListener('change', renderPace);
+  });
+
+  if (gapEl) gapEl.addEventListener('input', renderCatchup);
+  if (monthsCatchEl) monthsCatchEl.addEventListener('input', renderCatchup);
+  if (impBtn) impBtn.addEventListener('click', renderImpulse);
+  if (impEl) impEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderImpulse(); });
+
+  renderPace();
+  renderCatchup();
+})();
+</script>
+<!-- NeTo+ Clean Unified Tool End -->
 </body>
 </html>

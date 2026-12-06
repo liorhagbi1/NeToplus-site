@@ -857,5 +857,167 @@ a { color: inherit; text-decoration: none; }
   </details>
 </section>
 <!-- /NETOPLUS_SUPPORT_LEGAL_V1 -->
+<!-- NeTo+ Before vs Progress Chart Start -->
+<section id="neto-progress-section" dir="rtl" style="max-width:920px;margin:32px auto;padding:24px;border-radius:16px;background:#11131a;color:#f4f6fb;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.22);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+    <div>
+      <h3 style="margin:0 0 6px 0;font-size:20px;">איפה היית לפני שהתחלת — ומה קצב ההתקדמות שלך</h3>
+      <p style="margin:0;font-size:14px;color:#b8c0d4;">השוואה בין נקודת הפתיחה והמסלול הקודם לבין קצב הצבירה וההתקדמות לאורך זמן</p>
+    </div>
+    <div style="display:flex;gap:16px;font-size:13px;">
+      <span><strong style="color:#9aa4bd;">●</strong> לפני ההתחלה</span>
+      <span><strong style="color:#4ade80;">●</strong> קצב התקדמות איתנו</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      יתרת / נקודת פתיחה (₪)
+      <input id="chart-baseline" type="number" value="5000" step="500" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      התקדמות / חיסכון חודשי קודם (₪)
+      <input id="chart-prev-monthly" type="number" value="400" step="100" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      קצב התקדמות חודשי איתנו (₪)
+      <input id="chart-new-monthly" type="number" value="1800" step="100" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      טווח זמן (חודשים)
+      <select id="chart-months" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+        <option value="6">6 חודשים</option>
+        <option value="12" selected>12 חודשים</option>
+        <option value="24">24 חודשים</option>
+        <option value="36">36 חודשים</option>
+      </select>
+    </label>
+  </div>
+
+  <div style="background:#0b0d12;border-radius:12px;padding:14px;border:1px solid #222838;">
+    <svg id="neto-progress-svg" viewBox="0 0 800 300" style="width:100%;height:auto;display:block;"></svg>
+  </div>
+
+  <div id="neto-progress-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;font-size:14px;"></div>
+</section>
+
+<script>
+(function () {
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+  const svgEl = document.getElementById('neto-progress-svg');
+  const summaryEl = document.getElementById('neto-progress-summary');
+
+  if (!baselineEl || !svgEl) return;
+
+  function formatILS(val) {
+    return '₪' + Math.round(val).toLocaleString('he-IL');
+  }
+
+  function buildPoints(startVal, monthlyVal, months) {
+    const pts = [];
+    for (let m = 0; m <= months; m++) {
+      pts.push({ month: m, value: startVal + monthlyVal * m });
+    }
+    return pts;
+  }
+
+  function renderChart() {
+    const startVal = Number(baselineEl.value) || 0;
+    const prevMonthly = Number(prevMonthlyEl.value) || 0;
+    const newMonthly = Number(newMonthlyEl.value) || 0;
+    const months = Number(monthsEl.value) || 12;
+
+    const beforePts = buildPoints(startVal, prevMonthly, months);
+    const afterPts = buildPoints(startVal, newMonthly, months);
+
+    const allVals = [...beforePts.map(p => p.value), ...afterPts.map(p => p.value), 0];
+    const minVal = Math.min(...allVals);
+    const maxVal = Math.max(...allVals);
+    const span = Math.max(maxVal - minVal, 1);
+
+    const pad = { top: 24, right: 24, bottom: 42, left: 76 };
+    const w = 800 - pad.left - pad.right;
+    const h = 300 - pad.top - pad.bottom;
+
+    const xFor = (m) => pad.left + (m / months) * w;
+    const yFor = (v) => pad.top + h - ((v - minVal) / span) * h;
+
+    const linePath = (pts) =>
+      pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${xFor(p.month).toFixed(1)} ${yFor(p.value).toFixed(1)}`).join(' ');
+
+    const areaPath = (pts) => {
+      const topPart = linePath(pts);
+      const bottomY = yFor(minVal).toFixed(1);
+      return `${topPart} L ${xFor(months).toFixed(1)} ${bottomY} L ${xFor(0).toFixed(1)} ${bottomY} Z`;
+    };
+
+    let gridSvg = '';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = minVal + (span * i) / ticks;
+      const y = yFor(val);
+      gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${800 - pad.right}" y2="${y.toFixed(1)}" stroke="#222838" stroke-dasharray="4,4" />`;
+      gridSvg += `<text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" fill="#9aa4bd" font-size="11" text-anchor="end">${Math.round(val).toLocaleString('he-IL')}</text>`;
+    }
+
+    const step = Math.max(1, Math.floor(months / 6));
+    let xLabels = '';
+    for (let m = 0; m <= months; m += step) {
+      xLabels += `<text x="${xFor(m).toFixed(1)}" y="${300 - 12}" fill="#9aa4bd" font-size="11" text-anchor="middle">חודש ${m}</text>`;
+    }
+
+    const lastBefore = beforePts[beforePts.length - 1].value;
+    const lastAfter = afterPts[afterPts.length - 1].value;
+    const gap = lastAfter - lastBefore;
+
+    svgEl.innerHTML = `
+      <defs>
+        <linearGradient id="netoAfterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ade80" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      ${xLabels}
+      <path d="${areaPath(afterPts)}" fill="url(#netoAfterGrad)" />
+      <path d="${linePath(beforePts)}" fill="none" stroke="#9aa4bd" stroke-width="2.5" stroke-dasharray="6,4" />
+      <path d="${linePath(afterPts)}" fill="none" stroke="#4ade80" stroke-width="3" />
+      <circle cx="${xFor(0).toFixed(1)}" cy="${yFor(startVal).toFixed(1)}" r="5" fill="#facc15" />
+      <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(lastBefore).toFixed(1)}" r="4.5" fill="#9aa4bd" />
+      <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(lastAfter).toFixed(1)}" r="5.5" fill="#4ade80" />
+    `;
+
+    summaryEl.innerHTML = `
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">נקודת התחלה (חודש 0)</div>
+        <div style="font-size:17px;font-weight:bold;color:#facc15;margin-top:4px;">${formatILS(startVal)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">ללא שינוי / קצב קודם (${months} חודשים)</div>
+        <div style="font-size:17px;font-weight:bold;color:#cbd5e1;margin-top:4px;">${formatILS(lastBefore)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">בקצב ההתקדמות איתנו (${months} חודשים)</div>
+        <div style="font-size:17px;font-weight:bold;color:#4ade80;margin-top:4px;">${formatILS(lastAfter)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">פער התקדמות נוסף</div>
+        <div style="font-size:17px;font-weight:bold;color:${gap >= 0 ? '#4ade80' : '#f87171'};margin-top:4px;">${gap >= 0 ? '+' : ''}${formatILS(gap)}</div>
+      </div>
+    `;
+  }
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    el.addEventListener('input', renderChart);
+    el.addEventListener('change', renderChart);
+  });
+
+  renderChart();
+})();
+</script>
+<!-- NeTo+ Before vs Progress Chart End -->
 </body>
 </html>

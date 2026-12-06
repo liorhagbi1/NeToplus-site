@@ -9,7 +9,16 @@ const SENT_ORDERS_FILE = path.join(__dirname, 'sent-orders.json');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+const path = require('path');
+const fs = require('fs');
+const publicDir = fs.existsSync(path.join(__dirname, 'public')) ? path.join(__dirname, 'public') : __dirname;
+app.use(express.static(publicDir));
 app.use(express.static(__dirname));
+app.get('/', (req, res) => {
+  const indexFile = path.join(publicDir, 'index.html');
+  if (fs.existsSync(indexFile)) return res.sendFile(indexFile);
+  res.status(404).send('index.html not found in ' + publicDir);
+});
 
 // --- הגדרת חבילות המוצר (החלף לקישורים ולתכנים האמיתיים שלך) ---
 const PACKAGES = {

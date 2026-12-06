@@ -696,95 +696,125 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
     direction: rtl;
     text-align: right;
     margin: 20px auto;
-    padding: 20px 22px;
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+    border: 1px solid rgba(125, 211, 252, 0.28);
     color: #f8fafc;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    line-height: 1.65;
-  }
-  #netoplus-clarity-banner h2,
-  #netoplus-clarity-banner h3 {
-    margin: 0 0 8px 0;
-    color: #ffffff;
-    font-weight: 700;
+    line-height: 1.7;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
   }
   #netoplus-clarity-banner h2 {
-    font-size: 1.25rem;
+    margin: 0 0 10px 0;
+    color: #ffffff;
+    font-size: 1.32rem;
+    font-weight: 800;
   }
   #netoplus-clarity-banner h3 {
-    font-size: 1rem;
+    margin: 18px 0 8px 0;
     color: #7dd3fc;
+    font-size: 1.04rem;
+    font-weight: 700;
   }
   #netoplus-clarity-banner p {
     margin: 0 0 12px 0;
     color: #e2e8f0;
-    font-size: 0.96rem;
+    font-size: 0.97rem;
+  }
+  .netoplus-clarity-fit {
+    background: rgba(56, 189, 248, 0.1);
+    border-right: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0 16px 0;
+    color: #f1f5f9;
+    font-size: 0.95rem;
   }
   .netoplus-clarity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 10px;
   }
   .netoplus-clarity-card {
-    background: rgba(30, 41, 59, 0.85);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: 12px;
-    padding: 14px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 15px;
   }
   .netoplus-clarity-card strong {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     color: #ffffff;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
   .netoplus-clarity-card span {
     display: block;
     color: #cbd5e1;
-    font-size: 0.9rem;
+    font-size: 0.91rem;
   }
   .netoplus-clarity-steps {
-    margin: 10px 0 0 0;
+    margin: 8px 0 0 0;
     padding-right: 20px;
     color: #e2e8f0;
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
   .netoplus-clarity-steps li {
     margin-bottom: 6px;
   }
+  .netoplus-clarity-support {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: #ecfdf5;
+    font-size: 0.94rem;
+  }
+  .netoplus-clarity-support strong {
+    color: #6ee7b7;
+  }
 </style>
 <section id="netoplus-clarity-banner" aria-label="מה נותן לך NeTo+">
-  <h2>איך NeTo+ עוזר לך לראות לאן הכסף הולך — ולהגיע ליעד מהר יותר</h2>
+  <h2>עובד קשה — אבל בסוף החודש עדיין לא מבין איפה הכסף נעלם?</h2>
   <p>
-    במקום לנחש בסוף החודש למה נשאר פחות ממה שציפית, NeTo+ מרכזת את ההכנסות, ההוצאות הקבועות והמשתנות והחיסכון שלך במקום אחד ברור, מראה כמה נשאר לך באמת בכל חודש, ומחשבת תוך כמה זמן תגיע ליעד שבחרת.
+    המוצר הזה נוצר בדיוק למי שמרגיש שהוא נותן עבודה, מכניס כסף, אבל לא מצליח לבנות חיסכון אמיתי ולהתקדם למטרות שלו. במקום תחושת תסכול או ניחושים, <strong>NeTo+</strong> נותנת לך תמונה ברורה, פשוטה ומדויקת של התזרים, מאתרת את הדליפות השקטות בשגרה, ומראה לך צעד-אחר-צעד איך להפוך את המאמץ שלך להתקדמות שמורגשת בחשבון.
   </p>
 
-  <h3>איזה ערך זה נותן לך ביום-יום?</h3>
+  <div class="netoplus-clarity-fit">
+    <strong>למי זה מתאים במיוחד?</strong> לכל מי שעובד קשה ולא מבין איך הוא לא מצליח לחסוך — ורוצה סוף סוף שיטה ברורה, אישית וקלה ליישום שמחברת בין היומיום לבין המטרה שלו.
+  </div>
+
+  <h3>מה מחכה לך בפנים ואיזה ערך זה נותן לך?</h3>
   <div class="netoplus-clarity-grid">
     <div class="netoplus-clarity-card">
-      <strong>1. תמונה ברורה בלי טבלאות מסובכות</strong>
-      <span>רואים מיד את ההפרש בין מה שנכנס למה שיוצא, כך שיודעים אם החודש מאוזן או שיש חריגה לפני שהיא גדלה.</span>
+      <strong>טבלת חיסכון אישית ומותאמת אליך</strong>
+      <span>מקבלים גישה לטבלת חיסכון אישית שבנויה לצרכים ולמטרות שלך — כך שתדע בדיוק כמה אפשר להפריש בכל חודש ואיך כל צעד מקרב אותך ליעד בלי לחנוק את השגרה.</span>
     </div>
     <div class="netoplus-clarity-card">
-      <strong>2. איתור "דליפות" קטנות שחוזרות על עצמן</strong>
-      <span>הוצאות שבועיות קטנות (קפה, משלוחים, קניות ספונטניות) מצטברות לסכום משמעותי — כאן קל לראות איפה אפשר לקצץ בלי לוותר על החיים עצמם.</span>
+      <strong>איתור "דליפות" קטנות שחוזרות על עצמן</strong>
+      <span>רואים בצורה חדה איך הוצאות קטנות ומשתנות מצטברות במהלך החודש, ואיפה אפשר לייצר מרווח נשימה אמיתי מבלי לוותר על החיים עצמם.</span>
     </div>
     <div class="netoplus-clarity-card">
-      <strong>3. סימולטור יעד שנותן כיוון אמיתי</strong>
-      <span>בודקים איך תוספת קטנה של חיסכון חודשי או צמצום הוצאה מקצרים את הדרך ליעד (חיסכון, סגירת חוב או קנייה מתוכננת).</span>
+      <strong>סימולטור תזרים ויעדים שמראה תוצאות</strong>
+      <span>בודקים מראש איך שינוי קטן בהוצאות או תוספת לחיסכון משפיעים על הזמן שייקח להגיע ליעד — ובונים תוכנית שמתאימה למציאות שלך.</span>
     </div>
   </div>
 
   <h3>איך מתחילים ב-3 צעדים פשוטים?</h3>
   <ol class="netoplus-clarity-steps">
-    <li><strong>ממלאים מספרים ראשוניים (או לוחצים על "מלא דוגמה")</strong> כדי לראות מיד איך המחשבון והסיכום עובדים.</li>
-    <li><strong>מזינים את הנתונים האמיתיים שלך</strong> (הכנסה נטו, הוצאות קבועות, הוצאות משתנות והסכום שנותר ליעד).</li>
-    <li><strong>בוחרים פעולה אחת או שתיים ליישום החודש</strong> ומעתיקים או מורידים סיכום מסודר למעקב.</li>
+    <li><strong>לוחצים על "מלא דוגמה" או מזינים נתונים ראשוניים</strong> כדי לראות מיד איך המערכת והסימולטור עובדים.</li>
+    <li><strong>מכניסים את הנתונים האמיתיים שלך</strong> (הכנסה נטו, הוצאות קבועות, הוצאות משתנות והמטרה שאליה מכוונים).</li>
+    <li><strong>עובדים עם טבלת החיסכון האישית והסיכום</strong> כדי לשמור על עקביות, לעקוב אחרי ההתקדמות ולראות את הפער נסגר.</li>
   </ol>
+
+  <div class="netoplus-clarity-support">
+    <strong>יש שירות לקוחות זמין ועזרה לאורך הדרך:</strong> נתקעת עם נתון, לא בטוח איך להתאים את טבלת החיסכון למטרה שלך, או צריך הכוונה? יש לך כתובת זמינה ועזרה אמיתית כדי שתפיק מהמוצר את המקסימום.
+  </div>
 </section>
 <!-- /NETOPLUS_CUSTOMER_CLARITY_V1 -->
+
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:20px;">
     <div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">

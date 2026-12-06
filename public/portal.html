@@ -986,5 +986,138 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 </script>
 <!-- NETOPLUS_SMART_TOOLS_END -->
 
+<!-- NETOPLUS_BUTTON_RESCUE_V1 -->
+<script>
+(function () {
+  function num(el, fallback) {
+    if (!el) return fallback;
+    const v = parseFloat(String(el.value || "").replace(/[^0-9.-]/g, ""));
+    return Number.isFinite(v) ? v : fallback;
+  }
+
+  function setVal(el, val) {
+    if (!el) return;
+    el.value = val;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function findBox() {
+    const sec = document.getElementById("netoplus-smart-tools");
+    if (sec) return sec;
+    const heading = Array.from(document.querySelectorAll("h1,h2,h3,h4,div,section")).find(
+      el => el.textContent && el.textContent.includes("NeTo+ Pro Studio")
+    );
+    return heading ? (heading.closest("section") || heading.parentElement || document.body) : document.body;
+  }
+
+  function wire() {
+    const root = findBox();
+    if (!root) return;
+
+    const inputs = Array.from(root.querySelectorAll("input[type='number'], input:not([type='range']):not([type='checkbox']):not([type='radio'])"));
+    const slider = root.querySelector("input[type='range']");
+    const buttons = Array.from(root.querySelectorAll("button"));
+
+    function recalc() {
+      const income = num(inputs[0], 0);
+      const fixedExp = num(inputs[1], 0);
+      const varExp = num(inputs[2], 0);
+      const goalLeft = num(inputs[3], 0);
+      const extraSave = slider ? num(slider, 0) : 0;
+      const monthlySave = inputs[4] ? num(inputs[4], 0) : 0;
+
+      const totalExp = fixedExp + varExp;
+      const netCash = income - totalExp;
+      const effectiveSave = Math.max(0, netCash) + extraSave + monthlySave;
+      const monthsToGoal = effectiveSave > 0 && goalLeft > 0 ? Math.ceil(goalLeft / effectiveSave) : null;
+
+      const badge = Array.from(root.querySelectorAll("span, div, p")).find(
+        el => el.children.length === 0 && (el.textContent.includes("תזרים") || el.textContent.includes("מאוזן") || el.textContent.includes("גירעון") || el.textContent.includes("חודשים"))
+      );
+      if (badge) {
+        const statusTxt = netCash >= 0 ? `תזרים פנוי: ₪${netCash.toLocaleString()}` : `גירעון תזרימי: ₪${Math.abs(netCash).toLocaleString()}`;
+        badge.textContent = monthsToGoal ? `${statusTxt} · יעד בעוד ~${monthsToGoal} חודשים` : statusTxt;
+      }
+    }
+
+    inputs.forEach(inp => {
+      if (inp.dataset.rescueBound) return;
+      inp.dataset.rescueBound = "1";
+      inp.addEventListener("input", recalc);
+      inp.addEventListener("change", recalc);
+    });
+
+    if (slider && !slider.dataset.rescueBound) {
+      slider.dataset.rescueBound = "1";
+      slider.addEventListener("input", recalc);
+      slider.addEventListener("change", recalc);
+    }
+
+    function buildSummary() {
+      const vals = inputs.map((el, i) => `שדה ${i + 1}: ${el.value || "0"}`);
+      const extra = slider ? `תוספת חיסכון חודשית: ₪${slider.value}` : "";
+      return ["סיכום NeTo+ Pro Studio", ...vals, extra].filter(Boolean).join("\n");
+    }
+
+    buttons.forEach(btn => {
+      if (btn.dataset.rescueBound) return;
+      btn.dataset.rescueBound = "1";
+      const txt = (btn.textContent || "").trim();
+
+      btn.addEventListener("click", function (e) {
+        if (txt.includes("מלא דוגמה")) {
+          const sample = [14500, 5200, 3100, 48000, 1500];
+          inputs.forEach((el, idx) => {
+            if (sample[idx] !== undefined) setVal(el, sample[idx]);
+          });
+          if (slider) setVal(slider, 500);
+          recalc();
+        } else if (txt.includes("סנכרן")) {
+          recalc();
+        } else if (txt.includes("איפוס")) {
+          inputs.forEach(el => setVal(el, ""));
+          if (slider) setVal(slider, 0);
+          recalc();
+        } else if (txt.includes("העתק")) {
+          const summary = buildSummary();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).catch(() => {});
+          }
+          const ta = document.createElement("textarea");
+          ta.value = summary;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (_) {}
+          ta.remove();
+        } else if (txt.includes("הורד")) {
+          const blob = new Blob([buildSummary()], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "netoplus-pro-studio-report.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } else {
+          recalc();
+        }
+      }, true);
+    });
+
+    recalc();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wire);
+  } else {
+    wire();
+  }
+  setTimeout(wire, 400);
+  setTimeout(wire, 1200);
+})();
+</script>
+<!-- /NETOPLUS_BUTTON_RESCUE_V1 -->
 </body>
 </html>

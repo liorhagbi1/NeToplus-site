@@ -1119,5 +1119,230 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 })();
 </script>
 <!-- /NETOPLUS_BUTTON_RESCUE_V1 -->
+<!-- NETOPLUS_MASTER_FIX_V3 -->
+<style>
+  #netoplus-smart-tools,
+  #netoplus-smart-tools * {
+    pointer-events: auto !important;
+  }
+  .netoplus-toast-badge {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 999999;
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    max-width: 360px;
+  }
+</style>
+<script>
+(function () {
+  function showToast(msg) {
+    try {
+      let t = document.getElementById("netoplus-live-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "netoplus-live-toast";
+        t.className = "netoplus-toast-badge";
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => {
+        t.style.display = "none";
+      }, 3500);
+    } catch (_) {}
+  }
+
+  function parseNum(val) {
+    if (val === undefined || val === null) return 0;
+    const cleaned = String(val).replace(/[^0-9.-]/g, "");
+    const n = parseFloat(cleaned);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function setInputValue(el, val) {
+    if (!el) return;
+    const proto = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");
+    if (proto && proto.set) {
+      proto.set.call(el, String(val));
+    } else {
+      el.value = String(val);
+    }
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  function getStudioContainer(btn) {
+    return (
+      document.getElementById("netoplus-smart-tools") ||
+      (btn && btn.closest && (btn.closest("section") || btn.closest("main") || btn.closest("div"))) ||
+      document.body
+    );
+  }
+
+  function getFields(container) {
+    const allInputs = Array.from(container.querySelectorAll("input"));
+    const range = allInputs.find(el => el.type === "range") || null;
+    const textOrNum = allInputs.filter(el => !["range", "checkbox", "radio", "hidden", "button", "submit"].includes((el.type || "").toLowerCase()));
+    return { textOrNum, range };
+  }
+
+  function computeAndUpdate(container) {
+    const { textOrNum, range } = getFields(container);
+    const n0 = textOrNum[0] ? parseNum(textOrNum[0].value) : 0;
+    const n1 = textOrNum[1] ? parseNum(textOrNum[1].value) : 0;
+    const n2 = textOrNum[2] ? parseNum(textOrNum[2].value) : 0;
+    const n3 = textOrNum[3] ? parseNum(textOrNum[3].value) : 0;
+    const n4 = textOrNum[4] ? parseNum(textOrNum[4].value) : 0;
+    const extra = range ? parseNum(range.value) : 0;
+
+    const netCash = n0 - (n1 + n2);
+    const monthlyContribution = Math.max(0, netCash) + extra + n4;
+    const months = monthlyContribution > 0 && n3 > 0 ? Math.ceil(n3 / monthlyContribution) : null;
+
+    const summaryText =
+      netCash >= 0
+        ? `תזרים פנוי: ₪${netCash.toLocaleString()}${months ? ` · יעד בעוד ~${months} חודשים` : ""}`
+        : `גירעון תזרימי: ₪${Math.abs(netCash).toLocaleString()}`;
+
+    const candidatesEl = Array.from(container.querySelectorAll("span, div, p, strong, h3, h4"));
+    candidatesEl.forEach(el => {
+      if (el.children.length === 0) {
+        const raw = (el.textContent || "").trim();
+        if (
+          raw.includes("תזרים") ||
+          raw.includes("מאוזן") ||
+          raw.includes("גירעון") ||
+          raw.includes("חודשים ליעד") ||
+          raw.startsWith("₪")
+        ) {
+          if (raw.includes("תזרים") || raw.includes("מאוזן") || raw.includes("גירעון")) {
+            el.textContent = summaryText;
+          }
+        }
+      }
+    });
+
+    return {
+      summaryText,
+      report: [
+        "NeTo+ Pro Studio - דוח תזרים ויעדים",
+        summaryText,
+        `הכנסה חודשית: ₪${n0.toLocaleString()}`,
+        `הוצאות קבועות: ₪${n1.toLocaleString()}`,
+        `הוצאות משתנות: ₪${n2.toLocaleString()}`,
+        `יתרה ליעד: ₪${n3.toLocaleString()}`,
+        `תוספת חיסכון חודשית: ₪${extra.toLocaleString()}`
+      ].join("
+")
+    };
+  }
+
+  function handleAction(btn, event) {
+    const txt = (btn.innerText || btn.textContent || "").trim();
+    const container = getStudioContainer(btn);
+    const { textOrNum, range } = getFields(container);
+
+    if (txt.includes("מלא דוגמה")) {
+      event.preventDefault();
+      event.stopPropagation();
+      const sample = [15000, 5500, 3200, 50000, 1500];
+      textOrNum.forEach((inp, idx) => {
+        if (sample[idx] !== undefined) setInputValue(inp, sample[idx]);
+      });
+      if (range) setInputValue(range, 500);
+      const res = computeAndUpdate(container);
+      showToast("נתוני דוגמה מולאו · " + res.summaryText);
+      return true;
+    }
+
+    if (txt.includes("איפוס")) {
+      event.preventDefault();
+      event.stopPropagation();
+      textOrNum.forEach(inp => setInputValue(inp, ""));
+      if (range) setInputValue(range, 0);
+      const res = computeAndUpdate(container);
+      showToast("השדות אופסו · " + res.summaryText);
+      return true;
+    }
+
+    if (txt.includes("העתק סיכום")) {
+      event.preventDefault();
+      event.stopPropagation();
+      const res = computeAndUpdate(container);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(res.report).catch(() => {});
+      }
+      const ta = document.createElement("textarea");
+      ta.value = res.report;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+      showToast("הסיכום הועתק ללוח");
+      return true;
+    }
+
+    if (txt.includes("הורד דוח")) {
+      event.preventDefault();
+      event.stopPropagation();
+      const res = computeAndUpdate(container);
+      const blob = new Blob([res.report], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "netoplus-pro-studio-report.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("הדוח הורד למחשב");
+      return true;
+    }
+
+    if (txt.includes("סנכרן")) {
+      event.preventDefault();
+      event.stopPropagation();
+      const res = computeAndUpdate(container);
+      showToast("הנתונים סונכרנו · " + res.summaryText);
+      return true;
+    }
+
+    return false;
+  }
+
+  ["click", "pointerup"].forEach(evtName => {
+    document.addEventListener(evtName, function (e) {
+      const targetEl = e.target && e.target.closest ? e.target.closest("button, [role='button'], a") : null;
+      if (!targetEl) return;
+      if (targetEl._netoplusHandledAt && Date.now() - targetEl._netoplusHandledAt < 250) {
+        return;
+      }
+      const handled = handleAction(targetEl, e);
+      if (handled) {
+        targetEl._netoplusHandledAt = Date.now();
+      }
+    }, true);
+  });
+
+  document.addEventListener("input", function (e) {
+    const inp = e.target;
+    if (!inp || inp.tagName !== "INPUT") return;
+    const container = getStudioContainer(inp);
+    if (container && container.contains(inp)) {
+      computeAndUpdate(container);
+    }
+  }, true);
+})();
+</script>
+<!-- /NETOPLUS_MASTER_FIX_V3 -->
 </body>
 </html>

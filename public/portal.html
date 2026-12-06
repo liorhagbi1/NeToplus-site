@@ -166,6 +166,176 @@
           <div id="accessBannerText">בודק סטטוס רכישה לחבילה הפעילה...</div>
           <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
         </div>
+
+cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.html
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeTo+ | פורטל לקוחות — מעקב חיסכון, קופת יעד והורדת קבצים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #070a10;
+      --bg-card: rgba(17, 25, 42, 0.82);
+      --border-subtle: rgba(212, 175, 55, 0.18);
+      --border-gold: rgba(212, 175, 55, 0.48);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #d4af37;
+      --gold-bright: #f3d268;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-lux: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 14% 8%, rgba(212, 175, 55, 0.12), transparent 36%),
+                  radial-gradient(circle at 86% 14%, rgba(16, 185, 129, 0.08), transparent 34%),
+                  var(--bg-obsidian);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      direction: rtl;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 10, 16, 0.84);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; gap: 16px; }
+    .brand-logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #070a10; font-weight: 900; font-size: 1.15rem;
+    }
+    .brand-logo span.plus { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.94rem; color: var(--text-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-bright); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: var(--radius-md); font-family: inherit;
+      font-weight: 700; font-size: 0.93rem; cursor: pointer; border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%); color: #080b12; box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25); }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: var(--text-primary); }
+    .btn-ghost:hover { border-color: var(--border-gold); color: var(--gold-bright); }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl);
+      backdrop-filter: blur(16px); box-shadow: var(--shadow-lux); padding: 28px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.34); color: var(--gold-bright);
+    }
+    .page-head { padding: 48px 0 24px; }
+    .page-head h1 { font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 900; margin: 12px 0 8px; }
+    .page-head p { color: var(--text-secondary); max-width: 720px; }
+    .plan-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .plan-tab {
+      padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.14); color: var(--text-secondary);
+      font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .plan-tab.active, .plan-tab:hover:not(.locked) { border-color: var(--gold); color: var(--gold-bright); background: rgba(212,175,55,0.14); }
+    .plan-tab.locked { opacity: 0.55; border-style: dashed; cursor: not-allowed; }
+    .access-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px 18px; border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 20px; font-size: 0.9rem;
+    }
+    .portal-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 24px; align-items: start; margin-top: 18px; }
+    .panel { background: rgba(7, 10, 16, 0.78); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 22px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 18px; }
+    .kpi-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-md); padding: 12px 14px; }
+    .kpi-box .lbl { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 4px; }
+    .kpi-box .num { font-size: 1.25rem; font-weight: 900; }
+    .val-emerald { color: #34d399; }
+    .val-gold { color: var(--gold-bright); }
+    .val-rose { color: #fda4af; }
+    .form-input {
+      width: 100%; background: rgba(7, 10, 16, 0.88); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md); color: var(--text-primary); font-family: inherit;
+      font-size: 0.94rem; padding: 11px 13px; outline: none;
+    }
+    .form-input:focus { border-color: var(--gold); }
+    textarea.form-input { min-height: 115px; resize: vertical; font-size: 0.86rem; }
+    .progress-track {
+      width: 100%; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin: 12px 0 8px;
+    }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--emerald), var(--gold-bright)); transition: width 0.3s ease; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .history-list { max-height: 170px; overflow-y: auto; margin-top: 14px; display: grid; gap: 8px; }
+    .history-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.85rem; gap: 10px;
+    }
+    .cat-bar { margin-top: 10px; display: grid; gap: 8px; }
+    .cat-row { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 9px 12px; }
+    .cat-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+    .toast-banner {
+      position: fixed; bottom: 24px; left: 24px; z-index: 100;
+      background: rgba(15, 23, 42, 0.96); border: 1px solid var(--border-gold);
+      color: var(--text-primary); padding: 13px 18px; border-radius: var(--radius-md);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65); font-size: 0.9rem; font-weight: 600;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: all 0.22s ease;
+    }
+    .toast-banner.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .portal-grid { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-mark">N+</div>
+        <div>Ne<span class="plus">To+</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="/#simulator">סימולטור הון</a>
+        <a href="/#statement-plan">מאתר דליפות</a>
+        <a href="/#savings-vault">קופת יעד וחיסכון</a>
+        <a href="/#pricing">3 תבניות</a>
+        <a href="/portal.html" class="active">פורטל לקוחות</a>
+      </div>
+      <a href="/" class="btn btn-ghost">חזרה לעמוד הראשי</a>
+    </div>
+  </nav>
+  <header class="page-head">
+    <div class="container">
+      <div class="pill">אזור אישי • NeTo+ Portal</div>
+      <h1>מעקב חיסכון, תזרים חודשי ומנתח הוצאות</h1>
+      <p>כל הכלים של החבילה במקום אחד: חישוב תזרים פנוי, ניתוח שורות הוצאה/אשראי, קופת יעד והורדת קובץ האקסל של התוכנית.</p>
+    </div>
+  </header>
+  <section style="padding-bottom: 64px;">
+    <div class="container">
+      <div class="card">
+        <div class="access-banner" id="accessBanner">
+          <div id="accessBannerText">בודק סטטוס רכישה לחבילה הפעילה...</div>
+          <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
+        </div>
         <div class="plan-tabs" id="portalPlanTabs">
           <button type="button" class="plan-tab" data-plan="basic">תזרים ביתי בסיסי (₪69)</button>
           <button type="button" class="plan-tab active" data-plan="family">ניהול משפחתי מתקדם 360° (₪99)</button>
@@ -198,7 +368,6 @@
               <button type="button" class="btn btn-ghost" id="pExportXlsxBtn">ייצוא ניתוח פירוט ל-Excel</button>
             </div>
           </div>
-
           <div class="panel" style="border-color:rgba(212,175,55,0.34);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
               <strong style="font-size:1.08rem;">קופת היעד שלך</strong>
@@ -234,7 +403,6 @@
             </div>
             <div class="history-list" id="pHistoryList"></div>
           </div>
-
           <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <strong style="font-size:1.08rem;">מחשבון תזרים חודשי</strong>
@@ -268,7 +436,6 @@
               <button type="button" class="btn btn-gold" id="cfSyncSaveBtn">העבר חיסכון חודשי לקופה</button>
             </div>
           </div>
-
           <div class="panel" style="border-color:rgba(16,185,129,0.32);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <strong style="font-size:1.08rem;">מנתח הוצאות מהיר</strong>

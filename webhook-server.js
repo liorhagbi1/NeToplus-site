@@ -9,6 +9,7 @@ const SENT_ORDERS_FILE = path.join(__dirname, 'sent-orders.json');
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(__dirname));
 
 // --- הגדרת חבילות המוצר (החלף לקישורים ולתכנים האמיתיים שלך) ---
 const PACKAGES = {

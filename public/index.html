@@ -1113,5 +1113,255 @@ a { color: inherit; text-decoration: none; }
 })();
 </script>
 <!-- NeTo+ Before vs Progress Chart End -->
+<!-- NeTo+ Valuable Insights & Polish Start -->
+<style>
+  #neto-value-studio,
+  #neto-value-studio * {
+    box-sizing: border-box;
+  }
+  #neto-value-studio {
+    max-width: 920px;
+    margin: 24px auto 36px;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #141822 0%, #0f131b 100%);
+    color: #f3f6fc;
+    font-family: 'Heebo', Arial, sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+  .neto-value-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 18px;
+  }
+  .neto-value-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+    margin-bottom: 8px;
+  }
+  .neto-value-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .neto-value-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: #aeb8cc;
+  }
+  .neto-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .neto-insight-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .neto-insight-card:hover {
+    border-color: rgba(74, 222, 128, 0.35);
+    transform: translateY(-1px);
+  }
+  .neto-insight-label {
+    font-size: 12px;
+    color: #9aa5bc;
+    margin-bottom: 6px;
+  }
+  .neto-insight-main {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .neto-insight-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c5cedf;
+    margin: 0;
+  }
+  .neto-action-box {
+    background: rgba(11, 14, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .neto-action-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .neto-action-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .neto-progress-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+    font-weight: 600;
+  }
+  .neto-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .neto-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    cursor: pointer;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #dbe2f0;
+  }
+  .neto-check-item input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #4ade80;
+    cursor: pointer;
+  }
+</style>
+
+<section id="neto-value-studio" dir="rtl">
+  <div class="neto-value-header">
+    <div>
+      <span class="neto-value-badge">תובנות ויישום מעשי • NeTo+</span>
+      <h3 class="neto-value-title">מה המספרים אומרים עליך — ואיך הופכים אותם להרגל</h3>
+      <p class="neto-value-sub">תרגום הקצב החודשי שלך ליעדים מוחשיים, בלי טבלאות מסובכות ובלי סיסמאות באוויר</p>
+    </div>
+  </div>
+
+  <div class="neto-insight-grid" id="neto-insight-cards"></div>
+
+  <div class="neto-action-box">
+    <div class="neto-action-top">
+      <h4 class="neto-action-title">תוכנית פעולה קצרה לשבוע הראשון</h4>
+      <span class="neto-progress-pill" id="neto-checklist-status">0 / 4 הושלמו</span>
+    </div>
+    <ul class="neto-checklist" id="neto-checklist">
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="1">
+        <span><strong>סריקת חיובים חוזרים (10 דקות):</strong> לעבור על דף האשראי האחרון ולזהות מנויים או חיובים קבועים שכבר לא מביאים ערך.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="2">
+        <span><strong>הפרדה אוטומטית בתחילת חודש:</strong> להעביר את הסכום החודשי המתוכנן ליעד/קופת חירום לפני שההוצאות השוטפות "בולעות" אותו.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="3">
+        <span><strong>קביעת תקרת גמישות שבועית:</strong> להגדיר סכום ברור לבילויים, קניות ומשלוחים כדי למנוע גלישה לא מתוכננת בסוף החודש.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="4">
+        <span><strong>בדיקת מצב אחת לשבוע (5 דקות):</strong> להשוות יתרה נוכחית מול יעד הביניים ולעדכן רק כשצריך — בלי לנהל אקסל כל יום.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+  const cardsEl = document.getElementById('neto-insight-cards');
+  const checklistEl = document.getElementById('neto-checklist');
+  const statusEl = document.getElementById('neto-checklist-status');
+
+  function formatILS(val) {
+    return '₪' + Math.round(val).toLocaleString('he-IL');
+  }
+
+  function updateInsights() {
+    if (!cardsEl) return;
+    const startVal = Number(baselineEl && baselineEl.value) || 0;
+    const prevMonthly = Number(prevMonthlyEl && prevMonthlyEl.value) || 0;
+    const newMonthly = Number(newMonthlyEl && newMonthlyEl.value) || 0;
+    const months = Number(monthsEl && monthsEl.value) || 12;
+
+    const addedInPeriod = newMonthly * months;
+    const extraVsPrev = (newMonthly - prevMonthly) * months;
+    const estEssentialMonthly = 8500;
+    const extraMonthsCovered = (addedInPeriod / estEssentialMonthly).toFixed(1);
+
+    const paceLabel =
+      newMonthly > prevMonthly
+        ? 'קצב צבירה גבוה מהמסלול הקודם'
+        : newMonthly === prevMonthly
+        ? 'קצב זהה למסלול הקודם — שווה לבדוק מנופים להגדלה'
+        : 'קצב נמוך מהמסלול הקודם — מומלץ לבחון הוצאות קבועות';
+
+    cardsEl.innerHTML = `
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">איבחון קצב התקדמות</div>
+        <div class="neto-insight-main">${paceLabel}</div>
+        <p class="neto-insight-desc">במהלך ${months} חודשים תוסיף ${formatILS(addedInPeriod)} לקצב הנוכחי${
+          extraVsPrev > 0 ? ` — תוספת של ${formatILS(extraVsPrev)} לעומת המסלול הקודם.` : '.'
+        }</p>
+      </div>
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">משמעות פרקטית לקופת חירום</div>
+        <div class="neto-insight-main">כ-${extraMonthsCovered} חודשי מחיה בסיסיים</div>
+        <p class="neto-insight-desc">בהנחת הוצאות בסיס ממוצעות של ${formatILS(estEssentialMonthly)} לחודש, הצבירה בתקופה שווה לכרית ביטחון מוחשית.</p>
+      </div>
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">מאיפה מגיע הכוח האמיתי</div>
+        <div class="neto-insight-main">עקביות קטנה מנצחת קפיצות חד-פעמיות</div>
+        <p class="neto-insight-desc">הפרש של ${formatILS(Math.max(0, newMonthly - prevMonthly))} לחודש נשמע קטן ביום אחד, אבל מצטבר ל-${formatILS(
+          Math.max(0, extraVsPrev)
+        )} בתוך ${months} חודשים.</p>
+      </div>
+    `;
+  }
+
+  function updateChecklistStatus() {
+    if (!checklistEl || !statusEl) return;
+    const boxes = Array.from(checklistEl.querySelectorAll('input[type="checkbox"]'));
+    const checkedCount = boxes.filter((b) => b.checked).length;
+    statusEl.textContent = `${checkedCount} / ${boxes.length} הושלמו`;
+  }
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', updateInsights);
+    el.addEventListener('change', updateInsights);
+  });
+
+  if (checklistEl) {
+    checklistEl.addEventListener('change', updateChecklistStatus);
+  }
+
+  updateInsights();
+  updateChecklistStatus();
+})();
+</script>
+<!-- NeTo+ Valuable Insights & Polish End -->
 </body>
 </html>

@@ -269,7 +269,17 @@ app.post('/api/webhooks/payment', async (req, res) => {
     });
     const mailResult = await sendFulfillmentEmail(emailPayload);
 
-    sentOrders[orderId] = {
+    const incomingProfile = (req.body && req.body.profile) || {
+        plan: (req.body && (req.body.plan || req.body.tier || req.body.packageName)) || 'family-pro',
+        customerName: (req.body && (req.body.customerName || req.body.name)) || '',
+        focusGoal: (req.body && req.body.focusGoal) || '',
+        baseExpense: req.body && req.body.baseExpense,
+        protectionMonths: req.body && req.body.protectionMonths,
+        currentBalance: req.body && req.body.currentBalance,
+        monthlySaving: req.body && req.body.monthlySaving
+      };
+      sentOrders[orderId] = {
+        profile: incomingProfile,
       email: customerEmail,
       packageName,
       mailMode: mailResult.mode,

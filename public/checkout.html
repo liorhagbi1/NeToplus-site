@@ -186,6 +186,62 @@ a { color: inherit; text-decoration: none; }
   </style>
 </head>
 <body>
+<!-- NeTo+ Personal Fit Before Payment Start -->
+<section id="neto-checkout-personalize" dir="rtl" style="max-width:760px;margin:20px auto;padding:20px;border-radius:16px;background:#121620;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.25);">
+  <div style="font-size:12px;font-weight:700;color:#4ade80;margin-bottom:6px;">התאמה אישית של החבילה לצרכים שלך (30 שניות)</div>
+  <h3 style="margin:0 0 12px;font-size:19px;font-weight:800;">כדי שהקובץ והמערכת יותאמו אליך מראש</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+    <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#cbd5e1;">
+      מטרה מרכזית כרגע
+      <select id="fit-goal" style="padding:9px 10px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;">
+        <option value="השלמת קופת חירום וצבירה יציבה">השלמת קופת חירום וצבירה יציבה</option>
+        <option value="צמצום הוצאות וסגירת בלת&quot;מים">צמצום הוצאות וסגירת בלת"מים</option>
+        <option value="צמיחה והשקעה לטווח ארוך">צמיחה והשקעה לטווח ארוך</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#cbd5e1;">
+      הוצאות חודשיות בסיסיות (₪)
+      <input id="fit-base-exp" type="number" value="8500" min="0" step="100" style="padding:9px 10px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#cbd5e1;">
+      יעד חיסכון / הפקדה חודשית (₪)
+      <input id="fit-monthly-save" type="number" value="1500" min="0" step="100" style="padding:9px 10px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;">
+    </label>
+  </div>
+  <div id="fit-summary" style="font-size:13px;color:#e2e8f0;background:#0c0f16;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+    החבילה תותאם להוצאות בסיס של ₪8,500 וליעד צבירה של ₪1,500 בחודש (כ-₪18,000 בשנה לפני התאמות).
+  </div>
+</section>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const plan = params.get('plan') || 'family-pro';
+  const goalEl = document.getElementById('fit-goal');
+  const expEl = document.getElementById('fit-base-exp');
+  const saveEl = document.getElementById('fit-monthly-save');
+  const sumEl = document.getElementById('fit-summary');
+  if (!goalEl || !expEl || !saveEl || !sumEl) return;
+
+  function syncFit() {
+    const goal = goalEl.value;
+    const exp = Math.max(0, Number(expEl.value || 0));
+    const save = Math.max(0, Number(saveEl.value || 0));
+    const yearly = save * 12;
+    const profile = { plan, focusGoal: goal, baseExpense: exp, monthlySaving: save };
+    try {
+      localStorage.setItem('neto_selected_profile', JSON.stringify(profile));
+    } catch (e) {}
+    sumEl.innerHTML = `מסלול <strong>${plan}</strong> יותאם למטרה: <strong>${goal}</strong> | הוצאות בסיס: <strong>₪${exp.toLocaleString('he-IL')}</strong> | צבירה שנתית מתוכננת: <strong>₪${yearly.toLocaleString('he-IL')}</strong>.`;
+  }
+
+  goalEl.addEventListener('change', syncFit);
+  expEl.addEventListener('input', syncFit);
+  saveEl.addEventListener('input', syncFit);
+  syncFit();
+})();
+</script>
+<!-- NeTo+ Personal Fit Before Payment End -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand-logo">

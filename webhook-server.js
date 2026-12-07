@@ -150,6 +150,73 @@ app.get('/api/fulfillment/download', (req, res) => {
   return res.download(targetFile, 'family-pro.xlsx');
 });
 
+
+app.get('/api/fulfillment/order', (req, res) => {
+  const orderId = String(req.query.orderId || '').trim();
+  const email = String(req.query.email || '').trim().toLowerCase();
+
+  if (!orderId || !email) {
+    return res.status(400).json({ ok: false, error: 'יש להזין מספר הזמנה וכתובת אימייל' });
+  }
+
+  const sentOrders = loadSentOrders();
+  const record = sentOrders[orderId];
+
+  if (!record || String(record.email || '').toLowerCase() !== email) {
+    return res.status(403).json({
+      ok: false,
+      verified: false,
+      error: 'ההזמנה לא נמצאה או שטרם אושרה לתשלום'
+    });
+  }
+
+  const downloadUrl = `/api/fulfillment/download?orderId=${encodeURIComponent(
+    orderId
+  )}&email=${encodeURIComponent(email)}`;
+
+  return res.json({
+    ok: true,
+    verified: true,
+    orderId,
+    email: record.email,
+    packageName: record.packageName || 'NeTo+ Pro Studio',
+    sentAt: record.sentAt || null,
+    downloadUrl
+  });
+});
+
+app.get('/api/fulfillment/download', (req, res) => {
+  const orderId = String(req.query.orderId || '').trim();
+  const email = String(req.query.email || '').trim().toLowerCase();
+
+  if (!orderId || !email) {
+    return res.status(400).json({ ok: false, error: 'Missing orderId or email' });
+  }
+
+  const sentOrders = loadSentOrders();
+  const record = sentOrders[orderId];
+
+  if (!record || String(record.email || '').toLowerCase() !== email) {
+    return res.status(403).json({
+      ok: false,
+      error: 'Order not verified or payment not completed'
+    });
+  }
+
+  const fileCandidates = [
+    path.join(__dirname, 'public', 'files', 'family-pro.xlsx'),
+    path.join(__dirname, 'files', 'family-pro.xlsx'),
+    path.join(__dirname, 'family-pro.xlsx')
+  ];
+  const targetFile = fileCandidates.find((p) => fs.existsSync(p));
+
+  if (!targetFile) {
+    return res.status(404).json({ ok: false, error: 'Product file not found' });
+  }
+
+  return res.download(targetFile, 'family-pro.xlsx');
+});
+
 app.post('/api/webhooks/payment', async (req, res) => {
   try {
     const webhookSecret = process.env.WEBHOOK_SECRET;

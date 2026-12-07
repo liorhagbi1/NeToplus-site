@@ -1551,5 +1551,59 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
   </div>
 </section>
 <!-- NeTo+ Package Breakdown Before Payment End -->
+<!-- NeTo+ Paid Customer Fulfillment Unlock Start -->
+<section id="neto-paid-unlock" dir="rtl" style="max-width:880px;margin:24px auto 36px;padding:22px;border-radius:16px;background:#121620;color:#f4f6fb;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(255,255,255,0.08);">
+  <span style="display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(96,165,250,0.15);color:#93c5fd;margin-bottom:6px;">גישה לרוכשים בלבד</span>
+  <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">מימוש רכישה והורדת קובץ התכנון</h3>
+  <p style="margin:0 0 14px;font-size:13.5px;color:#cbd5e1;">
+    הקובץ והכלים המלאים נפתחים רק לאחר אישור תשלום. הזן את מספר ההזמנה והאימייל שאיתם רכשת כדי לאמת ולפתוח את ההורדה.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+    <input id="unlock-order-id" type="text" placeholder="מספר הזמנה (Order ID)" style="flex:1;min-width:190px;padding:9px 12px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;font-size:13.5px;">
+    <input id="unlock-email" type="email" placeholder="אימייל הרכישה" style="flex:1;min-width:210px;padding:9px 12px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;font-size:13.5px;">
+    <button id="unlock-verify-btn" type="button" style="padding:9px 16px;border-radius:9px;border:none;background:#4ade80;color:#081017;font-weight:800;font-size:13.5px;cursor:pointer;">אמת הזמנה ופתח גישה</button>
+  </div>
+  <div id="unlock-status" style="font-size:13.5px;line-height:1.55;color:#cbd5e1;background:#0c0f16;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
+    טרם בוצע אימות הזמנה. לרכישה חדשה: <a href="/checkout.html" style="color:#4ade80;font-weight:700;">עבור לעמוד התשלום</a>.
+  </div>
+</section>
+
+<script>
+(function () {
+  const btn = document.getElementById('unlock-verify-btn');
+  const orderInput = document.getElementById('unlock-order-id');
+  const emailInput = document.getElementById('unlock-email');
+  const statusBox = document.getElementById('unlock-status');
+  if (!btn || !orderInput || !emailInput || !statusBox) return;
+
+  async function verifyOrder() {
+    const orderId = orderInput.value.trim();
+    const email = emailInput.value.trim();
+    if (!orderId || !email) {
+      statusBox.innerHTML = '<span style="color:#f87171;">נא להזין גם מספר הזמנה וגם כתובת אימייל.</span>';
+      return;
+    }
+    statusBox.textContent = 'מאמת הזמנה מול השרת...';
+    try {
+      const url = `/api/fulfillment/order?orderId=${encodeURIComponent(orderId)}&email=${encodeURIComponent(email)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok || !data.verified) {
+        statusBox.innerHTML = `<span style="color:#f87171;">${data.error || 'ההזמנה לא אומתה.'}</span> אם עדיין לא רכשת — <a href="/checkout.html" style="color:#4ade80;font-weight:700;">עבור לתשלום</a>.`;
+        return;
+      }
+      statusBox.innerHTML = `
+        <div style="color:#4ade80;font-weight:700;margin-bottom:6px;">ההזמנה אומתה בהצלחה! (${data.packageName})</div>
+        <a href="${data.downloadUrl}" style="display:inline-block;text-decoration:none;padding:8px 14px;border-radius:8px;background:#4ade80;color:#081017;font-weight:800;font-size:13px;">הורד קובץ תכנון וקופת חירום (family-pro.xlsx)</a>
+      `;
+    } catch (e) {
+      statusBox.innerHTML = '<span style="color:#f87171;">שגיאת תקשורת בעת בדיקת ההזמנה. נסה שוב.</span>';
+    }
+  }
+
+  btn.addEventListener('click', verifyOrder);
+})();
+</script>
+<!-- NeTo+ Paid Customer Fulfillment Unlock End -->
 </body>
 </html>

@@ -562,5 +562,21 @@ a { color: inherit; text-decoration: none; }
   attachProfileToInputs();
 })();
 </script>
+<script>
+(function () {
+  try {
+    const saved = localStorage.getItem('neto_selected_profile');
+    if (!saved) return;
+    const p = JSON.parse(saved);
+    const goalEl = document.getElementById('fit-goal');
+    const expEl = document.getElementById('fit-base-exp');
+    const saveEl = document.getElementById('fit-monthly-save');
+    if (goalEl && p.focusGoal) goalEl.value = p.focusGoal;
+    if (expEl && typeof p.baseExpense !== 'undefined') expEl.value = p.baseExpense;
+    if (saveEl && typeof p.monthlySaving !== 'undefined') saveEl.value = p.monthlySaving;
+    if (goalEl) goalEl.dispatchEvent(new Event('change'));
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

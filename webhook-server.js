@@ -348,6 +348,12 @@ app.post('/api/profile', (req, res) => {
   return res.json({ ok: true, profile: profileData });
 });
 
+
+const { registerStatementParser } = require('./statement-parser');
+if (typeof app !== 'undefined') {
+  registerStatementParser(app);
+}
+
 app.listen(PORT, () => {
   console.log(`NeTo+ fulfillment server listening on port ${PORT}`);
 });

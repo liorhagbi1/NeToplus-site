@@ -1759,5 +1759,149 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 })();
 </script>
 <!-- NeTo+ Profile Restore & 3-Min Onboarding End -->
+<!-- NeTo+ Credit Card Statement Upload & Auto-Tune Start -->
+<section id="neto-statement-uploader" dir="rtl" style="max-width:880px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(96,165,250,0.32);">
+  <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:4px;">התאמה אוטומטית מפירוט אשראי</div>
+  <h3 style="margin:0 0 6px;font-size:19px;font-weight:900;">העלה תמונה של פירוט האשראי — והמערכת תכוון את התוכנית אליך</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+    בחר צילום מסך או תמונה של פירוט אשראי. תוכל לבדוק ולתקן את הסכומים המרוכזים לפני שהמערכת מעדכנת את התוכנית והחיסכון הריאלי שלך.
+  </p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+    <input id="nsu-file" type="file" accept="image/*" style="flex:1;min-width:220px;padding:8px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#e2e8f0;font-size:13px;">
+    <button id="nsu-analyze" type="button" style="padding:10px 16px;border-radius:10px;border:none;background:#38bdf8;color:#081018;font-weight:900;font-size:13.5px;cursor:pointer;">
+      נתח תמונה והתאם תוכנית
+    </button>
+  </div>
+
+  <div id="nsu-review" style="display:none;margin-top:14px;padding:14px;border-radius:12px;background:#0b0f17;border:1px solid rgba(74,222,128,0.3);">
+    <div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:8px;">בדיקה ואישור סכומים מתוך הפירוט לפני עדכון התוכנית:</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:700;">
+        הוצאות קבועות (₪)
+        <input id="nsu-fixed" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:700;">
+        הוצאות משתנות (₪)
+        <input id="nsu-var" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:700;">
+        מזון ומשלוחים (₪)
+        <input id="nsu-food" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:700;">
+        בילויים וקניות שוטפות (₪)
+        <input id="nsu-life" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
+      </label>
+    </div>
+    <div id="nsu-notes" style="margin-top:8px;font-size:12px;color:#94a3b8;"></div>
+    <button id="nsu-apply" type="button" style="margin-top:12px;padding:10px 16px;border-radius:10px;border:none;background:#4ade80;color:#07130c;font-weight:900;font-size:13.5px;cursor:pointer;">
+      אשר ועדכן את התוכנית האישית שלי ✓
+    </button>
+    <div id="nsu-status" style="margin-top:10px;font-size:13px;color:#facc15;font-weight:700;"></div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const fileEl = document.getElementById('nsu-file');
+  const btnEl = document.getElementById('nsu-analyze');
+  const revEl = document.getElementById('nsu-review');
+  const fixEl = document.getElementById('nsu-fixed');
+  const varEl = document.getElementById('nsu-var');
+  const foodEl = document.getElementById('nsu-food');
+  const lifeEl = document.getElementById('nsu-life');
+  const notesEl = document.getElementById('nsu-notes');
+  const applyEl = document.getElementById('nsu-apply');
+  const statusEl = document.getElementById('nsu-status');
+  if (!fileEl || !btnEl || !revEl || !applyEl) return;
+
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        const comma = res.indexOf(',');
+        resolve(comma >= 0 ? res.slice(comma + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  btnEl.addEventListener('click', async () => {
+    const f = fileEl.files && fileEl.files[0];
+    if (!f) {
+      revEl.style.display = 'block';
+      fixEl.value = 5200;
+      varEl.value = 3600;
+      foodEl.value = 1620;
+      lifeEl.value = 1260;
+      notesEl.textContent = 'לא נבחרה תמונה — הוצגו ערכי דוגמה לבדיקה; תוכל לערוך כל שדה ידנית לפני אישור.';
+      return;
+    }
+    btnEl.disabled = true;
+    btnEl.textContent = 'מנתח תמונה...';
+    try {
+      const b64 = await toBase64(f);
+      const resp = await fetch('/api/parse-statement', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageBase64: b64, mimeType: f.type || 'image/jpeg' })
+      });
+      const data = await resp.json();
+      const ex = (data && data.extracted) || {};
+      fixEl.value = Number(ex.fixedExpense || 0);
+      varEl.value = Number(ex.variableExpense || 0);
+      foodEl.value = Number(ex.foodAndDelivery || 0);
+      lifeEl.value = Number(ex.lifestyleAndImpulse || 0);
+      notesEl.textContent = ex.notes || 'בדוק את הסכומים והתאם אם צריך לפני הלחיצה על אישור.';
+      revEl.style.display = 'block';
+    } catch (e) {
+      revEl.style.display = 'block';
+      notesEl.textContent = 'הזן או תקן את הסכומים המרוכזים מתוך הפירוט ולאחר מכן לחץ על אישור.';
+    } finally {
+      btnEl.disabled = false;
+      btnEl.textContent = 'נתח תמונה והתאם תוכנית';
+    }
+  });
+
+  applyEl.addEventListener('click', () => {
+    const fixedExpense = Math.max(0, Number(fixEl.value || 0));
+    const variableExpense = Math.max(0, Number(varEl.value || 0));
+    const foodAndDelivery = Math.max(0, Number(foodEl.value || 0));
+    const lifestyleAndImpulse = Math.max(0, Number(lifeEl.value || 0));
+    const realisticSave = Math.max(0, Math.round((variableExpense * 0.20) / 10) * 10);
+
+    let existing = {};
+    try { existing = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}'); } catch (e) {}
+    const updated = Object.assign({}, existing, {
+      fixedExpense,
+      variableExpense,
+      baseExpense: fixedExpense + variableExpense,
+      foodAndDelivery,
+      lifestyleAndImpulse,
+      monthlySaving: realisticSave,
+      updatedFromStatementAt: new Date().toISOString()
+    });
+    try { localStorage.setItem('neto_selected_profile', JSON.stringify(updated)); } catch (e) {}
+    if (window.fetch) {
+      fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated)
+      }).catch(() => {});
+    }
+
+    const pFix = document.getElementById('npf-fixed');
+    const pVar = document.getElementById('npf-var');
+    if (pFix) { pFix.value = fixedExpense; pFix.dispatchEvent(new Event('input')); }
+    if (pVar) { pVar.value = variableExpense; pVar.dispatchEvent(new Event('input')); }
+
+    statusEl.textContent = `התוכנית עודכנה: הוצאות קבועות ${fixedExpense.toLocaleString('he-IL')} ₪, משתנות ${variableExpense.toLocaleString('he-IL')} ₪, יעד חיסכון ריאלי מומלץ ${realisticSave.toLocaleString('he-IL')} ₪/חודש.`;
+  });
+})();
+</script>
+<!-- NeTo+ Credit Card Statement Upload & Auto-Tune End -->
 </body>
 </html>

@@ -2342,5 +2342,87 @@ a { color: inherit; text-decoration: none; }
 })();
 </script>
 <!-- NeTo+ Unified Matcher & Goal Accelerator End -->
+<!-- NeTo+ Personal Income & Expense Fit Advisor Start -->
+<section id="neto-personal-fit-advisor" dir="rtl" style="max-width:880px;margin:24px auto;padding:22px;border-radius:16px;background:#111722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.28);">
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:4px;">אבחון הוצאות והכנסות אישי</div>
+  <h3 style="margin:0 0 6px;font-size:20px;font-weight:900;">גלה איזו תוכנית וכמה חיסכון חודשי באמת מתאימים לך</h3>
+  <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+    הזן את ההכנסה וההוצאות שלך כדי לראות מרווח חודשי אמיתי, חיסכון ריאלי שתצליח לעמוד בו, והמלצת תוכנית שמשתנה לפי הצרכים שלך.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      פרופיל
+      <select id="npf-profile" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:13.5px;">
+        <option value="פרטי">פרטי</option>
+        <option value="משפחה" selected>משפחה</option>
+        <option value="עצמאי">עצמאי</option>
+      </select>
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      הכנסה חודשית נטו (₪)
+      <input id="npf-income" type="number" min="0" step="100" value="12000" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      הוצאות קבועות (₪)
+      <input id="npf-fixed" type="number" min="0" step="100" value="5200" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      הוצאות משתנות (₪)
+      <input id="npf-var" type="number" min="0" step="100" value="3600" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+  </div>
+
+  <div id="npf-summary" style="margin-top:14px;padding:13px 15px;border-radius:12px;background:#0b0f17;border:1px solid rgba(250,204,21,0.3);font-size:13.5px;color:#f8fafc;line-height:1.6;"></div>
+</section>
+
+<script>
+(function () {
+  const profEl = document.getElementById('npf-profile');
+  const incEl = document.getElementById('npf-income');
+  const fixEl = document.getElementById('npf-fixed');
+  const varEl = document.getElementById('npf-var');
+  const outEl = document.getElementById('npf-summary');
+  if (!profEl || !incEl || !fixEl || !varEl || !outEl) return;
+
+  function updatePersonalFit() {
+    const prof = profEl.value;
+    const inc = Math.max(0, Number(incEl.value || 0));
+    const fix = Math.max(0, Number(fixEl.value || 0));
+    const vr = Math.max(0, Number(varEl.value || 0));
+    const totalExp = fix + vr;
+    const margin = inc - totalExp;
+    const realisticSave = Math.max(0, Math.round((Math.max(0, margin) + vr * 0.20) / 10) * 10);
+    const yearlySave = realisticSave * 12;
+
+    let recPlan = 'בסיסי (69 ₪) — מתאים לבניית הרגל וכרית התחלה פשוטה';
+    if (prof === 'עצמאי') {
+      recPlan = 'עצמאי / עסק קטן Pro (129 ₪) — מתאים לתזרים משתנה, כרית מס ובלת"ם';
+    } else if (prof === 'משפחה') {
+      recPlan = 'משפחתי 360° (99 ₪) — מתאים להגנה למשק הבית, בלת"מים ויעדים משותפים';
+    }
+
+    const personalData = {
+      audienceType: prof,
+      netIncome: inc,
+      fixedExpense: fix,
+      variableExpense: vr,
+      baseExpense: totalExp,
+      monthlySaving: realisticSave
+    };
+    try { localStorage.setItem('neto_selected_profile', JSON.stringify(personalData)); } catch (e) {}
+
+    outEl.innerHTML = `
+      <div><strong>התוכנית הכי מותאמת עבורך:</strong> <span style="color:#facc15;">${recPlan}</span></div>
+      <div>מרווח חודשי נוכחי: <strong>₪${margin.toLocaleString('he-IL')}</strong> | חיסכון חודשי ריאלי מומלץ: <strong style="color:#4ade80;">₪${realisticSave.toLocaleString('he-IL')}</strong> (כ-<strong>₪${yearlySave.toLocaleString('he-IL')}</strong> בשנה)</div>
+    `;
+  }
+
+  [profEl, incEl, fixEl, varEl].forEach((el) => el.addEventListener('input', updatePersonalFit));
+  profEl.addEventListener('change', updatePersonalFit);
+  updatePersonalFit();
+})();
+</script>
+<!-- NeTo+ Personal Income & Expense Fit Advisor End -->
 </body>
 </html>

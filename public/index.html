@@ -2093,5 +2093,60 @@ a { color: inherit; text-decoration: none; }
 })();
 </script>
 <!-- NeTo+ All-In-One Quick Matcher End -->
+<!-- NeTo+ 12-Month Impact Simulator Start -->
+<section id="neto-impact-simulator" dir="rtl" style="max-width:860px;margin:24px auto;padding:20px 22px;border-radius:16px;background:#111722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.25);">
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:4px;">סימולטור תוצאה ב-12 חודשים</div>
+  <h3 style="margin:0 0 6px;font-size:19px;font-weight:900;">ראה כמה כסף תצבור בשנה כשמשלבים צמצום זליגה והגדלת הכנסה</h3>
+  <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+    הזן מספרים משוערים — בלי להתחייב לכלום — וראה את ההבדל בצבירה השנתית לפני בלת"מים.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      חיסכון חודשי נוכחי (₪)
+      <input id="nis-base-save" type="number" min="0" step="100" value="1500" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      צמצום זליגות בחודש (₪)
+      <input id="nis-cut" type="number" min="0" step="100" value="600" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#e2e8f0;font-weight:700;">
+      תוספת הכנסה / עמלות / תמחור (₪)
+      <input id="nis-inc" type="number" min="0" step="100" value="800" style="padding:9px 11px;border-radius:10px;border:1px solid #2b364d;background:#0b0f17;color:#fff;font-size:14px;">
+    </label>
+  </div>
+
+  <div id="nis-result" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#0b0f17;border:1px solid rgba(250,204,21,0.28);font-size:13.5px;color:#f8fafc;line-height:1.55;"></div>
+</section>
+
+<script>
+(function () {
+  const bEl = document.getElementById('nis-base-save');
+  const cEl = document.getElementById('nis-cut');
+  const iEl = document.getElementById('nis-inc');
+  const rEl = document.getElementById('nis-result');
+  if (!bEl || !cEl || !iEl || !rEl) return;
+
+  function calcSim() {
+    const baseM = Math.max(0, Number(bEl.value || 0));
+    const cutM = Math.max(0, Number(cEl.value || 0));
+    const incM = Math.max(0, Number(iEl.value || 0));
+    const newM = baseM + cutM + incM;
+    const baseY = baseM * 12;
+    const newY = newM * 12;
+    const diffY = newY - baseY;
+
+    rEl.innerHTML = `
+      צבירה שנתית בקצב הנוכחי: <strong>₪${baseY.toLocaleString('he-IL')}</strong> →
+      עם המהלך המשולב (<strong>₪${newM.toLocaleString('he-IL')}</strong> לחודש): <strong>₪${newY.toLocaleString('he-IL')}</strong> בשנה
+      (<span style="color:#4ade80;font-weight:800;">+₪${diffY.toLocaleString('he-IL')}</span> תוספת שנתית).
+    `;
+  }
+
+  [bEl, cEl, iEl].forEach((el) => el.addEventListener('input', calcSim));
+  calcSim();
+})();
+</script>
+<!-- NeTo+ 12-Month Impact Simulator End -->
 </body>
 </html>

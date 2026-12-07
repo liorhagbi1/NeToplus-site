@@ -1,0 +1,1619 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeTo+ | תבניות פיננסיות מותאמות, סימולטור ומחולל תוכנית חיסכון מאשראי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+
+:root {
+  --bg-obsidian: #070a10;
+  --bg-card: rgba(17, 25, 42, 0.78);
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-gold: rgba(212, 175, 55, 0.45);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --gold: #d4af37;
+  --gold-bright: #f3d268;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --rose: #fb7185;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-lux: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Heebo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.11), transparent 36%),
+              radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 34%),
+              var(--bg-obsidian);
+  color: var(--text-primary);
+  line-height: 1.65;
+  min-height: 100vh;
+  direction: rtl;
+}
+
+a { color: inherit; text-decoration: none; }
+.container { width: min(1180px, 92%); margin: 0 auto; }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(18px);
+  background: rgba(7, 10, 16, 0.78);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  gap: 16px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #070a10;
+  font-weight: 900;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+}
+
+.brand-logo span.plus { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 100%);
+  color: #080b12;
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.25);
+}
+
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(212, 175, 55, 0.38); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+}
+
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-gold); }
+
+.btn-emerald {
+  background: linear-gradient(135deg, #34d399, var(--emerald));
+  color: #04130d;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.24);
+}
+
+.btn-emerald:hover { transform: translateY(-2px); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lux);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(212, 175, 55, 0.11);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: var(--gold-bright);
+}
+
+.section { padding: 72px 0; }
+.section-header { text-align: center; max-width: 700px; margin: 0 auto 44px; }
+.section-header h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 12px 0; }
+.section-header p { color: var(--text-secondary); font-size: 1.04rem; }
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 34px 0;
+  margin-top: 40px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 820px) { .nav-links { display: none; } }
+
+    .hero { padding: 64px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+    .hero h1 { font-size: clamp(2.15rem, 4.3vw, 3.45rem); line-height: 1.15; font-weight: 900; letter-spacing: -0.025em; margin: 16px 0; }
+    .hero h1 .accent { background: linear-gradient(135deg, var(--gold-bright), var(--gold), #fef08a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p.lead { font-size: 1.12rem; color: var(--text-secondary); max-width: 590px; margin-bottom: 24px; }
+    .profile-switcher { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .profile-chip { padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: var(--text-secondary); font-family: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s ease; }
+    .profile-chip.active, .profile-chip:hover { border-color: var(--gold); color: var(--gold-bright); background: rgba(212,175,55,0.12); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+
+    .showcase-card { padding: 26px; }
+    .kpi-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+    .kpi-box { background: rgba(7, 10, 16, 0.72); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: var(--radius-md); padding: 15px; }
+    .kpi-box .label { font-size: 0.82rem; color: var(--text-secondary); }
+    .kpi-box .val { font-size: 1.42rem; font-weight: 800; margin-top: 4px; }
+    .val-gold { color: var(--gold-bright); }
+    .val-emerald { color: #34d399; }
+
+    .sim-box { padding: 32px; }
+    .sim-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start; }
+    .slider-group { margin-bottom: 20px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; }
+    .slider-val { color: var(--gold-bright); font-weight: 800; font-size: 1.05rem; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); height: 7px; border-radius: 999px; cursor: pointer; }
+    .sim-result-panel { background: rgba(7, 10, 16, 0.78); border: 1px solid var(--border-gold); border-radius: var(--radius-lg); padding: 24px; }
+    .result-big { font-size: 2.25rem; font-weight: 900; color: #34d399; margin: 6px 0 4px; }
+
+    .analyzer-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; align-items: start; }
+    .form-control-lux { width: 100%; background: rgba(7, 10, 16, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-md); color: var(--text-primary); font-family: inherit; font-size: 0.95rem; padding: 12px 14px; outline: none; }
+    .form-control-lux:focus { border-color: var(--gold); }
+    textarea.form-control-lux { min-height: 185px; resize: vertical; line-height: 1.55; }
+    .upload-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(212, 175, 55, 0.35); font-size: 0.88rem; color: var(--text-secondary); }
+    .plan-item-row { background: rgba(7, 10, 16, 0.72); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 13px 15px; margin-bottom: 10px; }
+    .plan-item-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+    .plan-item-sub { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); margin-top: 5px; }
+    .save-tag { color: #34d399; font-weight: 700; }
+    .leak-card { background: rgba(251, 113, 133, 0.08); border: 1px solid rgba(251, 113, 133, 0.28); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 10px; font-size: 0.88rem; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+    .price-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .price-card:hover { transform: translateY(-6px); border-color: var(--border-gold); }
+    .price-card.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, rgba(212, 175, 55, 0.10), rgba(17, 25, 42, 0.88)); }
+    .price-amount { font-size: 2.5rem; font-weight: 900; margin: 12px 0 6px; }
+    .price-amount span { font-size: 0.92rem; font-weight: 500; color: var(--text-secondary); }
+    .arch-tag { display: inline-block; padding: 6px 10px; border-radius: 8px; background: rgba(255,255,255,0.05); font-size: 0.82rem; color: var(--gold-bright); margin-bottom: 12px; }
+    .feature-list { list-style: none; margin: 16px 0 24px; display: grid; gap: 10px; color: var(--text-secondary); font-size: 0.92rem; }
+    .feature-list li::before { content: "✦ "; color: var(--gold-bright); font-weight: 700; margin-left: 6px; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .sim-layout, .analyzer-layout, .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<!-- NeTo+ Conversion & Accessibility Hero Start -->
+<section id="neto-hero-pitch" dir="rtl" style="max-width:920px;margin:24px auto 20px;padding:26px;border-radius:18px;background:linear-gradient(135deg,#141b29 0%,#0e131d 100%);color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.22);box-shadow:0 16px 40px rgba(0,0,0,0.3);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+    <span style="display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(74,222,128,0.16);color:#4ade80;">NeTo+ Pro Studio • תכנון פיננסי בלי סרבול</span>
+    <span style="font-size:12.5px;color:#cbd5e1;">אספקה וקבצים נפתחים מיד לאחר תשלום</span>
+  </div>
+  <h1 style="margin:0 0 10px;font-size:28px;line-height:1.25;font-weight:800;color:#ffffff;">
+    תראה איפה היית, תבנה קופת חירום אמיתית — ותעמוד ביעד בלי לקרוס באמצע החודש
+  </h1>
+  <p style="margin:0 0 18px;font-size:15px;line-height:1.65;color:#cbd5e1;max-width:760px;">
+    כלי אחד פשוט שמחבר בין סימולטור קצב התקדמות, התמודדות חכמה עם בלת"מים וחריגות, וטבלת תכנון מוכנה עם נוסחאות — כדי שתדע בדיוק מה לעשות בכל חודש.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+    <a href="#neto-package-breakdown" style="text-decoration:none;padding:11px 20px;border-radius:11px;background:#4ade80;color:#071018;font-weight:800;font-size:14px;">מה כלול ואיך מצטרפים</a>
+    <a href="/checkout.html" style="text-decoration:none;padding:11px 18px;border-radius:11px;background:rgba(255,255,255,0.07);color:#f8fafc;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,0.14);">מעבר ישר לתשלום</a>
+    <a href="/portal.html" style="text-decoration:none;padding:11px 16px;border-radius:11px;color:#93c5fd;font-weight:600;font-size:13.5px;">כבר רכשת? כניסה לפורטל הלקוחות</a>
+  </div>
+</section>
+<!-- NeTo+ Conversion & Accessibility Hero End -->
+<!-- NETOPLUS_CUSTOMER_CLARITY_V1 -->
+<style>
+  #netoplus-clarity-banner {
+    direction: rtl;
+    text-align: right;
+    margin: 20px auto;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    color: #f8fafc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35);
+  }
+  #netoplus-clarity-banner h2 {
+    margin: 0 0 10px 0;
+    color: #ffffff;
+    font-size: 1.32rem;
+    font-weight: 800;
+  }
+  #netoplus-clarity-banner h3 {
+    margin: 18px 0 8px 0;
+    color: #7dd3fc;
+    font-size: 1.04rem;
+    font-weight: 700;
+  }
+  #netoplus-clarity-banner p {
+    margin: 0 0 12px 0;
+    color: #e2e8f0;
+    font-size: 0.97rem;
+  }
+  .netoplus-clarity-fit {
+    background: rgba(56, 189, 248, 0.1);
+    border-right: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 12px 0 16px 0;
+    color: #f1f5f9;
+    font-size: 0.95rem;
+  }
+  .netoplus-clarity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .netoplus-clarity-card {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 15px;
+  }
+  .netoplus-clarity-card strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 1rem;
+  }
+  .netoplus-clarity-card span {
+    display: block;
+    color: #cbd5e1;
+    font-size: 0.91rem;
+  }
+  .netoplus-clarity-steps {
+    margin: 8px 0 0 0;
+    padding-right: 20px;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+  }
+  .netoplus-clarity-steps li {
+    margin-bottom: 6px;
+  }
+  .netoplus-clarity-support {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: #ecfdf5;
+    font-size: 0.94rem;
+  }
+  .netoplus-clarity-support strong {
+    color: #6ee7b7;
+  }
+  .netoplus-cta-row {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .netoplus-buy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff !important;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-decoration: none !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .netoplus-buy-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+  .netoplus-buy-note {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+  }
+</style>
+<section id="netoplus-clarity-banner" aria-label="מה נותן לך NeTo+">
+  <h2>עובד קשה — אבל בסוף החודש עדיין לא מבין איפה הכסף נעלם?</h2>
+  <p>
+    המוצר הזה נוצר בדיוק למי שמרגיש שהוא נותן עבודה, מכניס כסף, אבל לא מצליח לבנות חיסכון אמיתי ולהתקדם למטרות שלו. במקום תחושת תסכול או ניחושים, <strong>NeTo+</strong> נותנת לך תמונה ברורה, פשוטה ומדויקת של התזרים, מאתרת את הדליפות השקטות בשגרה, ומראה לך צעד-אחר-צעד איך להפוך את המאמץ שלך להתקדמות שמורגשת בחשבון.
+  </p>
+
+  <div class="netoplus-clarity-fit">
+    <strong>למי זה מתאים במיוחד?</strong> לכל מי שעובד קשה ולא מבין איך הוא לא מצליח לחסוך — ורוצה סוף סוף שיטה ברורה, אישית וקלה ליישום שמחברת בין היומיום לבין המטרה שלו.
+  </div>
+
+  <h3>מה מחכה לך בפנים ואיזה ערך זה נותן לך?</h3>
+  <div class="netoplus-clarity-grid">
+    <div class="netoplus-clarity-card">
+      <strong>טבלת חיסכון אישית ומותאמת אליך</strong>
+      <span>מקבלים גישה לטבלת חיסכון אישית שבנויה לצרכים ולמטרות שלך — כך שתדע בדיוק כמה אפשר להפריש בכל חודש ואיך כל צעד מקרב אותך ליעד בלי לחנוק את השגרה.</span>
+    </div>
+    <div class="netoplus-clarity-card">
+      <strong>איתור "דליפות" קטנות שחוזרות על עצמן</strong>
+      <span>רואים בצורה חדה איך הוצאות קטנות ומשתנות מצטברות במהלך החודש, ואיפה אפשר לייצר מרווח נשימה אמיתי מבלי לוותר על החיים עצמם.</span>
+    </div>
+    <div class="netoplus-clarity-card">
+      <strong>סימולטור תזרים ויעדים שמראה תוצאות</strong>
+      <span>בודקים מראש איך שינוי קטן בהוצאות או תוספת לחיסכון משפיעים על הזמן שייקח להגיע ליעד — ובונים תוכנית שמתאימה למציאות שלך.</span>
+    </div>
+  </div>
+
+  <h3>איך מתחילים ב-3 צעדים פשוטים?</h3>
+  <ol class="netoplus-clarity-steps">
+    <li><strong>לוחצים על "מלא דוגמה" או מזינים נתונים ראשוניים</strong> כדי לראות מיד איך המערכת והסימולטור עובדים.</li>
+    <li><strong>מכניסים את הנתונים האמיתיים שלך</strong> (הכנסה נטו, הוצאות קבועות, הוצאות משתנות והמטרה שאליה מכוונים).</li>
+    <li><strong>עובדים עם טבלת החיסכון האישית והסיכום</strong> כדי לשמור על עקביות, לעקוב אחרי ההתקדמות ולראות את הפער נסגר.</li>
+  </ol>
+
+  <div class="netoplus-clarity-support">
+    <strong>יש שירות לקוחות זמין ועזרה לאורך הדרך:</strong> נתקעת עם נתון, לא בטוח איך להתאים את טבלת החיסכון למטרה שלך, או צריך הכוונה? יש לך כתובת זמינה ועזרה אמיתית כדי שתפיק מהמוצר את המקסימום.
+  </div>
+
+  <div class="netoplus-cta-row">
+    <a class="netoplus-buy-btn" href="checkout.html">לרכישה וגישה ל-NeTo+</a>
+    <span class="netoplus-buy-note">כולל גישה לטבלת חיסכון אישית המותאמת לצרכים שלך + עזרה ושירות לקוחות זמין</span>
+  </div>
+</section>
+<!-- /NETOPLUS_CUSTOMER_CLARITY_V1 -->
+
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo">
+        <div class="brand-mark">N+</div>
+        <div>Ne<span class="plus">To+</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#simulator">סימולטור הון ותרחישים</a>
+        <a href="#statement-plan">מאתר דליפות מאשראי</a>
+        <a href="#pricing">3 תבניות ייעודיות</a>
+        <a href="/portal.html">פורטל לקוחות</a>
+      </div>
+      <div class="nav-actions">
+        <a href="/portal.html" class="btn btn-ghost">כניסה לפורטל</a>
+        <a href="#pricing" class="btn btn-gold">בחר תבנית</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">✦ Private Financial Architecture • NeTo+</div>
+        <h1>
+          לכל שלב בחיים יש <span class="accent">תבנית פיננסית אחרת</span> — מדויקת עבורך
+        </h1>
+        <p class="lead">
+          בחר פרופיל לדוגמה בלחיצה, בדוק כמה נטו פנוי תייצר בסימולטור, העלה פירוט אשראי כדי לאתר דליפות כסף ולייצא קובץ אקסל שכבר מאוכלס בתנועות שלך.
+        </p>
+
+        <div style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:8px;">הדגמה חיה לפי פרופיל:</div>
+        <div class="profile-switcher" id="profileSwitcher">
+          <button type="button" class="profile-chip" data-profile="single">רווק/ה — שליטה יומית</button>
+          <button type="button" class="profile-chip active" data-profile="family">משפחה — תכנון 360°</button>
+          <button type="button" class="profile-chip" data-profile="freelancer">עצמאי / עסק — מס ונטו</button>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#pricing" class="btn btn-gold">השוואת 3 התבניות</a>
+          <a href="#statement-plan" class="btn btn-ghost">נתח פירוט אשראי + ייצוא אקסל</a>
+        </div>
+      </div>
+
+      <div class="card showcase-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.05rem;" id="heroProfileTitle">פרופיל פעיל: משפחה (₪99)</strong>
+          <span class="pill" style="background:var(--emerald-soft); border-color:rgba(16,185,129,0.35); color:#34d399;">סימולציה חיה</span>
+        </div>
+        <div class="kpi-mini-grid">
+          <div class="kpi-box">
+            <div class="label">נטו פנוי חודשי משופר</div>
+            <div class="val val-emerald" id="heroNetVal">₪7,290</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">הון מצטבר ב-12 חודשים</div>
+            <div class="val val-gold" id="heroAnnualVal">₪87,480</div>
+          </div>
+        </div>
+        <div style="background:rgba(7,10,16,0.65); border-radius:var(--radius-md); padding:15px; border:1px solid rgba(255,255,255,0.06); font-size:0.88rem; color:var(--text-secondary);" id="heroProfileDesc">
+          מבנה של 3 לשוניות נפרדות: דשבורד 12 חודשים, הפרדת הוצאות קבועות/משתנות, וחישוב אוטומטי לקרן חירום משפחתית.
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SIMULATOR + WHAT-IF SCENARIO -->
+  <section id="simulator" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">סימולטור הון ותרחישי "מה יקרה אם"</div>
+        <h2>בדוק תוך שניות איך החלטות משפיעות על הנטו שלך</h2>
+        <p>הזז את ההכנסה, ההוצאות, אחוז ההתייעלות או הוסף התחייבות/חיסכון חדש כדי לראות את ההשפעה השנתית.</p>
+      </div>
+
+      <div class="card sim-box">
+        <div class="sim-layout">
+          <div>
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>הכנסה חודשית נטו</span>
+                <span class="slider-val" id="simIncomeLabel">₪18,000</span>
+              </div>
+              <input type="range" id="simIncome" min="6000" max="60000" step="500" value="18000" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>הוצאות חודשיות שוטפות</span>
+                <span class="slider-val" id="simExpenseLabel">₪12,600</span>
+              </div>
+              <input type="range" id="simExpense" min="3000" max="50000" step="500" value="12600" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <span>התייעלות בהוצאות המשתנות (%)</span>
+                <span class="slider-val" id="simOptLabel">15%</span>
+              </div>
+              <input type="range" id="simOpt" min="0" max="40" step="1" value="15" />
+            </div>
+
+            <div class="slider-group" style="margin-bottom:0;">
+              <div class="slider-head">
+                <span>תרחיש: הוצאה קבועה חדשה (למשל רכב/הלוואה)</span>
+                <span class="slider-val" style="color:var(--rose);" id="simScenarioLabel">₪0 / חודש</span>
+              </div>
+              <input type="range" id="simScenario" min="0" max="6000" step="250" value="0" />
+            </div>
+          </div>
+
+          <div class="sim-result-panel">
+            <div style="font-size:0.88rem; color:var(--text-secondary);">חיסכון נטו מצטבר לשנה (אחרי תרחיש)</div>
+            <div class="result-big" id="simYearlySavings">₪87,480</div>
+            <div style="font-size:0.92rem; color:var(--text-secondary); margin-bottom:16px;">
+              נטו פנוי חודשי: <strong style="color:var(--gold-bright);" id="simMonthlyNet">₪7,290</strong> | קרן חירום מומלצת (4 חודשים): <strong id="simEmergencyFund">₪50,400</strong>
+            </div>
+            <div style="padding:13px; border-radius:var(--radius-md); background:rgba(255,255,255,0.03); margin-bottom:16px; font-size:0.9rem;">
+              התבנית המומלצת עבורך: <strong id="simRecommendedPlan" style="color:var(--gold-bright);">ניהול משפחתי מתקדם (₪99)</strong>
+            </div>
+            <a id="simCheckoutBtn" href="/checkout.html?plan=family" class="btn btn-gold" style="width:100%;">
+              המשך עם התבנית המומלצת ←
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDIT STATEMENT ANALYZER + LEAK DETECTOR + AUTO XLSX -->
+  <section id="statement-plan" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">מאתר דליפות כסף + מחולל קובץ אקסל אישי</div>
+        <h2>העלה פירוט אשראי, גלה איפה הכסף נוזל והורד קובץ מוכן</h2>
+        <p>המערכת מזהה אוטומטית את 3 דליפות הכסף הגדולות שלך, בונה תקציב יעד ומייצרת קובץ <code>.xlsx</code> שכבר מאוכלס בתנועות שלך.</p>
+      </div>
+
+      <div class="analyzer-layout">
+        <div class="card" style="padding:26px;">
+          <div style="display:grid; grid-template-columns:1fr auto; gap:12px; align-items:end; margin-bottom:14px;">
+            <div>
+              <label style="display:block; font-size:0.88rem; color:var(--text-secondary); margin-bottom:6px;">
+                הכנסה חודשית נטו משוערת (₪)
+              </label>
+              <input type="number" id="stmtIncome" class="form-control-lux" value="18000" min="0" />
+            </div>
+            <button type="button" id="loadSampleBtn" class="btn btn-ghost" style="padding:12px 14px; font-size:0.85rem;">
+              טען דוגמת פירוט
+            </button>
+          </div>
+
+          <div class="upload-strip">
+            <span>העלה קובץ CSV / TXT או הדבק שורות מהאשראי:</span>
+            <label class="btn btn-ghost" style="padding:7px 12px; font-size:0.82rem; cursor:pointer;">
+              בחר קובץ
+              <input type="file" id="stmtFileInput" accept=".csv,.txt,.tsv" style="display:none;" />
+            </label>
+          </div>
+
+          <textarea id="stmtText" class="form-control-lux" placeholder="02/11/2026 שופרסל דיל 640.00&#10;05/11/2026 Wolt משלוח 148.50&#10;08/11/2026 פז תחנת דלק 310.00&#10;11/11/2026 Zara קניון 590.00"></textarea>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px;">
+            <button type="button" id="analyzeStmtBtn" class="btn btn-emerald">
+              נתח דליפות ותוכנית
+            </button>
+            <button type="button" id="exportXlsxBtn" class="btn btn-gold">
+              ייצא קובץ Excel מאוכלס
+            </button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:26px;" id="stmtResultsCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <strong style="font-size:1.1rem;">דוח דליפות ותוכנית חיסכון אישית</strong>
+            <span class="pill" id="stmtRowBadge">ממתין לניתוח</span>
+          </div>
+
+          <div class="kpi-mini-grid" style="margin-top:0;">
+            <div class="kpi-box">
+              <div class="label">סה״כ הוצאות שזוהו</div>
+              <div class="val" id="stmtTotalSpend">₪0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="label">חיסכון חודשי אפשרי</div>
+              <div class="val val-emerald" id="stmtMonthlySave">₪0</div>
+            </div>
+          </div>
+
+          <div id="stmtLeaksBox"></div>
+          <div id="stmtBreakdownList">
+            <p style="color:var(--text-secondary); font-size:0.94rem;">
+              הדבק שורות מהאשראי או לחץ על <strong>"טען דוגמת פירוט"</strong> כדי לראות את מוקדי הדליפה והורדת קובץ אקסל מותאם.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 DISTINCT TEMPLATES PRICING -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="pill">3 תבניות שונות לחלוטין • NeTo+</div>
+        <h2>כל חבילה בנויה אחרת — בדיוק למבנה הפיננסי שלך</h2>
+        <p>לא עוד קובץ זהה עם שם אחר: לכל מסלול יש מבנה לשוניות, נוסחאות, גרפים וכלים ייעודיים משלו.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Basic: 69 -->
+        <div class="card price-card">
+          <div>
+            <span class="pill">התחלה חכמה • ליחיד</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">תזרים ביתי בסיסי</h3>
+            <div class="price-amount">₪69 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 2 לשוניות — בקרת תקרה חודשית + יומן תנועות</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">ממוקד בשליטה יומית בהוצאות השוטפות וזיהוי מיידי של דליפות תקציב.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>home-basic.xlsx</code> עם טבלת תקרה מול ביצוע</li>
+              <li>התראת <strong>"דליפת תקציב"</strong> אוטומטית באדום בכל חריגה</li>
+              <li>גרף עמודות השוואתי מתעדכן מיומן התנועות</li>
+              <li>גישה לפורטל + מחולל תוכנית חיסכון מאשראי</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=basic" class="btn btn-ghost" style="width:100%;">בחירת בסיסי — ₪69</a>
+        </div>
+
+        <!-- Family: 99 -->
+        <div class="card price-card featured">
+          <div>
+            <span class="pill" style="background:rgba(212,175,55,0.2); border-color:var(--gold);">✦ הכי פופולרי • למשק הבית</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">ניהול משפחתי מתקדם 360°</h3>
+            <div class="price-amount" style="color:var(--gold-bright);">₪99 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 3 לשוניות — דשבורד שנתי + יומן משפחתי + יעדים וקרן חירום</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">ראייה שנתית מלאה ל-12 חודשים עם הפרדה בין הוצאות קבועות למשתנות.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>family-pro.xlsx</code> שנתי עם גרף מגמת חיסכון</li>
+              <li>חישוב אוטומטי של <strong>קרן חירום מומלצת</strong> לפי חודשי ביטחון</li>
+              <li>טאב יעדי משפחה (קרן חירום, חופשה, רכב, חינוך)</li>
+              <li>ייצוא פירוט אשראי ישירות לקובץ אקסל מאוכלס</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=family" class="btn btn-gold" style="width:100%;">בחירת משפחתי — ₪99</a>
+        </div>
+
+        <!-- Freelancer: 129 -->
+        <div class="card price-card">
+          <div>
+            <span class="pill">מקצועי לעסק • עצמאים</span>
+            <h3 style="font-size:1.35rem; margin-top:12px;">עצמאי / עסק קטן Pro</h3>
+            <div class="price-amount">₪129 <span>/ חד-פעמי</span></div>
+            <div class="arch-tag">מבנה: 3 לשוניות — רווח והפסד + גבייה וחשבוניות + הוצאות מוכרות</div>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">בנוי לעסקים: חישוב מע״מ, הפרשת מס וביטוח לאומי ונטו אמיתי למשיכה.</p>
+            <ul class="feature-list">
+              <li>קובץ <code>freelancer.xlsx</code> עם התאמה לעוסק פטור / מורשה</li>
+              <li>סכימה אוטומטית רק של חשבוניות שסומנו <strong>"שולם"</strong></li>
+              <li>קיזוז הוצאות מוכרות וחישוב הפרשת מס חודשית</li>
+              <li>מדריך הפעלה מלא + ייצוא אקסל אישי בפורטל</li>
+            </ul>
+          </div>
+          <a href="/checkout.html?plan=freelancer" class="btn btn-ghost" style="width:100%;">בחירת עצמאי — ₪129</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>NeTo+</strong> — תבניות פיננסיות מותאמות, סימולטור ומאתר דליפות מאשראי.</div>
+      <div><a href="/portal.html" style="color:var(--gold-bright);">אזור לקוחות והורדת תבניות</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const fmtILS = (n) => "₪" + Math.round(Number(n) || 0).toLocaleString("he-IL");
+
+    const PROFILES = {
+      single: {
+        title: "פרופיל פעיל: רווק/ה (₪69)",
+        desc: "מבנה של 2 לשוניות: בקרת תקרה חודשית + יומן תנועות אישי עם התראת דליפת תקציב בכל חריגה.",
+        income: 12500,
+        expense: 8400,
+        opt: 18,
+        sample: `01/11/2026 שופרסל אקספרס 420.00
+04/11/2026 Wolt משלוח 145.00
+08/11/2026 פז דלק 290.00
+12/11/2026 Spotify & Apple 79.00
+17/11/2026 Zara 480.00`
+      },
+      family: {
+        title: "פרופיל פעיל: משפחה 360° (₪99)",
+        desc: "מבנה של 3 לשוניות נפרדות: דשבורד 12 חודשים, הפרדת הוצאות קבועות/משתנות, וחישוב אוטומטי לקרן חירום משפחתית.",
+        income: 22500,
+        expense: 15800,
+        opt: 15,
+        sample: `01/11/2026 רמי לוי קנייה שבועית 890.00
+03/11/2026 Wolt משפחתי 210.00
+06/11/2026 חברת החשמל 640.00
+10/11/2026 סופר פארם 320.00
+14/11/2026 דור אלון דלק 410.00
+19/11/2026 קסטרו ילדים 540.00`
+      },
+      freelancer: {
+        title: "פרופיל פעיל: עצמאי / עסק (₪129)",
+        desc: "מבנה של 3 לשוניות עסקיות: רווח והפסד שנתי, מעקב גבייה וחשבוניות, הוצאות מוכרות והפרשת מס וביטוח לאומי.",
+        income: 34000,
+        expense: 14500,
+        opt: 12,
+        sample: `02/11/2026 Google Cloud & ChatGPT 320.00
+05/11/2026 דלק ונסיעות פגישות 520.00
+09/11/2026 מסעדה פגישה עסקית 280.00
+15/11/2026 KSP ציוד משרדי 890.00
+20/11/2026 בזק אינטרנט עסקי 190.00`
+      }
+    };
+
+    const simIncome = document.getElementById("simIncome");
+    const simExpense = document.getElementById("simExpense");
+    const simOpt = document.getElementById("simOpt");
+    const simScenario = document.getElementById("simScenario");
+
+    function updateSimulator() {
+      const inc = Number(simIncome.value);
+      const exp = Number(simExpense.value);
+      const opt = Number(simOpt.value) / 100;
+      const scen = Number(simScenario.value);
+
+      const extraSaved = Math.max(0, exp * opt);
+      const improvedMonthly = inc - exp + extraSaved - scen;
+      const yearlySavings = Math.max(0, improvedMonthly * 12);
+      const emergencyFund = (exp + scen) * 4;
+
+      document.getElementById("simIncomeLabel").textContent = fmtILS(inc);
+      document.getElementById("simExpenseLabel").textContent = fmtILS(exp);
+      document.getElementById("simOptLabel").textContent = Math.round(opt * 100) + "%";
+      document.getElementById("simScenarioLabel").textContent = fmtILS(scen) + " / חודש";
+      document.getElementById("simMonthlyNet").textContent = fmtILS(improvedMonthly);
+      document.getElementById("simYearlySavings").textContent = fmtILS(yearlySavings);
+      document.getElementById("simEmergencyFund").textContent = fmtILS(emergencyFund);
+      document.getElementById("heroNetVal").textContent = fmtILS(improvedMonthly);
+      document.getElementById("heroAnnualVal").textContent = fmtILS(yearlySavings);
+
+      const recBtn = document.getElementById("simCheckoutBtn");
+      const recLabel = document.getElementById("simRecommendedPlan");
+      if (inc >= 28000) {
+        recLabel.textContent = "עצמאי / עסק קטן Pro (₪129)";
+        recBtn.href = "/checkout.html?plan=freelancer";
+      } else if (inc >= 15000) {
+        recLabel.textContent = "ניהול משפחתי מתקדם 360° (₪99)";
+        recBtn.href = "/checkout.html?plan=family";
+      } else {
+        recLabel.textContent = "תזרים ביתי בסיסי (₪69)";
+        recBtn.href = "/checkout.html?plan=basic";
+      }
+    }
+
+    [simIncome, simExpense, simOpt, simScenario].forEach((el) => el.addEventListener("input", updateSimulator));
+
+    document.querySelectorAll(".profile-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".profile-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PROFILES[btn.dataset.profile];
+        document.getElementById("heroProfileTitle").textContent = p.title;
+        document.getElementById("heroProfileDesc").textContent = p.desc;
+        simIncome.value = p.income;
+        simExpense.value = p.expense;
+        simOpt.value = p.opt;
+        document.getElementById("stmtIncome").value = p.income;
+        document.getElementById("stmtText").value = p.sample;
+        updateSimulator();
+        runStatementAnalysis();
+      });
+    });
+
+    updateSimulator();
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      document.getElementById("stmtText").value = PROFILES.family.sample;
+      runStatementAnalysis();
+    });
+
+    document.getElementById("stmtFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById("stmtText").value = ev.target.result || "";
+        runStatementAnalysis();
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    async function runStatementAnalysis() {
+      const statementText = document.getElementById("stmtText").value;
+      const monthlyIncome = document.getElementById("stmtIncome").value;
+      localStorage.setItem("netoplus_last_stmt", JSON.stringify({ statementText, monthlyIncome }));
+
+      const res = await fetch("/api/analyze-statement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statementText, monthlyIncome }),
+      });
+      const data = await res.json();
+      if (!data.ok) return;
+      const a = data.analysis;
+
+      document.getElementById("stmtRowBadge").textContent = a.usedFallbackSample ? "דוגמה" : a.parsedRows + " תנועות נותחו";
+      document.getElementById("stmtTotalSpend").textContent = fmtILS(a.totalSpend);
+      document.getElementById("stmtMonthlySave").textContent = fmtILS(a.monthlySavingsPotential);
+
+      const leaksHtml = (a.leaks || []).map((lk) => `
+        <div class="leak-card">
+          <strong style="color:#fda4af;">דליפת כסף מזוהה: ${lk.title} (${fmtILS(lk.monthlyLeak)}/חודש)</strong>
+          <div style="color:var(--text-secondary); margin-top:2px;">פעולה מומלצת: ${lk.action}</div>
+        </div>
+      `).join("");
+      document.getElementById("stmtLeaksBox").innerHTML = leaksHtml;
+
+      document.getElementById("stmtBreakdownList").innerHTML = a.breakdown.map((item) => `
+        <div class="plan-item-row">
+          <div class="plan-item-top">
+            <span>${item.category}</span>
+            <span class="save-tag">חיסכון: ${fmtILS(item.suggestedCut)}/חודש (${item.cutRatePct}%)</span>
+          </div>
+          <div class="plan-item-sub">
+            <span>הוצאה נוכחית: ${fmtILS(item.spend)} (${item.txCount} תנועות)</span>
+            <span>תקציב יעד: ${fmtILS(item.targetSpend)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("analyzeStmtBtn").addEventListener("click", runStatementAnalysis);
+
+    document.getElementById("exportXlsxBtn").addEventListener("click", async () => {
+      const statementText = document.getElementById("stmtText").value;
+      const monthlyIncome = document.getElementById("stmtIncome").value;
+      const res = await fetch("/api/export-statement-xlsx", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statementText, monthlyIncome, planType: "NeTo+ Personal Plan" }),
+      });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "NeToPlus-Personal-Savings-Plan.xlsx";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    });
+  </script>
+<!-- NETOPLUS_SUPPORT_LEGAL_V1 -->
+<section id="support" style="direction:rtl;text-align:right;margin:24px auto;padding:20px;border-radius:14px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.25);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.65;">
+  <h3 style="margin:0 0 8px;color:#ffffff;font-size:1.05rem;">שירות לקוחות, פרטיות ותנאי שימוש</h3>
+  <p style="margin:0 0 10px;font-size:0.92rem;color:#cbd5e1;">
+    צריך עזרה בהבנת הנתונים, התאמת טבלת החיסכון האישית או בירור לגבי ההזמנה? צוות התמיכה זמין לסייע.
+  </p>
+  <details style="margin-bottom:8px;">
+    <summary style="cursor:pointer;font-weight:600;color:#7dd3fc;">מדיניות פרטיות ותקנון רכישה</summary>
+    <p style="margin:8px 0 0;font-size:0.88rem;color:#cbd5e1;">
+      הנתונים המוזנים בסימולטור משמשים לחישוב והצגה ללקוח. פרטי ההזמנה משמשים להנפקת אישור רכישה ושליחת החבילה שנרכשה. בקשות לביטול עסקה או בירור חיוב מטופלות בהתאם לדין ולתנאי העסקה המוצגים בעת הרכישה.
+    </p>
+  </details>
+</section>
+<!-- /NETOPLUS_SUPPORT_LEGAL_V1 -->
+<!-- NeTo+ Product UX Upgrade Start -->
+<section id="neto-quick-guide" dir="rtl" style="max-width:920px;margin:24px auto 0;padding:20px 24px;border-radius:16px;background:#151923;color:#f4f6fb;font-family:Arial,sans-serif;border:1px solid #262d3d;">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+    <div>
+      <span style="display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(74,222,128,0.14);color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר • 5 דקות</span>
+      <h3 style="margin:0;font-size:19px;">איך להפיק תוצאה ראשונה כבר היום</h3>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;font-size:13.5px;">
+    <div style="background:#0e1118;padding:14px;border-radius:12px;border:1px solid #202636;">
+      <strong style="color:#facc15;">1. הזן מצב בסיס אמיתי</strong>
+      <p style="margin:6px 0 0;color:#c3cadb;line-height:1.5;">התחל מיתרה קיימת וסכום חודשי ריאלי שאפשר לעמוד בו — לא מספר דמיוני.</p>
+    </div>
+    <div style="background:#0e1118;padding:14px;border-radius:12px;border:1px solid #202636;">
+      <strong style="color:#4ade80;">2. בדוק קצב מול מצב קודם</strong>
+      <p style="margin:6px 0 0;color:#c3cadb;line-height:1.5;">השווה בין המסלול הקודם לקצב ההתקדמות החדש ובחר תרחיש שמרני, ריאלי או מואץ.</p>
+    </div>
+    <div style="background:#0e1118;padding:14px;border-radius:12px;border:1px solid #202636;">
+      <strong style="color:#60a5fa;">3. הורד את קובץ התכנון ומלא שורה ראשונה</strong>
+      <p style="margin:6px 0 0;color:#c3cadb;line-height:1.5;">פתח את קובץ האקסל בלשונית ההתחלה, מלא הוצאות/יעדים לחודש הקרוב וראה את היתרה מתעדכנת.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+  const sectionEl = document.getElementById('neto-progress-section');
+
+  if (!baselineEl || !prevMonthlyEl || !newMonthlyEl || !monthsEl || !sectionEl) return;
+
+  // הוספת כפתורי תרחישים מהירים (שמרני / ריאלי / מואץ) אם עדיין לא קיימים
+  if (!document.getElementById('chart-presets')) {
+    const presetsWrap = document.createElement('div');
+    presetsWrap.id = 'chart-presets';
+    presetsWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;';
+    presetsWrap.innerHTML = `
+      <span style="font-size:12px;color:#9aa4bd;align-self:center;margin-left:4px;">תרחיש מהיר:</span>
+      <button type="button" data-preset="conservative" style="padding:6px 12px;border-radius:8px;border:1px solid #2e364a;background:#181d29;color:#e2e8f0;cursor:pointer;font-size:12px;">שמרני (x1.25)</button>
+      <button type="button" data-preset="realistic" style="padding:6px 12px;border-radius:8px;border:1px solid #4ade80;background:rgba(74,222,128,0.14);color:#4ade80;cursor:pointer;font-size:12px;">ריאלי (x1.65)</button>
+      <button type="button" data-preset="accelerated" style="padding:6px 12px;border-radius:8px;border:1px solid #2e364a;background:#181d29;color:#e2e8f0;cursor:pointer;font-size:12px;">מואץ (x2.2)</button>
+    `;
+    const gridEl = sectionEl.querySelector('div[style*="grid-template-columns"]');
+    if (gridEl) {
+      gridEl.parentNode.insertBefore(presetsWrap, gridEl);
+    }
+
+    presetsWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-preset]');
+      if (!btn) return;
+      const multMap = { conservative: 1.25, realistic: 1.65, accelerated: 2.2 };
+      const mult = multMap[btn.dataset.preset] || 1.65;
+      const basePrev = Math.max(Number(prevMonthlyEl.value) || 400, 100);
+      newMonthlyEl.value = Math.round((basePrev * mult) / 50) * 50;
+      newMonthlyEl.dispatchEvent(new Event('input', { bubbles: true }));
+
+      presetsWrap.querySelectorAll('button[data-preset]').forEach((b) => {
+        b.style.borderColor = '#2e364a';
+        b.style.background = '#181d29';
+        b.style.color = '#e2e8f0';
+      });
+      btn.style.borderColor = '#4ade80';
+      btn.style.background = 'rgba(74,222,128,0.14)';
+      btn.style.color = '#4ade80';
+    });
+  }
+
+  // סנכרון אוטומטי משדות קיימים בדף (אם הלקוח מזין נתונים בסימולטור של האתר)
+  const externalInputs = Array.from(document.querySelectorAll('input, select')).filter(
+    (el) => !sectionEl.contains(el) && el.type !== 'hidden'
+  );
+
+  externalInputs.forEach((el) => {
+    el.addEventListener('input', () => {
+      const idOrName = (el.id + ' ' + el.name + ' ' + (el.placeholder || '')).toLowerCase();
+      const numVal = Number(String(el.value).replace(/[^0-9.-]/g, ''));
+      if (!Number.isFinite(numVal) || numVal === 0) return;
+
+      if (idOrName.includes('savings') || idOrName.includes('חיסכון') || idOrName.includes('monthly')) {
+        newMonthlyEl.value = Math.abs(Math.round(numVal));
+        newMonthlyEl.dispatchEvent(new Event('input', { bubbles: true }));
+      } else if (idOrName.includes('balance') || idOrName.includes('יתר') || idOrName.includes('start') || idOrName.includes('פתיח')) {
+        baselineEl.value = Math.round(numVal);
+        baselineEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+})();
+</script>
+<!-- NeTo+ Product UX Upgrade End -->
+
+<!-- NeTo+ Before vs Progress Chart Start -->
+<section id="neto-progress-section" dir="rtl" style="max-width:920px;margin:32px auto;padding:24px;border-radius:16px;background:#11131a;color:#f4f6fb;font-family:Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,0.22);">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+    <div>
+      <h3 style="margin:0 0 6px 0;font-size:20px;">איפה היית לפני שהתחלת — ומה קצב ההתקדמות שלך</h3>
+      <p style="margin:0;font-size:14px;color:#b8c0d4;">השוואה בין נקודת הפתיחה והמסלול הקודם לבין קצב הצבירה וההתקדמות לאורך זמן</p>
+    </div>
+    <div style="display:flex;gap:16px;font-size:13px;">
+      <span><strong style="color:#9aa4bd;">●</strong> לפני ההתחלה</span>
+      <span><strong style="color:#4ade80;">●</strong> קצב התקדמות איתנו</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      יתרת / נקודת פתיחה (₪)
+      <input id="chart-baseline" type="number" value="5000" step="500" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      התקדמות / חיסכון חודשי קודם (₪)
+      <input id="chart-prev-monthly" type="number" value="400" step="100" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      קצב התקדמות חודשי איתנו (₪)
+      <input id="chart-new-monthly" type="number" value="1800" step="100" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#cfd6e6;">
+      טווח זמן (חודשים)
+      <select id="chart-months" style="padding:8px 10px;border-radius:8px;border:1px solid #2b3142;background:#1a1e29;color:#fff;">
+        <option value="6">6 חודשים</option>
+        <option value="12" selected>12 חודשים</option>
+        <option value="24">24 חודשים</option>
+        <option value="36">36 חודשים</option>
+      </select>
+    </label>
+  </div>
+
+  <div style="background:#0b0d12;border-radius:12px;padding:14px;border:1px solid #222838;">
+    <svg id="neto-progress-svg" viewBox="0 0 800 300" style="width:100%;height:auto;display:block;"></svg>
+  </div>
+
+  <div id="neto-progress-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px;font-size:14px;"></div>
+</section>
+
+<script>
+(function () {
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+  const svgEl = document.getElementById('neto-progress-svg');
+  const summaryEl = document.getElementById('neto-progress-summary');
+
+  if (!baselineEl || !svgEl) return;
+
+  function formatILS(val) {
+    return '₪' + Math.round(val).toLocaleString('he-IL');
+  }
+
+  function buildPoints(startVal, monthlyVal, months) {
+    const pts = [];
+    for (let m = 0; m <= months; m++) {
+      pts.push({ month: m, value: startVal + monthlyVal * m });
+    }
+    return pts;
+  }
+
+  function renderChart() {
+    const startVal = Number(baselineEl.value) || 0;
+    const prevMonthly = Number(prevMonthlyEl.value) || 0;
+    const newMonthly = Number(newMonthlyEl.value) || 0;
+    const months = Number(monthsEl.value) || 12;
+
+    const beforePts = buildPoints(startVal, prevMonthly, months);
+    const afterPts = buildPoints(startVal, newMonthly, months);
+
+    const allVals = [...beforePts.map(p => p.value), ...afterPts.map(p => p.value), 0];
+    const minVal = Math.min(...allVals);
+    const maxVal = Math.max(...allVals);
+    const span = Math.max(maxVal - minVal, 1);
+
+    const pad = { top: 24, right: 24, bottom: 42, left: 76 };
+    const w = 800 - pad.left - pad.right;
+    const h = 300 - pad.top - pad.bottom;
+
+    const xFor = (m) => pad.left + (m / months) * w;
+    const yFor = (v) => pad.top + h - ((v - minVal) / span) * h;
+
+    const linePath = (pts) =>
+      pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${xFor(p.month).toFixed(1)} ${yFor(p.value).toFixed(1)}`).join(' ');
+
+    const areaPath = (pts) => {
+      const topPart = linePath(pts);
+      const bottomY = yFor(minVal).toFixed(1);
+      return `${topPart} L ${xFor(months).toFixed(1)} ${bottomY} L ${xFor(0).toFixed(1)} ${bottomY} Z`;
+    };
+
+    let gridSvg = '';
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = minVal + (span * i) / ticks;
+      const y = yFor(val);
+      gridSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${800 - pad.right}" y2="${y.toFixed(1)}" stroke="#222838" stroke-dasharray="4,4" />`;
+      gridSvg += `<text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" fill="#9aa4bd" font-size="11" text-anchor="end">${Math.round(val).toLocaleString('he-IL')}</text>`;
+    }
+
+    const step = Math.max(1, Math.floor(months / 6));
+    let xLabels = '';
+    for (let m = 0; m <= months; m += step) {
+      xLabels += `<text x="${xFor(m).toFixed(1)}" y="${300 - 12}" fill="#9aa4bd" font-size="11" text-anchor="middle">חודש ${m}</text>`;
+    }
+
+    const lastBefore = beforePts[beforePts.length - 1].value;
+    const lastAfter = afterPts[afterPts.length - 1].value;
+    const gap = lastAfter - lastBefore;
+
+    svgEl.innerHTML = `
+      <defs>
+        <linearGradient id="netoAfterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ade80" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#4ade80" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      ${gridSvg}
+      ${xLabels}
+      <path d="${areaPath(afterPts)}" fill="url(#netoAfterGrad)" />
+      <path d="${linePath(beforePts)}" fill="none" stroke="#9aa4bd" stroke-width="2.5" stroke-dasharray="6,4" />
+      <path d="${linePath(afterPts)}" fill="none" stroke="#4ade80" stroke-width="3" />
+      <circle cx="${xFor(0).toFixed(1)}" cy="${yFor(startVal).toFixed(1)}" r="5" fill="#facc15" />
+      <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(lastBefore).toFixed(1)}" r="4.5" fill="#9aa4bd" />
+      <circle cx="${xFor(months).toFixed(1)}" cy="${yFor(lastAfter).toFixed(1)}" r="5.5" fill="#4ade80" />
+    `;
+
+    summaryEl.innerHTML = `
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">נקודת התחלה (חודש 0)</div>
+        <div style="font-size:17px;font-weight:bold;color:#facc15;margin-top:4px;">${formatILS(startVal)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">ללא שינוי / קצב קודם (${months} חודשים)</div>
+        <div style="font-size:17px;font-weight:bold;color:#cbd5e1;margin-top:4px;">${formatILS(lastBefore)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">בקצב ההתקדמות איתנו (${months} חודשים)</div>
+        <div style="font-size:17px;font-weight:bold;color:#4ade80;margin-top:4px;">${formatILS(lastAfter)}</div>
+      </div>
+      <div style="background:#171b26;padding:12px;border-radius:10px;">
+        <div style="color:#9aa4bd;font-size:12px;">פער התקדמות נוסף</div>
+        <div style="font-size:17px;font-weight:bold;color:${gap >= 0 ? '#4ade80' : '#f87171'};margin-top:4px;">${gap >= 0 ? '+' : ''}${formatILS(gap)}</div>
+      </div>
+    `;
+  }
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    el.addEventListener('input', renderChart);
+    el.addEventListener('change', renderChart);
+  });
+
+  renderChart();
+})();
+</script>
+<!-- NeTo+ Before vs Progress Chart End -->
+<!-- NeTo+ Valuable Insights & Polish Start -->
+<style>
+  #neto-value-studio,
+  #neto-value-studio * {
+    box-sizing: border-box;
+  }
+  #neto-value-studio {
+    max-width: 920px;
+    margin: 24px auto 36px;
+    padding: 24px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #141822 0%, #0f131b 100%);
+    color: #f3f6fc;
+    font-family: 'Heebo', Arial, sans-serif;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+  .neto-value-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    margin-bottom: 18px;
+  }
+  .neto-value-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.14);
+    color: #93c5fd;
+    margin-bottom: 8px;
+  }
+  .neto-value-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .neto-value-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: #aeb8cc;
+  }
+  .neto-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .neto-insight-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 16px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .neto-insight-card:hover {
+    border-color: rgba(74, 222, 128, 0.35);
+    transform: translateY(-1px);
+  }
+  .neto-insight-label {
+    font-size: 12px;
+    color: #9aa5bc;
+    margin-bottom: 6px;
+  }
+  .neto-insight-main {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  .neto-insight-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c5cedf;
+    margin: 0;
+  }
+  .neto-action-box {
+    background: rgba(11, 14, 21, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .neto-action-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .neto-action-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .neto-progress-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(74, 222, 128, 0.14);
+    color: #4ade80;
+    font-weight: 600;
+  }
+  .neto-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .neto-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    cursor: pointer;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #dbe2f0;
+  }
+  .neto-check-item input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: #4ade80;
+    cursor: pointer;
+  }
+</style>
+
+<section id="neto-value-studio" dir="rtl">
+  <div class="neto-value-header">
+    <div>
+      <span class="neto-value-badge">תובנות ויישום מעשי • NeTo+</span>
+      <h3 class="neto-value-title">מה המספרים אומרים עליך — ואיך הופכים אותם להרגל</h3>
+      <p class="neto-value-sub">תרגום הקצב החודשי שלך ליעדים מוחשיים, בלי טבלאות מסובכות ובלי סיסמאות באוויר</p>
+    </div>
+  </div>
+
+  <div class="neto-insight-grid" id="neto-insight-cards"></div>
+
+  <div class="neto-action-box">
+    <div class="neto-action-top">
+      <h4 class="neto-action-title">תוכנית פעולה קצרה לשבוע הראשון</h4>
+      <span class="neto-progress-pill" id="neto-checklist-status">0 / 4 הושלמו</span>
+    </div>
+    <ul class="neto-checklist" id="neto-checklist">
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="1">
+        <span><strong>סריקת חיובים חוזרים (10 דקות):</strong> לעבור על דף האשראי האחרון ולזהות מנויים או חיובים קבועים שכבר לא מביאים ערך.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="2">
+        <span><strong>הפרדה אוטומטית בתחילת חודש:</strong> להעביר את הסכום החודשי המתוכנן ליעד/קופת חירום לפני שההוצאות השוטפות "בולעות" אותו.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="3">
+        <span><strong>קביעת תקרת גמישות שבועית:</strong> להגדיר סכום ברור לבילויים, קניות ומשלוחים כדי למנוע גלישה לא מתוכננת בסוף החודש.</span>
+      </li>
+      <li class="neto-check-item">
+        <input type="checkbox" data-step="4">
+        <span><strong>בדיקת מצב אחת לשבוע (5 דקות):</strong> להשוות יתרה נוכחית מול יעד הביניים ולעדכן רק כשצריך — בלי לנהל אקסל כל יום.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function () {
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+  const cardsEl = document.getElementById('neto-insight-cards');
+  const checklistEl = document.getElementById('neto-checklist');
+  const statusEl = document.getElementById('neto-checklist-status');
+
+  function formatILS(val) {
+    return '₪' + Math.round(val).toLocaleString('he-IL');
+  }
+
+  function updateInsights() {
+    if (!cardsEl) return;
+    const startVal = Number(baselineEl && baselineEl.value) || 0;
+    const prevMonthly = Number(prevMonthlyEl && prevMonthlyEl.value) || 0;
+    const newMonthly = Number(newMonthlyEl && newMonthlyEl.value) || 0;
+    const months = Number(monthsEl && monthsEl.value) || 12;
+
+    const addedInPeriod = newMonthly * months;
+    const extraVsPrev = (newMonthly - prevMonthly) * months;
+    const estEssentialMonthly = 8500;
+    const extraMonthsCovered = (addedInPeriod / estEssentialMonthly).toFixed(1);
+
+    const paceLabel =
+      newMonthly > prevMonthly
+        ? 'קצב צבירה גבוה מהמסלול הקודם'
+        : newMonthly === prevMonthly
+        ? 'קצב זהה למסלול הקודם — שווה לבדוק מנופים להגדלה'
+        : 'קצב נמוך מהמסלול הקודם — מומלץ לבחון הוצאות קבועות';
+
+    cardsEl.innerHTML = `
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">איבחון קצב התקדמות</div>
+        <div class="neto-insight-main">${paceLabel}</div>
+        <p class="neto-insight-desc">במהלך ${months} חודשים תוסיף ${formatILS(addedInPeriod)} לקצב הנוכחי${
+          extraVsPrev > 0 ? ` — תוספת של ${formatILS(extraVsPrev)} לעומת המסלול הקודם.` : '.'
+        }</p>
+      </div>
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">משמעות פרקטית לקופת חירום</div>
+        <div class="neto-insight-main">כ-${extraMonthsCovered} חודשי מחיה בסיסיים</div>
+        <p class="neto-insight-desc">בהנחת הוצאות בסיס ממוצעות של ${formatILS(estEssentialMonthly)} לחודש, הצבירה בתקופה שווה לכרית ביטחון מוחשית.</p>
+      </div>
+      <div class="neto-insight-card">
+        <div class="neto-insight-label">מאיפה מגיע הכוח האמיתי</div>
+        <div class="neto-insight-main">עקביות קטנה מנצחת קפיצות חד-פעמיות</div>
+        <p class="neto-insight-desc">הפרש של ${formatILS(Math.max(0, newMonthly - prevMonthly))} לחודש נשמע קטן ביום אחד, אבל מצטבר ל-${formatILS(
+          Math.max(0, extraVsPrev)
+        )} בתוך ${months} חודשים.</p>
+      </div>
+    `;
+  }
+
+  function updateChecklistStatus() {
+    if (!checklistEl || !statusEl) return;
+    const boxes = Array.from(checklistEl.querySelectorAll('input[type="checkbox"]'));
+    const checkedCount = boxes.filter((b) => b.checked).length;
+    statusEl.textContent = `${checkedCount} / ${boxes.length} הושלמו`;
+  }
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', updateInsights);
+    el.addEventListener('change', updateInsights);
+  });
+
+  if (checklistEl) {
+    checklistEl.addEventListener('change', updateChecklistStatus);
+  }
+
+  updateInsights();
+  updateChecklistStatus();
+})();
+</script>
+<!-- NeTo+ Valuable Insights & Polish End -->
+<!-- NeTo+ Clean Unified Tool Start -->
+<style>
+  #neto-clean-hub, #neto-clean-hub * { box-sizing: border-box; }
+  #neto-clean-hub {
+    max-width: 880px;
+    margin: 24px auto 32px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #121620;
+    color: #f4f6fb;
+    font-family: 'Heebo', Arial, sans-serif;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .neto-hub-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .neto-hub-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .neto-tabs {
+    display: inline-flex;
+    gap: 6px;
+    background: #0b0e15;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .neto-tab-btn {
+    border: none;
+    background: transparent;
+    color: #a8b2c7;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .neto-tab-btn.is-active {
+    background: rgba(74,222,128,0.16);
+    color: #4ade80;
+  }
+  .neto-tab-panel {
+    display: none;
+    background: #0c0f16;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .neto-tab-panel.is-active {
+    display: block;
+  }
+  .neto-one-line-tip {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    color: #dbe2f0;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .neto-mini-input {
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid #2a3246;
+    background: #131824;
+    color: #fff;
+    font-size: 13px;
+    width: 140px;
+  }
+  .neto-mini-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: none;
+    background: #4ade80;
+    color: #091017;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+</style>
+
+<section id="neto-clean-hub" dir="rtl">
+  <div class="neto-hub-top">
+    <h3 class="neto-hub-title">כלי עבודה ממוקד (בלי עומס)</h3>
+    <div class="neto-tabs" role="tablist">
+      <button type="button" class="neto-tab-btn is-active" data-tab="pace">הקצב שלי</button>
+      <button type="button" class="neto-tab-btn" data-tab="catchup">סגירת פער</button>
+      <button type="button" class="neto-tab-btn" data-tab="check">לפני הוצאה</button>
+      <button type="button" class="neto-tab-btn" data-tab="image">ניתוח תמונה</button>
+    </div>
+  </div>
+
+  <div class="neto-tab-panel is-active" id="panel-pace"></div>
+
+  <div class="neto-tab-panel" id="panel-catchup">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+      <label style="font-size:12.5px;color:#cbd5e1;">פער ב-₪: <input id="clean-gap" class="neto-mini-input" type="number" value="1000" min="0" step="100"></label>
+      <label style="font-size:12.5px;color:#cbd5e1;">חודשים: <input id="clean-months" class="neto-mini-input" type="number" value="6" min="1" max="60"></label>
+    </div>
+    <div id="clean-catchup-out"></div>
+  </div>
+
+  <div class="neto-tab-panel" id="panel-check">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+      <input id="clean-impulse" class="neto-mini-input" type="number" placeholder="סכום ההוצאה (₪)" min="0" step="50">
+      <button id="clean-impulse-btn" class="neto-mini-btn" type="button">בדוק</button>
+    </div>
+    <div id="clean-impulse-out">הזן סכום כדי לראות כמה ימי עבודה/צבירה הוא שווה לפני שמחליטים.</div>
+  </div>
+<div class="neto-tab-panel" id="panel-image">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+      <input id="neto-img-file" type="file" accept="image/*" style="flex:1;min-width:200px;font-size:12.5px;color:#cbd5e1;">
+      <button id="neto-img-run" class="neto-mini-btn" type="button">נתח תמונה</button>
+    </div>
+    <div id="neto-img-status" style="font-size:12.5px;color:#93c5fd;margin-bottom:8px;">
+      העלה צילום מסך ברור של שורות האשראי או ההוצאות כדי לזהות איפה אפשר לקצץ.
+    </div>
+    <div id="neto-img-out" style="font-size:13px;line-height:1.55;color:#e2e8f0;"></div>
+    <details style="margin-top:10px;font-size:12px;color:#94a3b8;">
+      <summary style="cursor:pointer;">טקסט שזוהה מהתמונה</summary>
+      <pre id="neto-img-ocr-text" style="white-space:pre-wrap;background:#090c12;padding:8px;border-radius:8px;margin-top:6px;max-height:140px;overflow:auto;color:#cbd5e1;"></pre>
+    </details>
+  </div>
+
+  <div class="neto-one-line-tip" id="clean-next-step"></div>
+</section>
+
+<script>
+(function () {
+  const hub = document.getElementById('neto-clean-hub');
+  if (!hub) return;
+
+  // הסתרת מקטעים כבדים קודמים אם קיימים כדי לשמור על ממשק נקי
+  ['neto-quick-guide', 'neto-value-studio', 'neto-adherence-tools'].forEach((id) => {
+    const oldEl = document.getElementById(id);
+    if (oldEl) oldEl.style.display = 'none';
+  });
+
+  const baselineEl = document.getElementById('chart-baseline');
+  const prevMonthlyEl = document.getElementById('chart-prev-monthly');
+  const newMonthlyEl = document.getElementById('chart-new-monthly');
+  const monthsEl = document.getElementById('chart-months');
+
+  const pacePanel = document.getElementById('panel-pace');
+  const gapEl = document.getElementById('clean-gap');
+  const monthsCatchEl = document.getElementById('clean-months');
+  const catchOut = document.getElementById('clean-catchup-out');
+  const impEl = document.getElementById('clean-impulse');
+  const impBtn = document.getElementById('clean-impulse-btn');
+  const impOut = document.getElementById('clean-impulse-out');
+  const nextStepEl = document.getElementById('clean-next-step');
+
+  const fmt = (n) => '₪' + Math.round(n).toLocaleString('he-IL');
+
+  function renderPace() {
+    const prevM = Number(prevMonthlyEl && prevMonthlyEl.value) || 400;
+    const newM = Number(newMonthlyEl && newMonthlyEl.value) || 1800;
+    const months = Number(monthsEl && monthsEl.value) || 12;
+    const extraTotal = (newM - prevM) * months;
+    const estEmergencyMonths = ((newM * months) / 8500).toFixed(1);
+
+    if (pacePanel) {
+      pacePanel.innerHTML =
+        `ב-${months} חודשים בקצב של <strong>${fmt(newM)}/חודש</strong> תצבור <strong>${fmt(newM * months)}</strong> ` +
+        `(כ-<strong>${estEmergencyMonths}</strong> חודשי הוצאות בסיס ממוצעות). ` +
+        (extraTotal > 0 ? `זהו פער חיובי של <strong>+${fmt(extraTotal)}</strong> לעומת הקצב הקודם.` : '');
+    }
+
+    if (nextStepEl) {
+      nextStepEl.innerHTML =
+        `<span><strong>הצעד הבא שלך:</strong> העבר בתחילת החודש <strong>${fmt(newM)}</strong> ליעד לפני הוצאות שוטפות.</span>` +
+        `<span style="color:#4ade80;font-weight:600;">פשוט וקבוע</span>`;
+    }
+  }
+
+  function renderCatchup() {
+    if (!gapEl || !monthsCatchEl || !catchOut) return;
+    const gap = Math.max(0, Number(gapEl.value) || 0);
+    const m = Math.max(1, Number(monthsCatchEl.value) || 1);
+    catchOut.innerHTML =
+      gap === 0
+        ? 'אין פער — אתה עומד בקצב.'
+        : `תוספת של <strong>${fmt(gap / m)}</strong> לחודש סוגרת פער של <strong>${fmt(gap)}</strong> בתוך ${m} חודשים.`;
+  }
+
+  function renderImpulse() {
+    if (!impEl || !impOut) return;
+    const amt = Math.max(0, Number(impEl.value) || 0);
+    const pace = Math.max(300, Number(newMonthlyEl && newMonthlyEl.value) || 1800);
+    if (!amt) {
+      impOut.textContent = 'הזן סכום כדי לראות כמה ימי עבודה/צבירה הוא שווה לפני שמחליטים.';
+      return;
+    }
+    const days = Math.max(1, Math.round((amt / pace) * 30));
+    impOut.innerHTML = `סכום של <strong>${fmt(amt)}</strong> שווה לכ-<strong>${days}</strong> ימי צבירה בקצב הנוכחי. אם זה לא דחוף — תן לזה 48 שעות.`;
+  }
+
+  hub.querySelectorAll('.neto-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      hub.querySelectorAll('.neto-tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+      hub.querySelectorAll('.neto-tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + target));
+    });
+  });
+
+  [baselineEl, prevMonthlyEl, newMonthlyEl, monthsEl].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('input', renderPace);
+    el.addEventListener('change', renderPace);
+  });
+
+  if (gapEl) gapEl.addEventListener('input', renderCatchup);
+  if (monthsCatchEl) monthsCatchEl.addEventListener('input', renderCatchup);
+  if (impBtn) impBtn.addEventListener('click', renderImpulse);
+  if (impEl) impEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderImpulse(); });
+
+  renderPace();
+  renderCatchup();
+})();
+</script>
+<!-- NeTo+ Clean Unified Tool End -->
+</body>
+</html>

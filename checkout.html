@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeTo+ | תכנון תזרים, חיסכון וקרן חירום באקסל</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #141824;
+      --muted: #4b5565;
+      --border: #d8dee9;
+      --primary: #155eef;
+      --primary-hover: #0d4fd6;
+      --soft: #f8fafc;
+      --ok-bg: #ecfdf3;
+      --ok-border: #a6f4c5;
+      --err-bg: #fef3f2;
+      --err-border: #fecdca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f5f8ff 100%);
+      border: 1px solid #e2e8f5;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #eff4ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 32px); }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; max-width: 840px; }
+    .one-time-banner {
+      margin-top: 14px;
+      background: #ecfdf3;
+      border: 1px solid #a6f4c5;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.42fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid #e6ebf2;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.05);
+      margin-bottom: 18px;
+    }
+    .section-title { font-size: 15.5px; font-weight: 700; margin: 0 0 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #273043; }
+    .hint { display: block; font-size: 11.5px; color: var(--muted); margin-top: -8px; margin-bottom: 12px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(21, 94, 239, 0.25);
+      border-color: var(--primary);
+    }
+    .plan-note {
+      background: var(--soft);
+      border: 1px solid #e6ebf2;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      color: #273043;
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+    .family-box {
+      display: none;
+      background: #f5f8ff;
+      border: 1px solid #d1e0ff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    details {
+      background: var(--soft);
+      border: 1px solid #e6ebf2;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    summary { cursor: pointer; font-weight: 700; font-size: 14px; color: #1d2939; }
+    .details-body { margin-top: 12px; }
+    .pre-submit-reassurance {
+      font-size: 12.5px;
+      color: #065f46;
+      background: #f6fef9;
+      border: 1px solid #d1fadf;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button.primary {
+      flex: 1 1 220px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.secondary {
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary:hover { background: var(--soft); }
+    .status-msg { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 13.5px; }
+    .status-err { background: var(--err-bg); border: 1px solid var(--err-border); color: #912018; }
+    .ready-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #065f46;
+    }
+    .download-btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: #079455;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    .download-btn:hover { background: #067647; }
+    .kpi {
+      background: var(--soft);
+      border: 1px solid #eaecf0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .kpi-highlight {
+      background: #ecfdf3;
+      border: 1px solid #a6f4c5;
+      color: #065f46;
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); }
+    .kpi-highlight .kpi-label { color: #065f46; }
+    .kpi-value { font-size: 21px; font-weight: 800; margin-top: 2px; }
+    .sim-box {
+      background: #f5f8ff;
+      border: 1px solid #d1e0ff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .bullets { padding-right: 18px; margin: 12px 0 0; color: var(--muted); font-size: 13.5px; }
+    .bullets li { margin-bottom: 6px; }
+    .faq-item { margin-bottom: 10px; }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 8px;
+      padding-bottom: 16px;
+    }
+    .footer-note a { color: var(--primary); text-decoration: none; margin: 0 6px; }
+    .footer-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="badge">NeTo+ • מערכת תכנון תזרים וחיסכון מותאמת אישית</div>
+      <h1>הפוך נתונים פיננסיים לתכנית חיסכון שעובדת בשבילך</h1>
+      <p>הזן את נתוני משק הבית, ראה כמה כסף אפשר לשחרר כבר החודש, וקבל גיליון אקסל מעוצב עם נוסחאות דינמיות, מעקב תקציב מול ביצוע ותחזית 12 חודשים.</p>
+      <div class="one-time-banner">
+        תשלום חד-פעמי בלבד – בלי מנויים חודשיים ובלי הפתעות. בזמן שהמתחרים גובים חיוב חוזר חודש אחרי חודש, אצלנו משלמים פעם אחת והקובץ שלך לתמיד – בלי חיובים נוספים מעבר.
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="card">
+          <form id="neto-checkout-form">
+            <div class="section-title">1. פרטים ובחירת חבילה</div>
+            <div class="grid-2">
+              <div>
+                <label for="household_name">שם משק הבית *</label>
+                <input id="household_name" type="text" name="household_name" placeholder="למשל: משפחת ישראלי" required />
+              </div>
+              <div>
+                <label for="active_period">חודש / תקופה *</label>
+                <input id="active_period" type="text" name="active_period" value="12/2026" required />
+              </div>
+            </div>
+
+            <label for="plan">בחירת חבילה (תשלום חד-פעמי, ללא התחייבות חודשית)</label>
+            <select id="plan" name="plan">
+              <option value="basic">Basic – תזרים חודשי, מנופי חיסכון וקרן חירום</option>
+              <option value="pro">Pro – כולל תקציב מול ביצוע ותחזית 12 חודשים</option>
+              <option value="family-pro">Family Pro – פיצול הכנסות משפחתי, תקציב מול ביצוע ותחזית 12 חודשים</option>
+            </select>
+            <div id="plan-note" class="plan-note"></div>
+
+            <div id="family-box" class="family-box">
+              <div class="section-title" style="margin-bottom:8px;">פיצול הכנסות משפחתי (Family Pro)</div>
+              <div class="grid-2">
+                <div>
+                  <label for="income_1">הכנסה חודשית – מקור 1 (₪)</label>
+                  <input id="income_1" type="number" name="income_1" min="0" step="any" placeholder="אופציונלי" />
+                </div>
+                <div>
+                  <label for="income_2">הכנסה חודשית – מקור 2 (₪)</label>
+                  <input id="income_2" type="number" name="income_2" min="0" step="any" placeholder="אופציונלי" />
+                </div>
+              </div>
+            </div>
+
+            <label for="email">אימייל לקבלת עותק גיבוי (לא חובה)</label>
+            <input id="email" type="email" name="email" placeholder="name@example.com" />
+
+            <div class="section-title">2. הכנסות והוצאות חודשיות</div>
+            <div class="grid-2">
+              <div>
+                <label for="net_income">הכנסה חודשית נטו כוללת (₪) *</label>
+                <input id="net_income" type="number" name="net_income" min="0" step="any" placeholder="19000" required />
+              </div>
+              <div>
+                <label for="fixed_expenses">הוצאות קבועות (₪) *</label>
+                <input id="fixed_expenses" type="number" name="fixed_expenses" min="0" step="any" placeholder="8000" required />
+                <span class="hint">דיור/משכנתא, חשבונות קבועים, ביטוחים</span>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="variable_expenses">הוצאות משתנות (₪) *</label>
+                <input id="variable_expenses" type="number" name="variable_expenses" min="0" step="any" placeholder="5000" required />
+                <span class="hint">מזון, תחבורה, משפחה/ילדים ופנאי</span>
+              </div>
+              <div>
+                <label for="liquid_cash">יתרה נזילה / מזומן (₪)</label>
+                <input id="liquid_cash" type="number" name="liquid_cash" min="0" step="any" placeholder="24000" />
+              </div>
+            </div>
+
+            <details>
+              <summary>התאמה מתקדמת לקרן חירום וחיסכון (אופציונלי)</summary>
+              <div class="details-body">
+                <div class="grid-2">
+                  <div>
+                    <label for="basic_expenses">הוצאות בסיסיות לחודש (₪)</label>
+                    <input id="basic_expenses" type="number" name="basic_expenses" min="0" step="any" placeholder="אוטומטי מסך ההוצאות" />
+                  </div>
+                  <div>
+                    <label for="protection_months">חודשי הגנה לקרן חירום</label>
+                    <input id="protection_months" type="number" name="protection_months" min="1" max="36" value="4" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label for="current_fund">קרן חירום קיימת (₪)</label>
+                    <input id="current_fund" type="number" name="current_fund" min="0" step="any" placeholder="אוטומטי מהיתרה הנזילה" />
+                  </div>
+                  <div>
+                    <label for="monthly_deposit">הפקדה חודשית מתוכננת (₪)</label>
+                    <input id="monthly_deposit" type="number" name="monthly_deposit" min="0" step="any" placeholder="אוטומטי מהיתרה החיובית" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="pre-submit-reassurance">
+              ✓ תשלום חד-פעמי בלבד – בלי מנוי חודשי, בלי חיובים נסתרים ובלי חיובים מעבר.
+            </div>
+
+            <div class="actions-row">
+              <button type="submit" id="submit-btn" class="primary">הפקת קובץ והורדה מיידית</button>
+              <button type="button" id="fill-demo-btn" class="secondary">מלא נתוני דוגמה</button>
+            </div>
+
+            <div id="error-box" class="status-msg status-err" role="alert"></div>
+
+            <div id="ready-box" class="ready-box">
+              <strong>הקובץ האישי שלך מוכן!</strong>
+              <div id="ready-details" style="margin-top:4px;font-size:13.5px;"></div>
+              <a id="direct-download-link" class="download-btn" href="#">הורד קובץ אקסל עכשיו</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-title">למה זה עוזר לחסוך בפועל ושאלות נפוצות</div>
+          <div class="faq-item">
+            <strong>האם יש חיוב חודשי או מנוי מתחדש?</strong>
+            <div style="color:var(--muted);font-size:13.5px;">לא. התשלום הוא חד-פעמי בלבד – לא ייגבו חיובים מעבר, והקובץ שלך לשימוש חוזר בכל חודש.</div>
+          </div>
+          <div class="faq-item">
+            <strong>איך האקסל עוזר לחסוך ולא רק להציג מספרים?</strong>
+            <div style="color:var(--muted);font-size:13.5px;">הוא מציף את משקל ההוצאות המשתנות, מראה כמה מתפנה מצמצום 10% בלבד, מאפשר מעקב "תקציב מול ביצוע" ומחשב תוך כמה חודשים סוגרים את יעד קרן החירום.</div>
+          </div>
+          <div class="faq-item">
+            <strong>האם הנתונים נשמרים אצלי ומתעדכנים חודש אחרי חודש?</strong>
+            <div style="color:var(--muted);font-size:13.5px;">כן. הקובץ מופק כ-<code>.xlsx</code> תקני עם נוסחאות חיות ל-Excel, Google Sheets ו-Numbers.</div>
+          </div>
+          <div id="privacy-section" class="faq-item">
+            <strong>פרטיות ואבטחה:</strong>
+            <div style="color:var(--muted);font-size:13.5px;">הנתונים משמשים להפקת הקובץ שלך בלבד, והורדת הקובץ מוגנת בקישור חתום ומאובטח.</div>
+          </div>
+          <div id="terms-section" class="faq-item" style="margin-bottom:0;">
+            <strong>תנאי שימוש:</strong>
+            <div style="color:var(--muted);font-size:13.5px;">הכלי מספק תכנון ארגוני וסימולציה למשק הבית ואינו מהווה ייעוץ פיננסי, השקעות או מס מוסמך.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="section-title">תצוגה מקדימה ומנוע חיסכון</div>
+
+          <div class="kpi">
+            <div class="kpi-label">תזרים חודשי נטו</div>
+            <div class="kpi-value" id="preview-cashflow">₪0</div>
+          </div>
+
+          <div class="grid-2">
+            <div class="kpi">
+              <div class="kpi-label">סה"כ הוצאות חודשיות</div>
+              <div class="kpi-value" id="preview-expenses">₪0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">יעד קרן חירום</div>
+              <div class="kpi-value" id="preview-emergency">₪0</div>
+            </div>
+          </div>
+
+          <div class="kpi kpi-highlight">
+            <div class="kpi-label">צפי חיסכון שנתי (הפקדה + צמצום 10% במשתנות)</div>
+            <div class="kpi-value" id="preview-annual-saving">₪0</div>
+          </div>
+
+          <div class="sim-box">
+            <label for="sim-extra-deposit">סימולציית הפקדה חודשית נוספת (₪)</label>
+            <input id="sim-extra-deposit" type="number" min="0" step="100" value="0" style="margin-bottom:8px;" />
+            <div id="sim-outcome" style="font-size:13px;color:#1d2939;">
+              הזן הכנסות והוצאות כדי לראות זמן משוער ליעד קרן החירום.
+            </div>
+          </div>
+
+          <ul class="bullets">
+            <li>תשלום חד-פעמי בלבד – ללא חיובים נוספים מעבר</li>
+            <li>גיליון "הוראות וחיסכון" עם צעדים פרקטיים</li>
+            <li>"תקציב מול ביצוע" + "תחזית 12 חודשים" ב-Pro וב-Family Pro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      NeTo+ • תשלום חד-פעמי ללא מנויים • <a href="#privacy-section">מדיניות פרטיות</a> • <a href="#terms-section">תנאי שימוש</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("neto-checkout-form");
+    const planSelect = document.getElementById("plan");
+    const planNote = document.getElementById("plan-note");
+    const familyBox = document.getElementById("family-box");
+    const errorBox = document.getElementById("error-box");
+    const readyBox = document.getElementById("ready-box");
+    const simExtraInput = document.getElementById("sim-extra-deposit");
+
+    const PLAN_DESCRIPTIONS = {
+      basic: "Basic (תשלום חד-פעמי): תזרים חודשי, מנוף קיצוץ 10% במשתנות, יעד קרן חירום וגיליון הוראות וחיסכון.",
+      pro: "Pro (תשלום חד-פעמי): כולל Basic + גיליון 'תקציב מול ביצוע' וגיליון 'תחזית 12 חודשים' לקרן החירום.",
+      "family-pro": "Family Pro (תשלום חד-פעמי): פיצול הכנסות משפחתי + 'תקציב מול ביצוע' + 'תחזית 12 חודשים' למשק הבית.",
+    };
+
+    const fmt = (n) =>
+      "₪" + Number(n || 0).toLocaleString("he-IL", { maximumFractionDigits: 0 });
+
+    function syncPlanUI() {
+      const val = planSelect.value;
+      planNote.textContent = PLAN_DESCRIPTIONS[val] || PLAN_DESCRIPTIONS.basic;
+      familyBox.style.display = val === "family-pro" ? "block" : "none";
+    }
+
+    function syncFamilyIncome() {
+      if (planSelect.value !== "family-pro") return;
+      const i1 = document.getElementById("income_1").value;
+      const i2 = document.getElementById("income_2").value;
+      if (i1 !== "" || i2 !== "") {
+        document.getElementById("net_income").value = Number(i1 || 0) + Number(i2 || 0);
+      }
+    }
+
+    function updatePreview() {
+      const income = Number(document.getElementById("net_income").value || 0);
+      const fixedExp = Number(document.getElementById("fixed_expenses").value || 0);
+      const varExp = Number(document.getElementById("variable_expenses").value || 0);
+      const liquidCash = Number(document.getElementById("liquid_cash").value || 0);
+      const basicExpRaw = document.getElementById("basic_expenses").value;
+      const months = Math.max(1, Number(document.getElementById("protection_months").value || 4));
+      const currentFundRaw = document.getElementById("current_fund").value;
+      const depositRaw = document.getElementById("monthly_deposit").value;
+      const extraDeposit = Math.max(0, Number(simExtraInput.value || 0));
+
+      const totalExp = fixedExp + varExp;
+      const cashflow = income - totalExp;
+      const basicExp = basicExpRaw !== "" ? Number(basicExpRaw) : totalExp;
+      const emergencyTarget = basicExp * months;
+
+      const currentFund = currentFundRaw !== "" ? Number(currentFundRaw) : liquidCash;
+      const baseDeposit =
+        depositRaw !== "" ? Number(depositRaw) : cashflow > 0 ? cashflow : 0;
+      const effectiveDeposit = baseDeposit + extraDeposit;
+      const quickSaving10 = Math.round(varExp * 0.1);
+      const annualSaving = (effectiveDeposit + quickSaving10) * 12;
+      const gap = Math.max(0, emergencyTarget - currentFund);
+
+      document.getElementById("preview-expenses").textContent = fmt(totalExp);
+      document.getElementById("preview-cashflow").textContent = fmt(cashflow);
+      document.getElementById("preview-emergency").textContent = fmt(emergencyTarget);
+      document.getElementById("preview-annual-saving").textContent = fmt(annualSaving);
+
+      const simOutcome = document.getElementById("sim-outcome");
+      if (gap === 0 && emergencyTarget > 0) {
+        simOutcome.textContent = "יעד קרן החירום כבר מכוסה לפי הנתונים שהזנת.";
+      } else if (effectiveDeposit > 0 && gap > 0) {
+        const estMonths = Math.ceil(gap / effectiveDeposit);
+        simOutcome.textContent = `פער ליעד: ${fmt(gap)} • בקצב הפקדה של ${fmt(effectiveDeposit)} לחודש יושלם תוך כ-${estMonths} חודשים (כולל ${fmt(quickSaving10)}/חודש מקיצוץ 10% במשתנות).`;
+      } else {
+        simOutcome.textContent = "הזן הכנסות, הוצאות והפקדה חודשית כדי לראות צפי להשלמת יעד קרן החירום.";
+      }
+    }
+
+    document.getElementById("fill-demo-btn").addEventListener("click", () => {
+      document.getElementById("household_name").value = "משפחת דוגמה";
+      document.getElementById("net_income").value = "19000";
+      document.getElementById("fixed_expenses").value = "8000";
+      document.getElementById("variable_expenses").value = "5000";
+      document.getElementById("liquid_cash").value = "24000";
+      updatePreview();
+    });
+
+    planSelect.addEventListener("change", () => {
+      syncPlanUI();
+      syncFamilyIncome();
+      updatePreview();
+    });
+
+    document.getElementById("income_1").addEventListener("input", () => {
+      syncFamilyIncome();
+      updatePreview();
+    });
+
+    document.getElementById("income_2").addEventListener("input", () => {
+      syncFamilyIncome();
+      updatePreview();
+    });
+
+    form.addEventListener("input", updatePreview);
+    simExtraInput.addEventListener("input", updatePreview);
+    syncPlanUI();
+    updatePreview();
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+      readyBox.style.display = "none";
+
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.textContent = "מפיק את הקובץ שלך...";
+
+      try {
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+
+        const numericFields = [
+          "net_income",
+          "income_1",
+          "income_2",
+          "fixed_expenses",
+          "variable_expenses",
+          "liquid_cash",
+          "basic_expenses",
+          "protection_months",
+          "current_fund",
+          "monthly_deposit",
+        ];
+
+        for (const field of numericFields) {
+          if (payload[field] !== "" && payload[field] !== undefined) {
+            payload[field] = Number(payload[field]);
+          } else {
+            delete payload[field];
+          }
+        }
+
+        const res = await fetch("/api/orders/create-workbook", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errorBox.textContent = data.error || "לא הצלחנו להפיק את הקובץ. בדוק את הנתונים ונסה שוב.";
+          errorBox.style.display = "block";
+          return;
+        }
+
+        const downloadLink = document.getElementById("direct-download-link");
+        downloadLink.href = data.downloadUrl;
+        downloadLink.setAttribute("download", data.fileName);
+
+        const mailText = data.emailStatus?.sent
+          ? " • עותק גיבוי נשלח גם לאימייל שלך."
+          : "";
+
+        document.getElementById("ready-details").textContent =
+          `שם הקובץ: ${data.fileName}${mailText}`;
+        readyBox.style.display = "block";
+
+        window.location.href = data.downloadUrl;
+      } catch (_) {
+        errorBox.textContent = "אירעה תקלה בתקשורת מול השרת. נסה שוב בעוד רגע.";
+        errorBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "הפקת קובץ והורדה מיידית";
+      }
+    });
+  </script>
+</body>
+</html>
+
+<div id="neto-portal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(10,14,23,0.72);backdrop-filter:blur(4px);z-index:9998;padding:18px;overflow-y:auto;">
+  <div style="max-width:560px;margin:40px auto;background:#141923;color:#f8fafc;border:1px solid rgba(245,197,66,0.35);border-radius:18px;padding:24px;direction:rtl;text-align:right;font-family:system-ui,-apple-system,sans-serif;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <h2 style="margin:0;font-size:21px;color:#f5c542;">פורטל לקוחות NeTo+</h2>
+      <button type="button" id="neto-portal-close" style="background:transparent;color:#e2e8f0;border:1px solid #475569;border-radius:10px;padding:6px 12px;cursor:pointer;">סגור ✕</button>
+    </div>
+    <p style="color:#cbd5e1;font-size:14px;margin:10px 0 16px;">
+      כבר הפקת קובץ או הזנת כתובת אימייל? תוכל ליצור קובץ חדש או מעודכן מיד בטופס, או לבדוק את עותק הגיבוי שנשלח אליך במייל.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" id="neto-portal-go-form" style="background:#f5c542;color:#111827;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;">מעבר להפקת קובץ / עדכון נתונים</button>
+      <button type="button" id="neto-portal-go-leaks" style="background:transparent;color:#f8fafc;border:1px solid #475569;border-radius:10px;padding:11px 16px;font-weight:600;cursor:pointer;">פתיחת מאתר דליפות מאשראי</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function smoothScrollTo(el, focusSelector) {
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (focusSelector) {
+      setTimeout(() => {
+        const target = el.querySelector(focusSelector) || document.querySelector(focusSelector);
+        if (target && typeof target.focus === "function") {
+          target.focus({ preventScroll: true });
+        }
+      }, 350);
+    }
+  }
+
+  function openLeakModalSafe() {
+    const backdrop = document.getElementById("neto-leak-modal-backdrop");
+    if (backdrop) {
+      backdrop.style.display = "block";
+      return true;
+    }
+    const leakSection = document.querySelector("#credit-leak-finder, [data-section='leaks']");
+    if (leakSection) {
+      smoothScrollTo(leakSection);
+      return true;
+    }
+    return false;
+  }
+
+  function openPortalModal() {
+    const portal = document.getElementById("neto-portal-backdrop");
+    if (portal) portal.style.display = "block";
+  }
+
+  function closePortalModal() {
+    const portal = document.getElementById("neto-portal-backdrop");
+    if (portal) portal.style.display = "none";
+  }
+
+  function handleActionByLabel(labelText, e) {
+    const t = (labelText || "").trim();
+
+    if (t.includes("מאתר דליפות מאשראי")) {
+      if (e) e.preventDefault();
+      openLeakModalSafe();
+      return;
+    }
+
+    if (t.includes("סימולטור הון ותרחישים") || t.includes("סימולטור")) {
+      if (e) e.preventDefault();
+      const simEl =
+        document.getElementById("sim-extra-deposit") ||
+        document.querySelector(".sim-box") ||
+        document.getElementById("neto-checkout-form");
+      smoothScrollTo(simEl, "#sim-extra-deposit");
+      return;
+    }
+
+    if (t.includes("3 תבניות ייעודיות") || t.includes("תבניות") || t.includes("חבילות")) {
+      if (e) e.preventDefault();
+      const planEl =
+        document.getElementById("plan") ||
+        document.querySelector("[data-section='plans']") ||
+        document.getElementById("neto-checkout-form");
+      smoothScrollTo(planEl, "#plan");
+      return;
+    }
+
+    if (t.includes("פורטל לקוחות") || t.includes("פורטל")) {
+      if (e) e.preventDefault();
+      openPortalModal();
+      return;
+    }
+  }
+
+  function wireAllButtonsAndLinks() {
+    const nodes = document.querySelectorAll("a, button, [role='button']");
+    nodes.forEach((el) => {
+      if (el.dataset.netoWired === "1") return;
+      const text = (el.textContent || "").trim();
+      const href = (el.getAttribute("href") || "").trim();
+
+      if (
+        text.includes("מאתר דליפות מאשראי") ||
+        text.includes("סימולטור הון ותרחישים") ||
+        text.includes("3 תבניות ייעודיות") ||
+        text.includes("פורטל לקוחות")
+      ) {
+        el.dataset.netoWired = "1";
+        if (el.tagName === "A" && (!href || href === "#")) {
+          el.setAttribute("href", "#neto-action");
+        }
+        el.addEventListener("click", (e) => handleActionByLabel(text, e));
+        return;
+      }
+
+      if (el.tagName === "A" && href === "#") {
+        el.dataset.netoWired = "1";
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          const form = document.getElementById("neto-checkout-form");
+          if (form) smoothScrollTo(form);
+        });
+      }
+    });
+  }
+
+  const portalClose = document.getElementById("neto-portal-close");
+  const portalGoForm = document.getElementById("neto-portal-go-form");
+  const portalGoLeaks = document.getElementById("neto-portal-go-leaks");
+  const portalBackdrop = document.getElementById("neto-portal-backdrop");
+
+  if (portalClose) portalClose.addEventListener("click", closePortalModal);
+  if (portalBackdrop) {
+    portalBackdrop.addEventListener("click", (e) => {
+      if (e.target === portalBackdrop) closePortalModal();
+    });
+  }
+  if (portalGoForm) {
+    portalGoForm.addEventListener("click", () => {
+      closePortalModal();
+      smoothScrollTo(document.getElementById("neto-checkout-form"), "#household_name");
+    });
+  }
+  if (portalGoLeaks) {
+    portalGoLeaks.addEventListener("click", () => {
+      closePortalModal();
+      openLeakModalSafe();
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireAllButtonsAndLinks);
+  } else {
+    wireAllButtonsAndLinks();
+  }
+
+  const observer = new MutationObserver(() => wireAllButtonsAndLinks());
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>

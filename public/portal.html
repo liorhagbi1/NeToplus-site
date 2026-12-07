@@ -139,8 +139,8 @@
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand-logo">
-        <div class="brand-mark">N+
-        <div>Ne<span class="plus">To+</span>
+        <div class="brand-mark">N+</div>
+        <div>Ne<span class="plus">To+</span></div>
       </a>
       <div class="nav-links">
         <a href="/#simulator">סימולטור הון</a>
@@ -148,16 +148,16 @@
         <a href="/#savings-vault">קופת יעד וחיסכון</a>
         <a href="/#pricing">3 תבניות</a>
         <a href="/portal.html" class="active">פורטל לקוחות</a>
-      
+      </div>
       <a href="/" class="btn btn-ghost">חזרה לעמוד הראשי</a>
-    
+    </div>
   </nav>
   <header class="page-head">
     <div class="container">
-      <div class="pill">אזור אישי • NeTo+ Portal
+      <div class="pill">אזור אישי • NeTo+ Portal</div>
       <h1>מעקב חיסכון, תזרים חודשי ומנתח הוצאות</h1>
       <p>כל הכלים של החבילה במקום אחד: חישוב תזרים פנוי, ניתוח שורות הוצאה/אשראי, קופת יעד והורדת קובץ האקסל של התוכנית.</p>
-    
+    </div>
   </header>
   <section style="padding-bottom: 64px;">
     <div class="container">
@@ -165,9 +165,10 @@
         <div class="access-banner" id="accessBanner">
           
           <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
-        
+        </div>
 
-<< '<!DOCTYPE html>
+<< 'EOF' > public/portal.html
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -308,8 +309,8 @@
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="/" class="brand-logo">
-        <div class="brand-mark">N+
-        <div>Ne<span class="plus">To+</span>
+        <div class="brand-mark">N+</div>
+        <div>Ne<span class="plus">To+</span></div>
       </a>
       <div class="nav-links">
         <a href="/#simulator">סימולטור הון</a>
@@ -317,16 +318,16 @@
         <a href="/#savings-vault">קופת יעד וחיסכון</a>
         <a href="/#pricing">3 תבניות</a>
         <a href="/portal.html" class="active">פורטל לקוחות</a>
-      
+      </div>
       <a href="/" class="btn btn-ghost">חזרה לעמוד הראשי</a>
-    
+    </div>
   </nav>
   <header class="page-head">
     <div class="container">
-      <div class="pill">אזור אישי • NeTo+ Portal
+      <div class="pill">אזור אישי • NeTo+ Portal</div>
       <h1>מעקב חיסכון, תזרים חודשי ומנתח הוצאות</h1>
       <p>כל הכלים של החבילה במקום אחד: חישוב תזרים פנוי, ניתוח שורות הוצאה/אשראי, קופת יעד והורדת קובץ האקסל של התוכנית.</p>
-    
+    </div>
   </header>
   <section style="padding-bottom: 64px;">
     <div class="container">
@@ -334,123 +335,123 @@
         <div class="access-banner" id="accessBanner">
           
           <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
-        
+        </div>
         <div class="plan-tabs" id="portalPlanTabs">
           <button type="button" class="plan-tab" data-plan="basic">תזרים ביתי בסיסי (₪69)</button>
           <button type="button" class="plan-tab active" data-plan="family">ניהול משפחתי מתקדם 360° (₪99)</button>
           <button type="button" class="plan-tab" data-plan="freelancer">עצמאי / עסק קטן Pro (₪129)</button>
-        
+        </div>
         <div class="portal-grid">
           <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <strong style="font-size:1.08rem;" id="portalPlanTitle">חיסכון מהתוכנית — משפחתי מתקדם 360°</strong>
               <span class="pill" id="portalPlanTag">קובץ: family-pro.xlsx</span>
-            
+            </div>
             <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:14px;" id="portalPlanDesc">כאן מחושב החיסכון המצטבר בזכות התוכנית ומסונכרן עם קופת היעד.</p>
             <div class="kpi-row">
-              <div class="kpi-box"><div class="lbl">נחסך מהתוכנית<div class="num val-emerald" id="pSavedFromPlan">₪0
-              <div class="kpi-box"><div class="lbl">הפקדות ידניות<div class="num val-gold" id="pManualDeposits">₪0
-              <div class="kpi-box"><div class="lbl">סה״כ בקופה<div class="num" id="pTotalSaved">₪0
-            
+              <div class="kpi-box"><div class="lbl">נחסך מהתוכנית</div><div class="num val-emerald" id="pSavedFromPlan">₪0</div></div>
+              <div class="kpi-box"><div class="lbl">הפקדות ידניות</div><div class="num val-gold" id="pManualDeposits">₪0</div></div>
+              <div class="kpi-box"><div class="lbl">סה״כ בקופה</div><div class="num" id="pTotalSaved">₪0</div></div>
+            </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">חיסכון חודשי מהתוכנית (₪)</label>
                 <input type="number" id="pMonthlySaving" class="form-input" min="0" step="50" />
-              
+              </div>
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">חודשי שימוש בתוכנית</label>
                 <input type="number" id="pMonthsActive" class="form-input" min="0" max="60" step="1" />
-              
-            
+              </div>
+            </div>
             <div class="quick-row">
               <a id="pDirectPlanFile" href="/files/family-pro.xlsx" download="family-pro.xlsx" class="btn btn-gold">הורד קובץ החבילה שלך</a>
               <button type="button" class="btn btn-ghost" id="pExportXlsxBtn">ייצוא ניתוח פירוט ל-Excel</button>
-            
-          
+            </div>
+          </div>
           <div class="panel" style="border-color:rgba(212,175,55,0.34);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
               <strong style="font-size:1.08rem;">קופת היעד שלך</strong>
               <span class="pill" style="background:var(--emerald-soft); border-color:rgba(16,185,129,0.35); color:#34d399;" id="pPctBadge">0% הושגו</span>
-            
+            </div>
             <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:12px; margin-top:12px;">
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">שם היעד</label>
                 <input type="text" id="pGoalName" class="form-input" />
-              
+              </div>
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">יעד חיסכון (₪)</label>
                 <input type="number" id="pGoalTarget" class="form-input" min="100" step="500" />
-              
-            
-            <div class="progress-track">
+              </div>
+            </div>
+            <div class="progress-track"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; margin-bottom:14px;">
               <span>נחסך: <strong class="val-emerald" id="pSavedText">₪0</strong></span>
               <span>נשאר ליעד: <strong style="color:var(--gold-bright);" id="pRemainingText">₪0</strong></span>
-            
+            </div>
             <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end;">
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">הפקדה או משיכה לקופה (₪)</label>
                 <input type="number" id="pDeltaInput" class="form-input" placeholder="למשל 500 או -200" step="50" />
-              
+              </div>
               <button type="button" id="pDeltaBtn" class="btn btn-gold">עדכן קופה</button>
-            
+            </div>
             <div class="quick-row">
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem;" data-pquick="250">+₪250</button>
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem;" data-pquick="500">+₪500</button>
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem;" data-pquick="1000">+₪1,000</button>
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem; color:#fda4af;" id="pResetBtn">איפוס</button>
+            </div>
             
-            
-          
+          </div>
           <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <strong style="font-size:1.08rem;">מחשבון תזרים חודשי</strong>
               <span class="pill" id="cfRateBadge">0% פנוי</span>
-            
+            </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:12px;">חשב יתרה חודשית פנויה והעבר חיסכון חודשי ישירות למחשבון החיסכון.</p>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">הכנסה חודשית נטו (₪)</label>
                 <input type="number" id="cfIncome" class="form-input" min="0" step="200" />
-              
+              </div>
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">הוצאות קבועות והתחייבויות (₪)</label>
                 <input type="number" id="cfFixed" class="form-input" min="0" step="100" />
-              
+              </div>
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">הוצאות משתנות משוערות (₪)</label>
                 <input type="number" id="cfVariable" class="form-input" min="0" step="100" />
-              
+              </div>
               <div>
                 <label style="display:block; font-size:0.82rem; color:var(--text-secondary); margin-bottom:5px;">הפקדה / חיסכון מתוכנן (₪)</label>
                 <input type="number" id="cfPlannedSave" class="form-input" min="0" step="100" />
-              
-            
+              </div>
+            </div>
             <div class="kpi-row">
-              <div class="kpi-box"><div class="lbl">סה״כ יציאות<div class="num val-rose" id="cfOutTotal">₪0
-              <div class="kpi-box"><div class="lbl">תזרים פנוי<div class="num" id="cfNetFlow">₪0
-              <div class="kpi-box"><div class="lbl">יתרה לאחר הפקדה<div class="num val-gold" id="cfAfterSave">₪0
-            
+              <div class="kpi-box"><div class="lbl">סה״כ יציאות</div><div class="num val-rose" id="cfOutTotal">₪0</div></div>
+              <div class="kpi-box"><div class="lbl">תזרים פנוי</div><div class="num" id="cfNetFlow">₪0</div></div>
+              <div class="kpi-box"><div class="lbl">יתרה לאחר הפקדה</div><div class="num val-gold" id="cfAfterSave">₪0</div></div>
+            </div>
             <div class="quick-row">
               <button type="button" class="btn btn-gold" id="cfSyncSaveBtn">העבר חיסכון חודשי לקופה</button>
-            
-          
+            </div>
+          </div>
           <div class="panel" style="border-color:rgba(16,185,129,0.32);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
               <strong style="font-size:1.08rem;">מנתח הוצאות מהיר</strong>
               <span class="pill" id="eaTotalBadge">סה״כ: ₪0</span>
-            
+            </div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:10px;">הדבק שורות מהדף (תאריך, תיאור וסכום) כדי לחלק לקטגוריות ולסנכרן לייצוא Excel.</p>
             <textarea id="eaInput" class="form-input" placeholder="01/12/2026 שופרסל 520.00&#10;03/12/2026 Wolt 140.00&#10;05/12/2026 פז / טעינה 310.00"></textarea>
             <div class="quick-row">
               <button type="button" class="btn btn-gold" id="eaAnalyzeBtn">נתח הוצאות</button>
               <button type="button" class="btn btn-ghost" id="eaSampleBtn">טען דוגמה</button>
+            </div>
             
-            
-          
-        
-      
-    
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
   
   <script>
@@ -547,12 +548,12 @@
       const box = document.getElementById("eaCategories");
       const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
       if (!entries.length) {
-        box.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted);">לא זוהו סכומים בשורות — נסה לכתוב תיאור וסכום בכל שורה.';
+        box.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted);">לא זוהו סכומים בשורות — נסה לכתוב תיאור וסכום בכל שורה.</div>';
         return;
       }
       box.innerHTML = entries.map(([cat, sum]) => {
         const pct = grandTotal > 0 ? Math.min(100, Math.round((sum / grandTotal) * 100)) : 0;
-        return `<div class="cat-row"><div class="cat-top"><span>${cat} (${pct}%)</span><strong>${fmtILS(sum)}</strong><div class="progress-track" style="height:7px; margin:0;">`;
+        return `<div class="cat-row"><div class="cat-top"><span>${cat} (${pct}%)</span><strong>${fmtILS(sum)}</strong></div><div class="progress-track" style="height:7px; margin:0;"></div></div>`;
       }).join("");
       localStorage.setItem("netoplus_last_stmt", JSON.stringify({ statementText: rawText, monthlyIncome: incomeVal || 18000 }));
     }
@@ -583,9 +584,9 @@
       document.getElementById("pProgressBar").style.width = pct + "%";
       const histEl = document.getElementById("pHistoryList");
       if (!st.history || st.history.length === 0) {
-        histEl.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted);">אין עדיין תנועות בקופה — הוסף הפקדה או משיכה למעלה.';
+        histEl.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted);">אין עדיין תנועות בקופה — הוסף הפקדה או משיכה למעלה.</div>';
       } else {
-        histEl.innerHTML = st.history.slice(0, 6).map((h) => `<div class="history-item"><span>${h.label}</span><strong style="color:${h.amount >= 0 ? "#34d399" : "#fda4af"};">${h.amount >= 0 ? "+" : ""}${fmtILS(h.amount)}</strong>`).join("");
+        histEl.innerHTML = st.history.slice(0, 6).map((h) => `<div class="history-item"><span>${h.label}</span><strong style="color:${h.amount >= 0 ? "#34d399" : "#fda4af"};">${h.amount >= 0 ? "+" : ""}${fmtILS(h.amount)}</strong></div>`).join("");
       }
       renderCashflow(st);
       save();
@@ -812,23 +813,23 @@
 
   <div class="netoplus-clarity-fit">
     <strong>למי זה מתאים במיוחד?</strong> לכל מי שעובד קשה ולא מבין איך הוא לא מצליח לחסוך — ורוצה סוף סוף שיטה ברורה, אישית וקלה ליישום שמחברת בין היומיום לבין המטרה שלו.
-  
+  </div>
 
   <h3>מה מחכה לך בפנים ואיזה ערך זה נותן לך?</h3>
   <div class="netoplus-clarity-grid">
     <div class="netoplus-clarity-card">
       <strong>טבלת חיסכון אישית ומותאמת אליך</strong>
       <span>מקבלים גישה לטבלת חיסכון אישית שבנויה לצרכים ולמטרות שלך — כך שתדע בדיוק כמה אפשר להפריש בכל חודש ואיך כל צעד מקרב אותך ליעד בלי לחנוק את השגרה.</span>
-    
+    </div>
     <div class="netoplus-clarity-card">
       <strong>איתור "דליפות" קטנות שחוזרות על עצמן</strong>
       <span>רואים בצורה חדה איך הוצאות קטנות ומשתנות מצטברות במהלך החודש, ואיפה אפשר לייצר מרווח נשימה אמיתי מבלי לוותר על החיים עצמם.</span>
-    
+    </div>
     <div class="netoplus-clarity-card">
       <strong>סימולטור תזרים ויעדים שמראה תוצאות</strong>
       <span>בודקים מראש איך שינוי קטן בהוצאות או תוספת לחיסכון משפיעים על הזמן שייקח להגיע ליעד — ובונים תוכנית שמתאימה למציאות שלך.</span>
-    
-  
+    </div>
+  </div>
 
   <h3>איך מתחילים ב-3 צעדים פשוטים?</h3>
   <ol class="netoplus-clarity-steps">
@@ -839,12 +840,12 @@
 
   <div class="netoplus-clarity-support">
     <strong>יש שירות לקוחות זמין ועזרה לאורך הדרך:</strong> נתקעת עם נתון, לא בטוח איך להתאים את טבלת החיסכון למטרה שלך, או צריך הכוונה? יש לך כתובת זמינה ועזרה אמיתית כדי שתפיק מהמוצר את המקסימום.
-  
+  </div>
 
   <div class="netoplus-cta-row">
     <a class="netoplus-buy-btn" href="checkout.html">לרכישה וגישה ל-NeTo+</a>
     <span class="netoplus-buy-note">כולל גישה לטבלת חיסכון אישית המותאמת לצרכים שלך + עזרה ושירות לקוחות זמין</span>
-  
+  </div>
 </section>
 <!-- /NETOPLUS_CUSTOMER_CLARITY_V1 -->
 
@@ -853,18 +854,18 @@
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span style="font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(250,204,21,0.16);color:#facc15;font-weight:700;">NeTo+ Pro Studio</span>
         <span id="ntHealthBadge" style="font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(74,222,128,0.14);color:#4ade80;font-weight:700;">תזרים מאוזן</span>
-      
+      </div>
       <h2 style="margin:10px 0 6px;font-size:23px;color:#ffffff;font-weight:800;">מנוע תזרים, מנתח הוצאות וסימולטור האצת חיסכון</h2>
       <p style="margin:0;font-size:14px;color:#cbd5e1;max-width:740px;">כלי עבודה אפקטיבי שמחבר בין ההכנסות והחיסכון החודשי לקופת היעד, מזהה דליפות כסף חוזרות ובונה תוכנית קיצור דרך ליעד.</p>
-    
+    </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button type="button" id="ntSyncPageGoal" style="padding:9px 13px;border-radius:10px;border:1px solid rgba(250,204,21,0.45);background:rgba(250,204,21,0.12);color:#fde047;cursor:pointer;font-weight:700;font-size:13px;">סנכרן מהדף</button>
       <button type="button" id="ntFillDemo" style="padding:9px 13px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#f8fafc;cursor:pointer;font-weight:600;font-size:13px;">מלא דוגמה</button>
       <button type="button" id="ntCopyReport" style="padding:9px 13px;border-radius:10px;border:1px solid #2563eb;background:#1d4ed8;color:#ffffff;cursor:pointer;font-weight:700;font-size:13px;">העתק סיכום</button>
       <button type="button" id="ntDownloadReport" style="padding:9px 13px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;cursor:pointer;font-weight:600;font-size:13px;">הורד דוח</button>
       <button type="button" id="ntResetAll" style="padding:9px 13px;border-radius:10px;border:1px solid #334155;background:transparent;color:#94a3b8;cursor:pointer;font-size:13px;">איפוס</button>
-    
-  
+    </div>
+  </div>
 
   <!-- שורת KPI עליונה -->
   
@@ -889,7 +890,7 @@
       <input id="ntBoost" type="range" min="0" max="4000" step="100" value="500" style="width:100%;margin-bottom:12px;">
 
       
-    
+    </div>
 
     <!-- כרטיס 2: מנתח הוצאות ודליפות -->
     <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px;">
@@ -904,14 +905,14 @@
         <div>
           <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:3px;">סכום לפעם (₪)</label>
           <input id="ntLeakAmt" type="number" min="0" step="5" value="55" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box;">
-        
+        </div>
         <div>
           <label style="display:block;font-size:12px;color:#cbd5e1;margin-bottom:3px;">פעמים בשבוע</label>
           <input id="ntLeakFreq" type="number" min="0" max="21" step="1" value="3" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box;">
-        
+        </div>
+      </div>
       
-      
-    
+    </div>
 
     <!-- כרטיס 3: תוכנית פעולה וצקליסט -->
     <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
@@ -923,14 +924,14 @@
           <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" class="nt-chk" data-idx="1"><span>בדיקת חיובים מתחדשים ומנויים מיותרים בכרטיס האשראי של החודש האחרון</span></label>
           <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" class="nt-chk" data-idx="2"><span>השוואת מחירים על ביטוחים, תקשורת ועמלות בנק/מסחר</span></label>
           <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" class="nt-chk" data-idx="3"><span>קביעת תקרת משלוחים/בילויים שבועית מראש</span></label>
-        
-      
+        </div>
+      </div>
       <div style="margin-top:14px;">
         
         
-      
-    
-  
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -1020,20 +1021,20 @@
     }
 
     document.getElementById("ntKpiGrid").innerHTML =
-      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">יתרה פנויה בחודש<div style=\"font-size:19px;font-weight:800;margin-top:4px;color:" + (freeCash >= 0 ? "#4ade80" : "#f87171") + "\">" + fmt(freeCash) + "" +
-      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">שיעור חיסכון<div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#facc15;\">" + saveRate + "%" +
-      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">זמן משוער ליעד<div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#38bdf8;\">" + (baseMonths ? baseMonths + " חודשים" : "—") + "" +
-      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">קיצור עם תוספת הפקדה<div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#c084fc;\">" + (boost > 0 ? (savedMonths > 0 ? "-" + savedMonths + " חודשים" : "ללא שינוי") : "הזז סליידר") + "";
+      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">יתרה פנויה בחודש</div><div style=\"font-size:19px;font-weight:800;margin-top:4px;color:" + (freeCash >= 0 ? "#4ade80" : "#f87171") + "\">" + fmt(freeCash) + "</div></div>" +
+      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">שיעור חיסכון</div><div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#facc15;\">" + saveRate + "%</div></div>" +
+      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">זמן משוער ליעד</div><div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#38bdf8;\">" + (baseMonths ? baseMonths + " חודשים" : "—") + "</div></div>" +
+      "<div style=\"background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px;\"><div style=\"font-size:12px;color:#94a3b8;\">קיצור עם תוספת הפקדה</div><div style=\"font-size:19px;font-weight:800;margin-top:4px;color:#c084fc;\">" + (boost > 0 ? (savedMonths > 0 ? "-" + savedMonths + " חודשים" : "ללא שינוי") : "הזז סליידר") + "</div></div>";
 
     let cashHtml = "";
-    cashHtml += "<div>יתרה חודשית פנויה: <strong style=\"color:" + (freeCash >= 0 ? "#4ade80" : "#f87171") + "\">" + fmt(freeCash) + "</strong>";
-    cashHtml += "<div>חיסכון חודשי בפועל: <strong>" + fmt(savingsActual) + "</strong> (" + saveRate + "% מההכנסה)";
-    cashHtml += "<div>זמן ליעד בקצב נוכחי: <strong>" + (baseMonths ? baseMonths + " חודשים" : "הגדר חיסכון חודשי") + "</strong>";
+    cashHtml += "<div>יתרה חודשית פנויה: <strong style=\"color:" + (freeCash >= 0 ? "#4ade80" : "#f87171") + "\">" + fmt(freeCash) + "</strong></div>";
+    cashHtml += "<div>חיסכון חודשי בפועל: <strong>" + fmt(savingsActual) + "</strong> (" + saveRate + "% מההכנסה)</div>";
+    cashHtml += "<div>זמן ליעד בקצב נוכחי: <strong>" + (baseMonths ? baseMonths + " חודשים" : "הגדר חיסכון חודשי") + "</strong></div>";
     if (boost > 0 && boostedMonths) {
-      cashHtml += "<div style=\"margin-top:6px;color:#facc15;\">בהפקדה של " + fmt(savingsActual + boost) + "/חודש: <strong>" + boostedMonths + " חודשים</strong>" + (savedMonths > 0 ? " (חוסך " + savedMonths + " חודשים)" : "") + "";
+      cashHtml += "<div style=\"margin-top:6px;color:#facc15;\">בהפקדה של " + fmt(savingsActual + boost) + "/חודש: <strong>" + boostedMonths + " חודשים</strong>" + (savedMonths > 0 ? " (חוסך " + savedMonths + " חודשים)" : "") + "</div>";
     }
     if (freeCash < 0) {
-      cashHtml += "<div style=\"margin-top:6px;color:#fca5a5;\">נדרש צמצום של לפחות " + fmt(Math.abs(freeCash)) + " בחודש כדי להגיע לאיזון.";
+      cashHtml += "<div style=\"margin-top:6px;color:#fca5a5;\">נדרש צמצום של לפחות " + fmt(Math.abs(freeCash)) + " בחודש כדי להגיע לאיזון.</div>";
     }
     document.getElementById("ntCashSummary").innerHTML = cashHtml;
 
@@ -1043,8 +1044,8 @@
     const pctSav = totalOut > 0 ? Math.round((savingsActual / totalOut) * 100) : 0;
 
     document.getElementById("ntBreakdown").innerHTML =
-      "<div>קבועות: <strong>" + fmt(fixedExp) + "</strong> (" + pctFixed + "%) | משתנות: <strong>" + fmt(varExp) + "</strong> (" + pctVar + "%) | חיסכון: <strong>" + fmt(savingsActual) + "</strong> (" + pctSav + "%)" +
-      "<div style=\"margin-top:6px;color:#93c5fd;\">" + (varExp >= fixedExp ? "הוצאות משתנות הן המנוע המהיר ביותר לקיצוץ מיידי." : "הוצאות קבועות תופסות נתח גבוה — שווה לבדוק חוזים, ביטוחים והתחייבויות.") + "";
+      "<div>קבועות: <strong>" + fmt(fixedExp) + "</strong> (" + pctFixed + "%) | משתנות: <strong>" + fmt(varExp) + "</strong> (" + pctVar + "%) | חיסכון: <strong>" + fmt(savingsActual) + "</strong> (" + pctSav + "%)</div>" +
+      "<div style=\"margin-top:6px;color:#93c5fd;\">" + (varExp >= fixedExp ? "הוצאות משתנות הן המנוע המהיר ביותר לקיצוץ מיידי." : "הוצאות קבועות תופסות נתח גבוה — שווה לבדוק חוזים, ביטוחים והתחייבויות.") + "</div>";
 
     const leakAmt = Math.max(0, Number(els.ntLeakAmt.value) || 0);
     const leakFreq = Math.max(0, Number(els.ntLeakFreq.value) || 0);
@@ -1522,31 +1523,31 @@
     <div>
       <span style="display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(74,222,128,0.14);color:#4ade80;margin-bottom:6px;">מה כלול לפני שמצטרפים</span>
       <h3 style="margin:0;font-size:19px;font-weight:700;">NeTo+ Pro Studio — תכנון ברור וקופת חירום שעובדת</h3>
-    
+    </div>
     <span style="font-size:12.5px;color:#aeb8cc;">הגישה והקבצים נפתחים אוטומטית לאחר התשלום</span>
-  
+  </div>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:16px;">
     <div style="background:#0c0f16;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;">
       <strong style="display:block;font-size:14.5px;color:#4ade80;margin-bottom:6px;">1. טבלת תכנון וקופת חירום (Excel)</strong>
       <p style="margin:0;font-size:13px;line-height:1.5;color:#cbd5e1;">גיליון מוכן עם נוסחאות חיות להשוואת קצב צבירה, חישוב יעד חודשי מחיה ומעקב אחרי פערים בלי לבנות טבלה מאפס.</p>
-    
+    </div>
     <div style="background:#0c0f16;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;">
       <strong style="display:block;font-size:14.5px;color:#93c5fd;margin-bottom:6px;">2. סימולטור והשוואת קצב התקדמות</strong>
       <p style="margin:0;font-size:13px;line-height:1.5;color:#cbd5e1;">רואים מיד איפה היית במסלול הקודם מול הקצב החדש, בוחרים תרחיש שמרני/ריאלי/מואץ ומבינים מה המשמעות ב-₪ ובחודשים.</p>
-    
+    </div>
     <div style="background:#0c0f16;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px;">
       <strong style="display:block;font-size:14.5px;color:#facc15;margin-bottom:6px;">3. כלים לעמידה ביעד ברגעי אמת</strong>
       <p style="margin:0;font-size:13px;line-height:1.5;color:#cbd5e1;">מחשבון חזרה למסלול אחרי חודש מאתגר ובדיקה מהירה לפני הוצאה לא שגרתית — כדי לא לוותר באמצע הדרך.</p>
-    
-  
+    </div>
+  </div>
 
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);">
     <div style="font-size:13px;color:#dbe2f0;">
       <strong>איך זה עובד אחרי הרכישה:</strong> משלימים תשלום ← המערכת מאמתת הזמנה ← מקבלים אישור וקישור גישה/הורדה ישיר.
-    
+    </div>
     <a href="/checkout.html" style="text-decoration:none;padding:9px 16px;border-radius:10px;background:#4ade80;color:#081017;font-weight:700;font-size:13.5px;">מעבר לתשלום וקבלת הגישה</a>
-  
+  </div>
 </section>
 <!-- NeTo+ Package Breakdown Before Payment End -->
 <!-- NeTo+ Paid Customer Fulfillment Unlock Start -->
@@ -1560,10 +1561,10 @@
     <input id="unlock-order-id" type="text" placeholder="מספר הזמנה (Order ID)" style="flex:1;min-width:190px;padding:9px 12px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;font-size:13.5px;">
     <input id="unlock-email" type="email" placeholder="אימייל הרכישה" style="flex:1;min-width:210px;padding:9px 12px;border-radius:9px;border:1px solid #2b3347;background:#0c0f16;color:#fff;font-size:13.5px;">
     <button id="unlock-verify-btn" type="button" style="padding:9px 16px;border-radius:9px;border:none;background:#4ade80;color:#081017;font-weight:800;font-size:13.5px;cursor:pointer;">אמת הזמנה ופתח גישה</button>
-  
+  </div>
   <div id="unlock-status" style="font-size:13.5px;line-height:1.55;color:#cbd5e1;background:#0c0f16;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);">
     טרם בוצע אימות הזמנה. לרכישה חדשה: <a href="/checkout.html" style="color:#4ade80;font-weight:700;">עבור לעמוד התשלום</a>.
-  
+  </div>
 </section>
 
 <script>
@@ -1591,7 +1592,7 @@
         return;
       }
       statusBox.innerHTML = `
-        <div style="color:#4ade80;font-weight:700;margin-bottom:6px;">ההזמנה אומתה בהצלחה! (${data.packageName})
+        <div style="color:#4ade80;font-weight:700;margin-bottom:6px;">ההזמנה אומתה בהצלחה! (${data.packageName})</div>
         <a href="${data.downloadUrl}" style="display:inline-block;text-decoration:none;padding:8px 14px;border-radius:8px;background:#4ade80;color:#081017;font-weight:800;font-size:13px;">הורד קובץ תכנון וקופת חירום (family-pro.xlsx)</a>
       `;
     } catch (e) {
@@ -1605,7 +1606,7 @@
 <!-- NeTo+ Paid Customer Fulfillment Unlock End -->
 <!-- NeTo+ Smart Habit & Impulse Guard Start -->
 <section id="neto-habit-guard" dir="rtl" style="max-width:760px;margin:20px auto;padding:18px 20px;border-radius:16px;background:#0e131d;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(147,197,253,0.22);">
-  <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">כלל ברזל לשמירה על החיסכון לאורך זמן
+  <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">כלל ברזל לשמירה על החיסכון לאורך זמן</div>
   <h3 style="margin:0 0 10px;font-size:18px;font-weight:800;">בדיקת הוצאה ספונטנית לפני שמבצעים</h3>
   <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;line-height:1.5;">
     במערכות המובילות בעולם, החיסכון האמיתי נשמר ברגעים הקטנים: בדוק כמה חודשי צבירה שווה הוצאה לא מתוכננת לפני שסוגרים עסקה.
@@ -1614,10 +1615,10 @@
     <input id="guard-amount" type="number" min="0" step="50" value="600" placeholder="סכום ההוצאה (₪)" style="width:160px;padding:9px 11px;border-radius:9px;border:1px solid #2b3347;background:#090c12;color:#fff;">
     <input id="guard-monthly-save" type="number" min="100" step="100" value="1500" placeholder="חיסכון חודשי (₪)" style="width:170px;padding:9px 11px;border-radius:9px;border:1px solid #2b3347;background:#090c12;color:#fff;">
     <button id="guard-calc-btn" type="button" style="padding:9px 14px;border-radius:9px;border:none;background:#4ade80;color:#071018;font-weight:800;font-size:13px;cursor:pointer;">חשב השפעה</button>
-  
+  </div>
   <div id="guard-result" style="font-size:13px;color:#e2e8f0;background:#131a27;padding:10px 12px;border-radius:10px;">
     הוצאה של <strong>₪600</strong> שקולה לכ-<strong>0.4 חודשי חיסכון</strong> בקצב של ₪1,500 לחודש. המתנה של 24 שעות עוזרת לוודא שזו בחירה מכוונת ולא דחף רגעי.
-  
+  </div>
 </section>
 <script>
 (function () {
@@ -1661,7 +1662,7 @@
 <!-- NeTo+ Profile Restore & 24h Check End -->
 <!-- NeTo+ Post-Purchase Customer Guide Start -->
 <section id="neto-post-purchase-guide" dir="rtl" style="max-width:860px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.28);">
-  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר ללקוח — אחרי הרכישה
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר ללקוח — אחרי הרכישה</div>
   <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">איך להפיק את המקסימום מ-NeTo+ ב-3 דקות</h3>
   <p style="margin:0 0 14px;font-size:13.5px;color:#cbd5e1;line-height:1.55;">
     אין צורך למלא הכול ביום אחד. פעל לפי הסדר הקצר הזה ותן למערכת לכוון אותך צעד אחרי צעד:
@@ -1669,75 +1670,75 @@
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. פתיחה והתאמה (2 דקות)
+      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. פתיחה והתאמה (2 דקות)</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         פתח את הקובץ המותאם, ודא את הפרופיל (פרטי / משפחה / עצמאי) ועדכן את התאים הכחולים בשאלון הפתיחה.
-      
-    
+      </div>
+    </div>
 
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. צעד ראשון ללא עומס
+      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. צעד ראשון ללא עומס</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         התחל מיעד קופת החירום וסדר העדיפויות המדורג — קודם בונים הגנה, ואז מחזקים חיסכון והכנסות.
-      
-    
+      </div>
+    </div>
 
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. שגרה של 5 דקות בחודש
+      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. שגרה של 5 דקות בחודש</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         עדכן בלת"ם רק כשקורה בפועל, בדוק הוצאות ספונטניות לפני קנייה, והתאם את הקצב לפי הלמידה מהנתונים.
-      
-    
-  
+      </div>
+    </div>
+  </div>
 </section>
 <!-- NeTo+ Post-Purchase Customer Guide End -->
 <!-- NeTo+ Final Customer Onboarding & Quick FAQ Start -->
 <section id="neto-final-customer-guide" dir="rtl" style="max-width:880px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.28);">
-  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך שימוש קצר ללקוח — מרגע הקנייה והלאה
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך שימוש קצר ללקוח — מרגע הקנייה והלאה</div>
   <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">התחלה ב-3 דקות ושגרה פשוטה של 5 דקות בחודש</h3>
   <p style="margin:0 0 14px;font-size:13.5px;color:#cbd5e1;line-height:1.55;">
     שמור עותק עבודה מסודר מהקובץ שקיבלת, פתח את לשונית <strong>התחל_כאן_פרופיל</strong> וראה מיד את מצב ההגנה שלך ואת הצעד הראשון המומלץ.
   </p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. מה עושים ביום הראשון
+      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. מה עושים ביום הראשון</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         בחר פרופיל (פרטי / משפחה / עצמאי), מלא רק את התאים הכחולים, והתחל מיעד קופת החירום וסדר העדיפויות המדורג.
-      
-    
+      </div>
+    </div>
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. מה עושים כשיש בלת"ם או חריגה
+      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. מה עושים כשיש בלת"ם או חריגה</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         רשום את הבלת"ם בעמודה הצהובה בחודש הרלוונטי ב-<strong>תכנון_12_חודשים</strong> — המערכת תחשב מחדש בלי לאפס את השנה.
-      
-    
+      </div>
+    </div>
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. איך שומרים על תוצאות לאורך זמן
+      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. איך שומרים על תוצאות לאורך זמן</div>
       <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">
         בדוק הוצאות ספונטניות לפני קנייה, חזק 1–2 מקורות חיסכון או הכנסה, וחלק עודפים רק מעל יעד קופת החירום.
-      
-    
-  
+      </div>
+    </div>
+  </div>
 </section>
 <!-- NeTo+ Final Customer Onboarding & Quick FAQ End -->
 <!-- NeTo+ Profile Restore & 3-Min Onboarding Start -->
 <section id="neto-3min-guide" dir="rtl" style="max-width:880px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.28);">
-  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר — 3 דקות לפעולה
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר — 3 דקות לפעולה</div>
   <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">איך להפיק תוצאות כבר מהחודש הראשון</h3>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. התאמת פרופיל ויעד
-      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">פתח את הקובץ המותאם, ודא את הפרופיל (פרטי / משפחה / עצמאי) ומלא רק את התאים הכחולים.
-    
+      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. התאמת פרופיל ויעד</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">פתח את הקובץ המותאם, ודא את הפרופיל (פרטי / משפחה / עצמאי) ומלא רק את התאים הכחולים.</div>
+    </div>
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. ספיגת בלת"ם ללא שבירה
-      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">קרה בלת"ם? רשום אותו בעמודה הצהובה ב-<strong>תכנון_12_חודשים</strong> וראה את ההתאמה החכמה.
-    
+      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. ספיגת בלת"ם ללא שבירה</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">קרה בלת"ם? רשום אותו בעמודה הצהובה ב-<strong>תכנון_12_חודשים</strong> וראה את ההתאמה החכמה.</div>
+    </div>
     <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
-      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. האצה וחלוקת עודפים
-      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">צמצם זליגה אחת, הוסף מנוף הכנסה/תמחור, ורק מעל קופת החירום חלק עודפים ליעדים או השקעה.
-    
-  
+      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. האצה וחלוקת עודפים</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">צמצם זליגה אחת, הוסף מנוף הכנסה/תמחור, ורק מעל קופת החירום חלק עודפים ליעדים או השקעה.</div>
+    </div>
+  </div>
 </section>
 <script>
 (function () {
@@ -1759,7 +1760,7 @@
 <!-- NeTo+ Profile Restore & 3-Min Onboarding End -->
 <!-- NeTo+ Credit Card Statement Upload & Auto-Tune Start -->
 <section id="neto-statement-uploader" dir="rtl" style="max-width:880px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(96,165,250,0.32);">
-  <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:4px;">התאמה אוטומטית מפירוט אשראי
+  <div style="font-size:12px;font-weight:800;color:#93c5fd;margin-bottom:4px;">התאמה אוטומטית מפירוט אשראי</div>
   <h3 style="margin:0 0 6px;font-size:19px;font-weight:900;">העלה תמונה של פירוט האשראי — והמערכת תכוון את התוכנית אליך</h3>
   <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;line-height:1.5;">
     בחר צילום מסך או תמונה של פירוט אשראי. תוכל לבדוק ולתקן את הסכומים המרוכזים לפני שהמערכת מעדכנת את התוכנית והחיסכון הריאלי שלך.
@@ -1770,10 +1771,10 @@
     <button id="nsu-analyze" type="button" style="padding:10px 16px;border-radius:10px;border:none;background:#38bdf8;color:#081018;font-weight:900;font-size:13.5px;cursor:pointer;">
       נתח תמונה והתאם תוכנית
     </button>
-  
+  </div>
 
   <div id="nsu-review" style="display:none;margin-top:14px;padding:14px;border-radius:12px;background:#0b0f17;border:1px solid rgba(74,222,128,0.3);">
-    <div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:8px;">בדיקה ואישור סכומים מתוך הפירוט לפני עדכון התוכנית:
+    <div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:8px;">בדיקה ואישור סכומים מתוך הפירוט לפני עדכון התוכנית:</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
       <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#cbd5e1;font-weight:700;">
         הוצאות קבועות (₪)
@@ -1791,13 +1792,13 @@
         בילויים וקניות שוטפות (₪)
         <input id="nsu-life" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
       </label>
-    
+    </div>
     
     <button id="nsu-apply" type="button" style="margin-top:12px;padding:10px 16px;border-radius:10px;border:none;background:#4ade80;color:#07130c;font-weight:900;font-size:13.5px;cursor:pointer;">
       אשר ועדכן את התוכנית האישית שלי ✓
     </button>
     
-  
+  </div>
 </section>
 
 <script>
@@ -1900,8 +1901,8 @@
   });
 })();
 </script>
-
-
+</div>
+</div>
 <!-- NeTo+ Credit Card Statement Upload & Auto-Tune End -->
 <!-- NeTo+ Per-Product & Per-Customer Persistent Memory Start -->
 <script>
@@ -2166,9 +2167,9 @@
 
     badge.innerHTML = `
       <div>
-        <div><strong>הבחירה הנכונה עבורך עכשיו:</strong> <span style="color:#4ade80;font-weight:800;">${meta.label}</span>
-        <div style="font-size:12.5px;color:#cbd5e1;">${meta.reason} · יעד חיסכון חודשי ריאלי משוער: <strong style="color:#facc15;">₪${realisticSave.toLocaleString('he-IL')}</strong>
-      
+        <div><strong>הבחירה הנכונה עבורך עכשיו:</strong> <span style="color:#4ade80;font-weight:800;">${meta.label}</span></div>
+        <div style="font-size:12.5px;color:#cbd5e1;">${meta.reason} · יעד חיסכון חודשי ריאלי משוער: <strong style="color:#facc15;">₪${realisticSave.toLocaleString('he-IL')}</strong></div>
+      </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a href="checkout.html?plan=${encodeURIComponent(meta.key)}" style="padding:9px 14px;border-radius:10px;background:#4ade80;color:#07130c;font-weight:900;text-decoration:none;font-size:13px;">
           המשך עם המסלול המומלץ ←
@@ -2176,7 +2177,7 @@
         <a href="portal.html?plan=${encodeURIComponent(meta.key)}" style="padding:9px 12px;border-radius:10px;background:#182234;color:#e2e8f0;border:1px solid #2c3b55;font-weight:700;text-decoration:none;font-size:12.5px;">
           פתח פורטל אישי
         </a>
-      
+      </div>
     `;
 
     try {
@@ -2501,13 +2502,13 @@
       <div>
         <strong style="color:#facc15;">מסלול פעיל:</strong> ${cfg.label}
         · <strong style="color:#4ade80;">נחסך בקופה:</strong> ${fmtILS(totalInGoal)} (${pctDone}%) · <strong>נותר ליעד:</strong> ${fmtILS(remainingToGoal)}
-      
+      </div>
       <div>
         <strong>צבירה מהתוכנית:</strong> ${fmtILS(planAccumulated)}
         · <strong>תזרים פנוי:</strong> <span style="color:${freeCashflow >= 0 ? '#4ade80' : '#f87171'};font-weight:800;">${fmtILS(freeCashflow)} (${freePct}%)</span>
         · <strong>הוצאות מנותחות:</strong> ${fmtILS(expParsed.total)}
-      
-      <div style="font-size:11.5px;color:#94a3b8;">נשמר אוטומטית ללקוח ולמוצר
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;">נשמר אוטומטית ללקוח ולמוצר</div>
     `;
 
     const allEls = Array.from(document.querySelectorAll('div, span, p, strong, b'));
@@ -2697,13 +2698,13 @@
 })();
 </script>
 <!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
-<!-- NeTo+ White Marked Preview & Purchase Status Start -->
-<div id="neto-preview-banner" dir="rtl" style="max-width:1160px;margin:12px auto;padding:12px 16px;border-radius:12px;background:#0e1726;border:1px solid rgba(74,222,128,0.35);color:#f8fafc;font-size:13.5px;line-height:1.5;">
+<!-- NeTo+ Red Marked Preview & Purchase Status Start -->
+<div id="neto-red-preview-banner" dir="rtl" style="max-width:1160px;margin:12px auto;padding:12px 16px;border-radius:12px;background:#0e1726;border:1px solid rgba(74,222,128,0.35);color:#f8fafc;font-size:13.5px;line-height:1.5;">
   מצב תצוגה מקדימה: ברגע שהלקוח משלם ב-<a href="checkout.html" style="color:#4ade80;font-weight:800;text-decoration:underline;">עמוד התשלום</a>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.
-
-<div id="neto-purchase-status" dir="rtl" style="max-width:1160px;margin:10px auto 14px;padding:10px 16px;border-radius:10px;background:#111827;border:1px solid rgba(250,204,21,0.35);color:#cbd5e1;font-size:13px;font-weight:700;">
+</div>
+<div id="neto-red-purchase-status" dir="rtl" style="max-width:1160px;margin:10px auto 14px;padding:10px 16px;border-radius:10px;background:#111827;border:1px solid rgba(250,204,21,0.35);color:#cbd5e1;font-size:13px;font-weight:700;">
   בודק סטטוס רכישה לחבילה הפעילה...
-
-<!-- NeTo+ White Marked Preview & Purchase Status End -->
+</div>
+<!-- NeTo+ Red Marked Preview & Purchase Status End -->
 </body>
 </html>

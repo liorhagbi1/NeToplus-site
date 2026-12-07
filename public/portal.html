@@ -2846,315 +2846,111 @@
   </div>
 </section>
 <!-- NeTo+ Complete Suite End -->
+<!-- NeTo+ Complete Suite Start -->
+<section id="neto-complete-suite" dir="rtl" style="max-width:1160px;margin:18px auto 36px;padding:0 16px;font-family:inherit;color:#f8fafc;">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:#0e1729;border:1px solid rgba(74,222,128,0.4);margin-bottom:14px;">
+    <div id="neto-lock-banner" style="font-size:13.5px;font-weight:700;">בודק סטטוס רכישה...</div>
+    <button type="button" id="neto-sim-purchase-btn" style="cursor:pointer;padding:7px 13px;border-radius:999px;border:none;background:#4ade80;color:#08101c;font-weight:800;font-size:12px;">החלף מצב רכישה (תצוגה / נרכש)</button>
+  </div>
+  <div id="neto-vault-box" style="padding:20px;border-radius:18px;background:#0b1220;border:1px solid rgba(148,163,184,0.22);">
+    <h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#fff;">המוצרים שלי בפורטל</h2>
+    <p id="neto-vault-status-text" style="margin:0 0 14px;font-size:13.5px;color:#cbd5e1;">המוצרים נעולים עד לרכישה.</p>
+    <div style="background:#101b2e;padding:14px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(56,189,248,0.25);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="font-size:14px;">קצב התקדמות שמור ללקוח</strong>
+        <span id="neto-pace-pct" style="font-weight:800;color:#4ade80;">0%</span>
+      </div>
+      <div style="height:8px;border-radius:999px;background:#070d19;overflow:hidden;margin-bottom:8px;">
+        <div id="neto-pace-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#38bdf8,#4ade80);"></div>
+      </div>
+      <div id="neto-pace-details" style="font-size:12.5px;color:#cbd5e1;margin-bottom:4px;"></div>
+      <div id="neto-next-tip" style="font-size:12.5px;color:#facc15;"></div>
+    </div>
+    <div id="neto-products-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;"></div>
+  </div>
+</section>
+<!-- NeTo+ Complete Suite End -->
 <script id="neto-complete-engine">
-(function() {
-  if (window.__netoCompleteEngineLoaded) return;
-  window.__netoCompleteEngineLoaded = true;
-
-  const STORAGE_KEY = "neto_plus_portal_state_v1";
-  const PLANS = {
-    basic: {
-      name: "תזרים ביתי בסיסי (₪69)",
-      shortName: "תזרים ביתי בסיסי",
-      desc: "מעקב הכנסות, הוצאות ותזרים פנוי חודשי עם ייצוא אקסל מסודר.",
-      defaults: { income: 12500, fixed: 4800, credit: 3200, save: 1500, initial: 10000, goal: 60000, rate: 5, years: 2 }
-    },
-    family: {
-      name: "ניהול משפחתי מתקדם 360° (₪99)",
-      shortName: "ניהול משפחתי מתקדם 360°",
-      desc: "מעקב משותף, קופות יעד, מאתר דליפות וסימולטור הון משפחתי.",
-      defaults: { income: 18500, fixed: 6800, credit: 5400, save: 2500, initial: 25000, goal: 150000, rate: 6, years: 3 }
-    },
-    pro: {
-      name: "עצמאי / עסק קטן Pro (₪129)",
-      shortName: "עצמאי / עסק קטן Pro",
-      desc: "ניהול תזרים שוטף, הפרשות מס וחיסכון, תחזית הון ודוחות מפורטים.",
-      defaults: { income: 26000, fixed: 8500, credit: 6900, save: 4500, initial: 45000, goal: 250000, rate: 7, years: 4 }
-    }
-  };
-
-  function num(v) {
-    const n = parseFloat(String(v || "0").replace(/[^0-9.-]/g, ""));
-    return Number.isFinite(n) ? n : 0;
+(function(){
+  const KEY = "neto_customer_saved_state_v1";
+  const PRODUCTS = [
+    { id: "p1", name: "מחשבון תזרים וחיסכון חודשי", file: "neto-cashflow.csv", tip: "הזן הכנסות והוצאות קבועות בתחילת כל חודש ושמור מרווח חיסכון קבוע." },
+    { id: "p2", name: "מאתר דליפות וכפילויות באשראי", file: "neto-leaks.csv", tip: "סמן הוצאות חוזרות או מנויים מיותרים והעבר את הסכום ישירות לקופת היעד." },
+    { id: "p3", name: "סימולטור קופת יעד וקצב צבירה", file: "neto-goal.csv", tip: "בדוק איך הגדלת הפרשה חודשית מקצרת את זמן ההגעה ליעד החיסכון." }
+  ];
+  function loadState(){
+    try { return JSON.parse(localStorage.getItem(KEY) || "null") || { purchased: false, logins: 0, downloaded: [], lastSeen: null }; }
+    catch(_) { return { purchased: false, logins: 0, downloaded: [], lastSeen: null }; }
   }
-
-  function ils(v) {
-    return new Intl.NumberFormat("he-IL", {
-      style: "currency",
-      currency: "ILS",
-      maximumFractionDigits: 0
-    }).format(Math.round(Number.isFinite(v) ? v : 0));
-  }
-
-  function detectPurchasedPlan() {
-    const params = new URLSearchParams(window.location.search);
-    const qPlan = (params.get("plan") || params.get("pkg") || "").toLowerCase();
-    const paidFlag = params.get("paid") === "1" || localStorage.getItem("neto_paid_status") === "active";
-    let planKey = localStorage.getItem("neto_active_plan") || "family";
-
-    if (qPlan.includes("basic") || qPlan.includes("69")) planKey = "basic";
-    else if (qPlan.includes("pro") || qPlan.includes("129")) planKey = "pro";
-    else if (qPlan.includes("family") || qPlan.includes("99")) planKey = "family";
-
-    localStorage.setItem("neto_active_plan", planKey);
-
-    const statusEl = document.getElementById("neto-purchase-status");
-    const noticeEl = document.getElementById("neto-preview-notice");
-    if (statusEl) {
-      if (paidFlag) {
-        statusEl.textContent = "רכישה מאושרת • חבילה פעילה: " + PLANS[planKey].shortName;
-        statusEl.style.color = "#4ade80";
-        statusEl.style.borderColor = "rgba(74,222,128,0.45)";
-      } else {
-        statusEl.textContent = "סטטוס: תצוגה מקדימה פעילה (" + PLANS[planKey].shortName + ")";
-        statusEl.style.color = "#facc15";
-        statusEl.style.borderColor = "rgba(250,204,21,0.35)";
-      }
+  function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(_){} }
+  function render(){
+    const p = new URLSearchParams(location.search);
+    const s = loadState();
+    if (p.get("paid") === "1") s.purchased = true;
+    if (s.purchased && !window.__netoCounted) {
+      window.__netoCounted = true;
+      s.logins = (s.logins || 0) + 1;
+      s.lastSeen = new Date().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
+      saveState(s);
     }
-    if (noticeEl && paidFlag) {
-      noticeEl.innerHTML = 'התשלום אושר: הפורטל נעול ומותאם לחבילה שרכשת — <strong>' + PLANS[planKey].name + '</strong>.';
+    const banner = document.getElementById("neto-lock-banner");
+    const sub = document.getElementById("neto-vault-status-text");
+    const pctEl = document.getElementById("neto-pace-pct");
+    const barEl = document.getElementById("neto-pace-bar");
+    const detEl = document.getElementById("neto-pace-details");
+    const tipEl = document.getElementById("neto-next-tip");
+    const grid = document.getElementById("neto-products-list");
+    if (!s.purchased) {
+      banner.innerHTML = 'המוצרים נעולים עד לרכישה — <a href="checkout.html" style="color:#4ade80;text-decoration:underline;">מעבר לתשלום</a>';
+      sub.textContent = "לאחר השלמת רכישה המוצרים ייפתחו ויישמרו עבורך בכל כניסה חוזרת.";
+      pctEl.textContent = "נעול";
+      barEl.style.width = "0%";
+      detEl.textContent = "אין גישה למוצרים או למעקב התקדמות לפני רכישה.";
+      tipEl.textContent = "טיפ: השלם רכישה כדי לפתוח את הקבצים ולשמור את קצב ההתקדמות שלך.";
+    } else {
+      const pct = Math.min(100, 25 + (s.downloaded.length * 25));
+      banner.innerHTML = 'רכישה פעילה ושמורה • התחברות #' + (s.logins || 1) + (s.lastSeen ? ' • כניסה אחרונה: ' + s.lastSeen : '');
+      sub.textContent = "המוצרים פתוחים ושמורים עבורך בכל כניסה חוזרת לפורטל.";
+      pctEl.textContent = pct + "%";
+      barEl.style.width = pct + "%";
+      detEl.textContent = "קצב התקדמות: הורדת/הפעלת " + s.downloaded.length + " מתוך " + PRODUCTS.length + " מוצרים (" + pct + "%).";
+      const nextProd = PRODUCTS.find(x => !s.downloaded.includes(x.id));
+      tipEl.textContent = nextProd ? ("טיפ להמשך: " + nextProd.tip) : "טיפ להמשך: כל המוצרים פתוחים — עדכן נתונים אחת לחודש לעקביות בקצב הצבירה.";
     }
-    return planKey;
-  }
-
-  function applyPlanButtons(activeKey) {
-    document.querySelectorAll(".neto-plan-btn").forEach((btn) => {
-      const isActive = btn.dataset.plan === activeKey;
-      btn.style.borderColor = isActive ? "rgba(74,222,128,0.75)" : "rgba(148,163,184,0.25)";
-      btn.style.background = isActive ? "rgba(74,222,128,0.18)" : "#111c30";
-      btn.style.color = isActive ? "#ffffff" : "#cbd5e1";
-    });
-    const planObj = PLANS[activeKey] || PLANS.family;
-    const titleEl = document.getElementById("neto-kpi-active-plan");
-    const descEl = document.getElementById("neto-kpi-plan-desc");
-    if (titleEl) titleEl.textContent = planObj.shortName;
-    if (descEl) descEl.textContent = planObj.desc;
-  }
-
-  function recalculateAll() {
-    const income = num(document.getElementById("neto-in-income")?.value);
-    const fixed = num(document.getElementById("neto-in-fixed")?.value);
-    const credit = num(document.getElementById("neto-in-credit")?.value);
-    const save = Math.max(0, num(document.getElementById("neto-in-save")?.value));
-    const initial = Math.max(0, num(document.getElementById("neto-in-initial")?.value));
-    const goal = Math.max(1, num(document.getElementById("neto-in-goal")?.value));
-    const annualRate = Math.max(0, num(document.getElementById("neto-in-rate")?.value)) / 100;
-    const years = Math.max(1, Math.min(40, Math.round(num(document.getElementById("neto-in-years")?.value) || 1)));
-
-    let leaksMonthly = 0;
-    document.querySelectorAll(".neto-leak-cb").forEach((cb) => {
-      if (cb.checked) {
-        leaksMonthly += num(cb.dataset.amount);
-      }
-    });
-
-    const freeFlow = income - fixed - credit - save;
-    const savingsRate = income > 0 ? Math.round(((save + leaksMonthly) / income) * 100) : 0;
-
-    const rMonthly = annualRate / 12;
-    const months = years * 12;
-    const effectiveMonthlyContribution = save + leaksMonthly;
-    let fv = initial;
-    for (let m = 1; m <= months; m++) {
-      fv = fv * (1 + rMonthly) + effectiveMonthlyContribution;
-    }
-
-    let etaText = "היעד כבר הושג";
-    if (initial < goal) {
-      if (effectiveMonthlyContribution > 0 || rMonthly > 0) {
-        let sim = initial;
-        let mCount = 0;
-        while (sim < goal && mCount < 600) {
-          sim = sim * (1 + rMonthly) + effectiveMonthlyContribution;
-          mCount++;
-        }
-        if (mCount >= 600) {
-          etaText = "מעל 50 שנים — כדאי להגדיל הפרשה";
-        } else {
-          const yrs = Math.floor(mCount / 12);
-          const mos = mCount % 12;
-          etaText = (yrs ? yrs + " שנים " : "") + (mos ? (yrs ? "ו-" : "") + mos + " חודשים" : (!yrs ? "פחות מחודש" : ""));
-        }
-      } else {
-        etaText = "הזן הפרשה חודשית לחישוב זמן יעד";
-      }
-    }
-
-    const freeEl = document.getElementById("neto-kpi-free-flow");
-    const rateEl = document.getElementById("neto-kpi-savings-rate");
-    const leaksEl = document.getElementById("neto-kpi-leaks");
-    const projEl = document.getElementById("neto-kpi-projected-goal");
-    const etaEl = document.getElementById("neto-kpi-goal-eta");
-    const insightEl = document.getElementById("neto-action-insight");
-
-    if (freeEl) {
-      freeEl.textContent = ils(freeFlow);
-      freeEl.style.color = freeFlow >= 0 ? "#4ade80" : "#f87171";
-    }
-    if (rateEl) rateEl.textContent = "שיעור חיסכון כולל פוטנציאלי: " + savingsRate + "% מההכנסה";
-    if (leaksEl) leaksEl.textContent = ils(leaksMonthly);
-    if (projEl) projEl.textContent = ils(fv);
-    if (etaEl) etaEl.textContent = "זמן משוער ליעד (" + ils(goal) + "): " + etaText;
-
-    if (insightEl) {
-      if (freeFlow < 0) {
-        insightEl.innerHTML = "<strong>התראת תזרים:</strong> ההוצאות וההפרשות גבוהות ב-" + ils(Math.abs(freeFlow)) + " מההכנסה החודשית. צמצום דליפות של " + ils(leaksMonthly) + " ואיזון כרטיסי האשראי יחזירו אותך למסלול חיובי מהיר.";
-      } else {
-        insightEl.innerHTML = "<strong>תובנת חיסכון פעילה:</strong> נותר לך תזרים פנוי של " + ils(freeFlow) + " בחודש. אם תנתב גם את הדליפות המסומנות (" + ils(leaksMonthly) + "/חודש) לקופה, תגיע בתום " + years + " שנים להון משוער של " + ils(fv) + ".";
-      }
-    }
-
-    try {
-      const leakStates = Array.from(document.querySelectorAll(".neto-leak-cb")).map((c) => !!c.checked);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        income, fixed, credit, save, initial, goal,
-        rate: num(document.getElementById("neto-in-rate")?.value),
-        years, leakStates
-      }));
-    } catch (_) {}
-  }
-
-  function restoreSavedState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      if (!saved) return;
-      const map = {
-        "neto-in-income": saved.income,
-        "neto-in-fixed": saved.fixed,
-        "neto-in-credit": saved.credit,
-        "neto-in-save": saved.save,
-        "neto-in-initial": saved.initial,
-        "neto-in-goal": saved.goal,
-        "neto-in-rate": saved.rate,
-        "neto-in-years": saved.years
-      };
-      Object.entries(map).forEach(([id, val]) => {
-        const el = document.getElementById(id);
-        if (el && val !== undefined && val !== null && val !== "") {
-          el.value = val;
-        }
-      });
-      if (Array.isArray(saved.leakStates)) {
-        document.querySelectorAll(".neto-leak-cb").forEach((cb, idx) => {
-          if (typeof saved.leakStates[idx] === "boolean") {
-            cb.checked = saved.leakStates[idx];
-          }
-        });
-      }
-    } catch (_) {}
-  }
-
-  function exportCsvReport() {
-    const rows = [
-      ["מדד", "ערך"],
-      ["הכנסות נטו לחודש", document.getElementById("neto-in-income")?.value || "0"],
-      ["הוצאות קבועות ודיור", document.getElementById("neto-in-fixed")?.value || "0"],
-      ["כרטיסי אשראי ושוטף", document.getElementById("neto-in-credit")?.value || "0"],
-      ["הפרשה חודשית לחיסכון", document.getElementById("neto-in-save")?.value || "0"],
-      ["יתרת פתיחה בקופה", document.getElementById("neto-in-initial")?.value || "0"],
-      ["יעד קופת חיסכון", document.getElementById("neto-in-goal")?.value || "0"],
-      ["תשואה שנתית (%)", document.getElementById("neto-in-rate")?.value || "0"],
-      ["תקופת סימולציה (שנים)", document.getElementById("neto-in-years")?.value || "0"],
-      ["תזרים חודשי פנוי", document.getElementById("neto-kpi-free-flow")?.textContent || ""],
-      ["דליפות חודשיות שסומנו", document.getElementById("neto-kpi-leaks")?.textContent || ""],
-      ["הון צפוי בתום התקופה", document.getElementById("neto-kpi-projected-goal")?.textContent || ""]
-    ];
-    const csvContent = "﻿" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("
-");
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "neto-plus-financial-report.csv";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }
-
-  function bindEvents() {
-    let activePlan = detectPurchasedPlan();
-    restoreSavedState();
-    applyPlanButtons(activePlan);
-
-    document.querySelectorAll(".neto-plan-btn").forEach((btn) => {
+    grid.innerHTML = PRODUCTS.map(item => {
+      const done = s.downloaded.includes(item.id);
+      return '<div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);">' +
+        '<div style="font-weight:800;margin-bottom:6px;">' + item.name + '</div>' +
+        '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">' + (s.purchased ? (done ? "נשמר והורד ללקוח (✓)" : "פתוח ללקוח") : "נעול עד לרכישה") + '</div>' +
+        '<button type="button" data-pid="' + item.id + '" data-file="' + item.file + '" style="width:100%;cursor:pointer;padding:8px 10px;border-radius:9px;border:1px solid rgba(74,222,128,0.4);background:' + (s.purchased ? "rgba(74,222,128,0.16)" : "#1e293b") + ';color:' + (s.purchased ? "#4ade80" : "#94a3b8") + ';font-weight:800;font-size:12px;">' +
+        (s.purchased ? (done ? "הורד שוב (נשמר)" : "פתח והורד מוצר") : "נעול — נפתח לאחר רכישה") +
+        '</button></div>';
+    }).join("");
+    grid.querySelectorAll("button").forEach(btn => {
       btn.addEventListener("click", () => {
-        const key = btn.dataset.plan || "family";
-        localStorage.setItem("neto_active_plan", key);
-        const defs = PLANS[key]?.defaults;
-        if (defs) {
-          document.getElementById("neto-in-income").value = defs.income;
-          document.getElementById("neto-in-fixed").value = defs.fixed;
-          document.getElementById("neto-in-credit").value = defs.credit;
-          document.getElementById("neto-in-save").value = defs.save;
-          document.getElementById("neto-in-initial").value = defs.initial;
-          document.getElementById("neto-in-goal").value = defs.goal;
-          document.getElementById("neto-in-rate").value = defs.rate;
-          document.getElementById("neto-in-years").value = defs.years;
-        }
-        applyPlanButtons(key);
-        detectPurchasedPlan();
-        recalculateAll();
+        const cur = loadState();
+        if (!cur.purchased) { location.href = "checkout.html"; return; }
+        const pid = btn.getAttribute("data-pid");
+        if (!cur.downloaded.includes(pid)) cur.downloaded.push(pid);
+        saveState(cur);
+        const blob = new Blob(["﻿מוצר,סטטוס
+" + btn.getAttribute("data-file") + ",נשמר ללקוח"], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = btn.getAttribute("data-file");
+        a.click();
+        render();
       });
     });
-
-    const cycleBtn = document.getElementById("neto-cycle-demo-plan");
-    if (cycleBtn) {
-      cycleBtn.addEventListener("click", () => {
-        const order = ["basic", "family", "pro"];
-        const cur = localStorage.getItem("neto_active_plan") || "family";
-        const next = order[(order.indexOf(cur) + 1) % order.length];
-        const targetBtn = document.querySelector('.neto-plan-btn[data-plan="' + next + '"]');
-        if (targetBtn) targetBtn.click();
-      });
-    }
-
-    const resetBtn = document.getElementById("neto-reset-defaults");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEY);
-        const cur = localStorage.getItem("neto_active_plan") || "family";
-        const defs = PLANS[cur]?.defaults || PLANS.family.defaults;
-        document.getElementById("neto-in-income").value = defs.income;
-        document.getElementById("neto-in-fixed").value = defs.fixed;
-        document.getElementById("neto-in-credit").value = defs.credit;
-        document.getElementById("neto-in-save").value = defs.save;
-        document.getElementById("neto-in-initial").value = defs.initial;
-        document.getElementById("neto-in-goal").value = defs.goal;
-        document.getElementById("neto-in-rate").value = defs.rate;
-        document.getElementById("neto-in-years").value = defs.years;
-        document.querySelectorAll(".neto-leak-cb").forEach((cb, i) => {
-          cb.checked = i < 3;
-        });
-        recalculateAll();
-      });
-    }
-
-    const exportBtn = document.getElementById("neto-export-csv");
-    if (exportBtn) {
-      exportBtn.addEventListener("click", exportCsvReport);
-    }
-
-    document.addEventListener("input", (e) => {
-      if (e.target && (e.target.closest("#neto-complete-suite") || e.target.matches("input, select, textarea"))) {
-        recalculateAll();
-      }
-    }, true);
-
-    document.addEventListener("change", (e) => {
-      if (e.target && (e.target.closest("#neto-complete-suite") || e.target.matches("input, select, textarea"))) {
-        recalculateAll();
-      }
-    }, true);
-
-    recalculateAll();
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bindEvents);
-  } else {
-    bindEvents();
-  }
+  document.getElementById("neto-sim-purchase-btn")?.addEventListener("click", () => {
+    const cur = loadState();
+    cur.purchased = !cur.purchased;
+    if (cur.purchased && !cur.logins) cur.logins = 1;
+    saveState(cur);
+    render();
+  });
+  render();
 })();
 </script>
 </body>

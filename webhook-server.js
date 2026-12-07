@@ -298,6 +298,55 @@ app.post('/api/webhooks/payment', async (req, res) => {
   }
 });
 
+
+// אחסון פרופיל לקוח לזיכרון בין מכשירים והורדות חוזרות
+const customerProfiles = new Map();
+
+function normalizeLookupKey(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
+
+app.get('/api/profile', (req, res) => {
+  const emailKey = normalizeLookupKey(req.query.email);
+  const orderKey = normalizeLookupKey(req.query.orderId);
+  const hit =
+    (orderKey && customerProfiles.get('order:' + orderKey)) ||
+    (emailKey && customerProfiles.get('email:' + emailKey)) ||
+    null;
+
+  if (!hit) {
+    return res.status(404).json({ ok: false, found: false, error: 'Profile not found' });
+  }
+  return res.json({ ok: true, found: true, profile: hit });
+});
+
+app.post('/api/profile', (req, res) => {
+  const body = req.body || {};
+  const emailKey = normalizeLookupKey(body.email);
+  const orderKey = normalizeLookupKey(body.orderId);
+  if (!emailKey && !orderKey) {
+    return res.status(400).json({ ok: false, error: 'email or orderId is required' });
+  }
+
+  const profileData = {
+    email: body.email || '',
+    orderId: body.orderId || '',
+    plan: body.plan || 'family-pro',
+    customerName: body.customerName || '',
+    focusGoal: body.focusGoal || 'השלמת קופת חירום וצבירה יציבה',
+    baseExpense: Number(body.baseExpense ?? 8500),
+    protectionMonths: Number(body.protectionMonths ?? 3),
+    currentBalance: Number(body.currentBalance ?? 5000),
+    monthlySaving: Number(body.monthlySaving ?? 1500),
+    updatedAt: new Date().toISOString()
+  };
+
+  if (orderKey) customerProfiles.set('order:' + orderKey, profileData);
+  if (emailKey) customerProfiles.set('email:' + emailKey, profileData);
+
+  return res.json({ ok: true, profile: profileData });
+});
+
 app.listen(PORT, () => {
   console.log(`NeTo+ fulfillment server listening on port ${PORT}`);
 });

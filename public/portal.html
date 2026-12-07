@@ -1605,5 +1605,42 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 })();
 </script>
 <!-- NeTo+ Paid Customer Fulfillment Unlock End -->
+<!-- NeTo+ Smart Habit & Impulse Guard Start -->
+<section id="neto-habit-guard" dir="rtl" style="max-width:760px;margin:20px auto;padding:18px 20px;border-radius:16px;background:#0e131d;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(147,197,253,0.22);">
+  <div style="font-size:12px;font-weight:700;color:#93c5fd;margin-bottom:6px;">כלל ברזל לשמירה על החיסכון לאורך זמן</div>
+  <h3 style="margin:0 0 10px;font-size:18px;font-weight:800;">בדיקת הוצאה ספונטנית לפני שמבצעים</h3>
+  <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+    במערכות המובילות בעולם, החיסכון האמיתי נשמר ברגעים הקטנים: בדוק כמה חודשי צבירה שווה הוצאה לא מתוכננת לפני שסוגרים עסקה.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;">
+    <input id="guard-amount" type="number" min="0" step="50" value="600" placeholder="סכום ההוצאה (₪)" style="width:160px;padding:9px 11px;border-radius:9px;border:1px solid #2b3347;background:#090c12;color:#fff;">
+    <input id="guard-monthly-save" type="number" min="100" step="100" value="1500" placeholder="חיסכון חודשי (₪)" style="width:170px;padding:9px 11px;border-radius:9px;border:1px solid #2b3347;background:#090c12;color:#fff;">
+    <button id="guard-calc-btn" type="button" style="padding:9px 14px;border-radius:9px;border:none;background:#4ade80;color:#071018;font-weight:800;font-size:13px;cursor:pointer;">חשב השפעה</button>
+  </div>
+  <div id="guard-result" style="font-size:13px;color:#e2e8f0;background:#131a27;padding:10px 12px;border-radius:10px;">
+    הוצאה של <strong>₪600</strong> שקולה לכ-<strong>0.4 חודשי חיסכון</strong> בקצב של ₪1,500 לחודש. המתנה של 24 שעות עוזרת לוודא שזו בחירה מכוונת ולא דחף רגעי.
+  </div>
+</section>
+<script>
+(function () {
+  const amtEl = document.getElementById('guard-amount');
+  const saveEl = document.getElementById('guard-monthly-save');
+  const btn = document.getElementById('guard-calc-btn');
+  const out = document.getElementById('guard-result');
+  if (!amtEl || !saveEl || !btn || !out) return;
+
+  function updateGuard() {
+    const amt = Math.max(0, Number(amtEl.value || 0));
+    const save = Math.max(1, Number(saveEl.value || 1500));
+    const monthsWorth = (amt / save).toFixed(1);
+    out.innerHTML = `הוצאה של <strong>₪${amt.toLocaleString('he-IL')}</strong> שקולה לכ-<strong>${monthsWorth} חודשי חיסכון</strong> בקצב של ₪${save.toLocaleString('he-IL')} לחודש. המתנה של 24 שעות עוזרת לוודא שזו בחירה מכוונת ולא דחף רגעי.`;
+  }
+
+  btn.addEventListener('click', updateGuard);
+  amtEl.addEventListener('input', updateGuard);
+  saveEl.addEventListener('input', updateGuard);
+})();
+</script>
+<!-- NeTo+ Smart Habit & Impulse Guard End -->
 </body>
 </html>

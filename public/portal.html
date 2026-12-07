@@ -2306,7 +2306,8 @@
   }
 
   function parseExpenseLines(rawText) {
-    const lines = String(rawText || '').split(/?
+    const lines = String(rawText || '').split(/
+?
 /).map((s) => s.trim()).filter(Boolean);
     const items = [];
     let total = 0;
@@ -2697,5 +2698,11 @@
 })();
 </script>
 <!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
+<!-- NeTo+ Restored Preview Notice & Purchase Status Start -->
+<div id="neto-restored-banner" dir="rtl" style="max-width:1160px;margin:14px auto;padding:12px 16px;border-radius:12px;background:#0e1726;border:1px solid rgba(74,222,128,0.35);color:#f8fafc;font-size:13.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+  <div>מצב תצוגה מקדימה: ברגע שהלקוח משלם ב-<strong>עמוד התשלום</strong>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.</div>
+  <div id="neto-restored-purchase-status" style="color:#facc15;font-weight:700;">בודק סטטוס רכישה לחבילה הפעילה...</div>
+</div>
+<!-- NeTo+ Restored Preview Notice & Purchase Status End -->
 </body>
 </html>

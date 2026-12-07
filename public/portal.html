@@ -1905,5 +1905,205 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 </div>
 </div>
 <!-- NeTo+ Credit Card Statement Upload & Auto-Tune End -->
+<!-- NeTo+ Per-Product & Per-Customer Persistent Memory Start -->
+<script>
+(function () {
+  if (window.__netoPerProductMemoryInstalled) return;
+  window.__netoPerProductMemoryInstalled = true;
+
+  function detectActiveProductKey() {
+    const params = new URLSearchParams(window.location.search);
+    const qPlan = (params.get('plan') || params.get('product') || params.get('tier') || '').toLowerCase();
+    if (qPlan.includes('studio') || qPlan.includes('129') || qPlan.includes('freelance')) return 'studio-plus';
+    if (qPlan.includes('starter') || qPlan.includes('basic') || qPlan.includes('69')) return 'starter';
+    if (qPlan.includes('family') || qPlan.includes('99')) return 'family-pro';
+
+    const bodyText = (document.body && document.body.innerText) || '';
+    if (bodyText.includes('ניהול משפחתי מתקדם') || bodyText.includes('family-pro') || bodyText.includes('99 ₪')) return 'family-pro';
+    if (bodyText.includes('עצמאי / עסק קטן') || bodyText.includes('studio-plus') || bodyText.includes('129 ₪')) return 'studio-plus';
+    if (bodyText.includes('תזרים ביתי בסיסי') || bodyText.includes('starter') || bodyText.includes('69 ₪')) return 'starter';
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      if (saved.plan) return String(saved.plan).toLowerCase();
+    } catch (e) {}
+    return 'family-pro';
+  }
+
+  function detectCustomerId() {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = (params.get('email') || params.get('customer') || params.get('orderId') || '').trim().toLowerCase();
+    if (fromQuery) {
+      try { localStorage.setItem('neto_active_customer_id', fromQuery); } catch (e) {}
+      return fromQuery;
+    }
+    try {
+      const savedId = localStorage.getItem('neto_active_customer_id');
+      if (savedId) return savedId;
+      const savedProf = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      if (savedProf.email) return String(savedProf.email).trim().toLowerCase();
+      if (savedProf.orderId) return String(savedProf.orderId).trim().toLowerCase();
+    } catch (e) {}
+    return 'default-customer';
+  }
+
+  function storageKeyFor(customerId, productKey) {
+    return `neto_portal_state::${customerId}::${productKey}`;
+  }
+
+  function collectPortalState() {
+    const inputs = Array.from(document.querySelectorAll('input, select, textarea')).filter((el) => {
+      if (!el || el.type === 'file' || el.type === 'hidden') return false;
+      if (el.closest('#neto-quick-match-modal') || el.closest('#neto-statement-uploader')) return false;
+      return true;
+    });
+
+    const fields = inputs.map((el, idx) => {
+      const key = el.id || el.name || `${el.tagName.toLowerCase()}_${idx}`;
+      return {
+        key,
+        idx,
+        value: el.value
+      };
+    });
+
+    const expenseBox = Array.from(document.querySelectorAll('textarea, [contenteditable="true"]')).find((el) => {
+      const v = el.value || el.innerText || '';
+      return v.includes('/202') || v.includes('₪') || v.includes('וולט') || v.includes('סופר');
+    });
+
+    return {
+      fields,
+      expenseText: expenseBox ? (typeof expenseBox.value === 'string' ? expenseBox.value : expenseBox.innerText) : '',
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  function applyPortalState(state) {
+    if (!state || !Array.isArray(state.fields)) return;
+    const inputs = Array.from(document.querySelectorAll('input, select, textarea')).filter((el) => {
+      if (!el || el.type === 'file' || el.type === 'hidden') return false;
+      if (el.closest('#neto-quick-match-modal') || el.closest('#neto-statement-uploader')) return false;
+      return true;
+    });
+
+    state.fields.forEach((item) => {
+      let target = null;
+      if (item.key && !item.key.startsWith('input_') && !item.key.startsWith('select_') && !item.key.startsWith('textarea_')) {
+        target = document.getElementById(item.key) || document.querySelector(`[name="${item.key}"]`);
+      }
+      if (!target && typeof item.idx === 'number' && inputs[item.idx]) {
+        target = inputs[item.idx];
+      }
+      if (target && typeof item.value !== 'undefined' && String(target.value) !== String(item.value)) {
+        target.value = item.value;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        target.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  }
+
+  let activeProduct = detectActiveProductKey();
+  const activeCustomer = detectCustomerId();
+
+  function persistNow() {
+    const state = collectPortalState();
+    const sKey = storageKeyFor(activeCustomer, activeProduct);
+    try {
+      localStorage.setItem(sKey, JSON.stringify(state));
+      const existingProf = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      localStorage.setItem('neto_selected_profile', JSON.stringify(Object.assign({}, existingProf, {
+        plan: activeProduct,
+        customerId: activeCustomer,
+        portalStateByProduct: Object.assign({}, existingProf.portalStateByProduct || {}, { [activeProduct]: state })
+      })));
+    } catch (e) {}
+
+    if (window.fetch) {
+      fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: activeCustomer.includes('@') ? activeCustomer : '',
+          orderId: !activeCustomer.includes('@') ? activeCustomer : '',
+          plan: activeProduct,
+          portalState: state
+        })
+      }).catch(() => {});
+    }
+  }
+
+  async function restoreNow() {
+    activeProduct = detectActiveProductKey();
+    const sKey = storageKeyFor(activeCustomer, activeProduct);
+    let localState = null;
+    try {
+      const raw = localStorage.getItem(sKey);
+      if (raw) localState = JSON.parse(raw);
+    } catch (e) {}
+
+    if (localState) {
+      applyPortalState(localState);
+    }
+
+    if (window.fetch) {
+      try {
+        const q = activeCustomer.includes('@')
+          ? `email=${encodeURIComponent(activeCustomer)}`
+          : `orderId=${encodeURIComponent(activeCustomer)}`;
+        const resp = await fetch(`/api/profile?${q}`);
+        if (resp.ok) {
+          const data = await resp.json();
+          const remoteState = data && data.profile && data.profile.portalState;
+          if (remoteState && (!localState || String(remoteState.savedAt || '') > String(localState.savedAt || ''))) {
+            try { localStorage.setItem(sKey, JSON.stringify(remoteState)); } catch (e) {}
+            applyPortalState(remoteState);
+          }
+        }
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('input', (ev) => {
+    if (ev.target && ev.target.closest('#neto-quick-match-modal, #neto-statement-uploader')) return;
+    persistNow();
+  }, true);
+
+  document.addEventListener('change', (ev) => {
+    if (ev.target && ev.target.closest('#neto-quick-match-modal, #neto-statement-uploader')) return;
+    persistNow();
+  }, true);
+
+  document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('button, a');
+    if (!btn) return;
+    const txt = (btn.innerText || btn.textContent || '').trim();
+    if (
+      txt.includes('תזרים ביתי בסיסי') ||
+      txt.includes('ניהול משפחתי מתקדם') ||
+      txt.includes('עצמאי / עסק קטן') ||
+      txt.includes('69 ₪') ||
+      txt.includes('99 ₪') ||
+      txt.includes('129 ₪')
+    ) {
+      persistNow();
+      setTimeout(restoreNow, 80);
+    } else if (
+      txt.includes('עדכן קופה') ||
+      txt.includes('העבר חיסכון') ||
+      txt.includes('נתח הוצאה') ||
+      txt.includes('ייצא') ||
+      txt.includes('הורד')
+    ) {
+      setTimeout(persistNow, 80);
+    }
+  }, true);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(restoreNow, 120);
+  });
+})();
+</script>
+<!-- NeTo+ Per-Product & Per-Customer Persistent Memory End -->
 </body>
 </html>

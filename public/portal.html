@@ -2697,5 +2697,85 @@
 <!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
 <div id="neto-preview-banner" dir="rtl" style="max-width:1160px;margin:12px auto;padding:12px 16px;border-radius:12px;background:#0e1726;border:1px solid rgba(74,222,128,0.45);color:#f8fafc;font-size:13.5px;line-height:1.5;">מצב תצוגה מקדימה: ברגע שהלקוח משלם ב-<a href="checkout.html" style="color:#4ade80;font-weight:800;text-decoration:underline;">עמוד התשלום</a>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.</div>
 <div id="neto-purchase-status" dir="rtl" style="max-width:1160px;margin:10px auto 14px;padding:10px 16px;border-radius:10px;background:#111827;border:1px solid rgba(250,204,21,0.45);color:#facc15;font-size:13px;font-weight:700;">בודק סטטוס רכישה לחבילה הפעילה...</div>
+<script id="neto-reactive-sync">
+(function() {
+  if (window.__netoReactiveBound) return;
+  window.__netoReactiveBound = true;
+
+  function parseNum(val) {
+    if (typeof val !== "string") return Number(val) || 0;
+    const cleaned = val.replace(/[^0-9.-]/g, "");
+    const n = parseFloat(cleaned);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function formatILS(n) {
+    return new Intl.NumberFormat("he-IL", {
+      style: "currency",
+      currency: "ILS",
+      maximumFractionDigits: 0
+    }).format(Math.round(n));
+  }
+
+  function syncPortalCalculators() {
+    const inputs = Array.from(document.querySelectorAll("input, select"));
+    if (!inputs.length) return;
+
+    let income = 0;
+    let expenses = 0;
+    let monthlySave = 0;
+
+    inputs.forEach((el) => {
+      const labelText = (
+        (el.getAttribute("aria-label") || "") + " " +
+        (el.getAttribute("placeholder") || "") + " " +
+        (el.name || "") + " " +
+        (el.id || "") + " " +
+        ((el.closest("label") && el.closest("label").innerText) || "") + " " +
+        ((el.parentElement && el.parentElement.innerText) || "")
+      ).toLowerCase();
+
+      const val = parseNum(el.value);
+      if (!val) return;
+
+      if (/הכנס|שכר|משכורת|income|salary/.test(labelText)) {
+        income += val;
+      } else if (/חיסכון|יעד|קופה|save|saving|goal/.test(labelText) && !/הוצא/.test(labelText)) {
+        monthlySave += val;
+      } else if (/הוצא|אשראי|שכירות|משכנתא|חשבון|expense|rent|bill/.test(labelText)) {
+        expenses += val;
+      }
+    });
+
+    const netCashflow = income - expenses;
+    const suggestedSavings = Math.max(0, netCashflow > 0 ? Math.min(netCashflow, monthlySave || netCashflow * 0.25) : 0);
+
+    document.querySelectorAll("[data-neto-live='net-cashflow']").forEach((node) => {
+      node.textContent = formatILS(netCashflow);
+    });
+    document.querySelectorAll("[data-neto-live='suggested-savings']").forEach((node) => {
+      node.textContent = formatILS(suggestedSavings);
+    });
+  }
+
+  document.addEventListener("input", (e) => {
+    if (e.target && e.target.matches("input, select, textarea")) {
+      syncPortalCalculators();
+    }
+  }, true);
+
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.matches("input, select, textarea")) {
+      syncPortalCalculators();
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncPortalCalculators);
+  } else {
+    syncPortalCalculators();
+  }
+})();
+</script>
 </body>
 </html>

@@ -1722,5 +1722,42 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
   </div>
 </section>
 <!-- NeTo+ Final Customer Onboarding & Quick FAQ End -->
+<!-- NeTo+ Profile Restore & 3-Min Onboarding Start -->
+<section id="neto-3min-guide" dir="rtl" style="max-width:880px;margin:22px auto;padding:20px 22px;border-radius:16px;background:#101722;color:#f8fafc;font-family:'Heebo',Arial,sans-serif;border:1px solid rgba(74,222,128,0.28);">
+  <div style="font-size:12px;font-weight:800;color:#4ade80;margin-bottom:6px;">מדריך התחלה מהיר — 3 דקות לפעולה</div>
+  <h3 style="margin:0 0 8px;font-size:19px;font-weight:900;">איך להפיק תוצאות כבר מהחודש הראשון</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
+    <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
+      <div style="font-weight:800;color:#facc15;font-size:13px;margin-bottom:4px;">1. התאמת פרופיל ויעד</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">פתח את הקובץ המותאם, ודא את הפרופיל (פרטי / משפחה / עצמאי) ומלא רק את התאים הכחולים.</div>
+    </div>
+    <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
+      <div style="font-weight:800;color:#4ade80;font-size:13px;margin-bottom:4px;">2. ספיגת בלת"ם ללא שבירה</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">קרה בלת"ם? רשום אותו בעמודה הצהובה ב-<strong>תכנון_12_חודשים</strong> וראה את ההתאמה החכמה.</div>
+    </div>
+    <div style="background:#0b1018;padding:13px 14px;border-radius:12px;border:1px solid #232d40;">
+      <div style="font-weight:800;color:#93c5fd;font-size:13px;margin-bottom:4px;">3. האצה וחלוקת עודפים</div>
+      <div style="font-size:13px;color:#e2e8f0;line-height:1.5;">צמצם זליגה אחת, הוסף מנוף הכנסה/תמחור, ורק מעל קופת החירום חלק עודפים ליעדים או השקעה.</div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  try {
+    const raw = localStorage.getItem('neto_selected_profile');
+    if (raw) {
+      const p = JSON.parse(raw);
+      const goalEl = document.getElementById('fit-goal');
+      const expEl = document.getElementById('fit-base-exp');
+      const saveEl = document.getElementById('fit-monthly-save');
+      if (goalEl && p.focusGoal) goalEl.value = p.focusGoal;
+      if (expEl && typeof p.baseExpense !== 'undefined') expEl.value = p.baseExpense;
+      if (saveEl && typeof p.monthlySaving !== 'undefined') saveEl.value = p.monthlySaving;
+      if (goalEl) goalEl.dispatchEvent(new Event('change'));
+    }
+  } catch (e) {}
+})();
+</script>
+<!-- NeTo+ Profile Restore & 3-Min Onboarding End -->
 </body>
 </html>

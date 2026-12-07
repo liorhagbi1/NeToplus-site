@@ -2696,325 +2696,465 @@
 </script>
 <!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
 <!-- NeTo+ Complete Suite Start -->
-<!-- NeTo+ Quick Buy Bar Start -->
-<section id="neto-quick-buy-bar" dir="rtl" style="max-width:1160px;margin:16px auto 10px;padding:16px 18px;border-radius:16px;background:#0e1729;border:1px solid rgba(74,222,128,0.45);color:#f8fafc;font-family:inherit;">
-  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-    <div>
-      <div style="font-size:12px;font-weight:800;color:#4ade80;">רכישה מהירה וברורה</div>
-      <div style="font-size:18px;font-weight:800;color:#ffffff;">בחר חבילה ועבור לתשלום מאובטח</div>
-    </div>
-    <a id="neto-main-checkout-cta" href="checkout.html?plan=family" style="text-decoration:none;padding:11px 18px;border-radius:12px;background:#4ade80;color:#08101c;font-weight:800;font-size:14px;">
-      המשך לרכישה — ניהול משפחתי מתקדם 360° (₪99)
-    </a>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
-    <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-      <div>
-        <div style="font-weight:800;font-size:15px;">תזרים ביתי בסיסי</div>
-        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪69</div>
-        <div style="font-size:12.5px;color:#cbd5e1;">תזרים חודשי, מחשבון קופת יעד וייצוא אקסל.</div>
-      </div>
-      <a href="checkout.html?plan=basic" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילה בסיסית</a>
-    </div>
-    <div style="padding:14px;border-radius:12px;background:#112038;border:1px solid rgba(74,222,128,0.65);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-      <div>
-        <div style="font-weight:800;font-size:15px;">ניהול משפחתי מתקדם 360°</div>
-        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪99</div>
-        <div style="font-size:12.5px;color:#cbd5e1;">כולל מאתר דליפות, תכנון משפחתי וקצב התקדמות.</div>
-      </div>
-      <a href="checkout.html?plan=family" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:#4ade80;color:#08101c;font-weight:800;font-size:13px;">רכוש חבילת 360°</a>
-    </div>
-    <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
-      <div>
-        <div style="font-weight:800;font-size:15px;">עצמאי / עסק קטן Pro</div>
-        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪129</div>
-        <div style="font-size:12.5px;color:#cbd5e1;">תזרים משולב, הפרשות מס וחיסכון ודוחות מפורטים.</div>
-      </div>
-      <a href="checkout.html?plan=pro" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילת Pro</a>
-    </div>
-  </div>
-</section>
-<!-- NeTo+ Quick Buy Bar End -->
-<section id="neto-complete-suite" dir="rtl" style="max-width:1160px;margin:18px auto 36px;padding:0 16px;font-family:inherit;color:#f8fafc;">
+<section id="neto-complete-suite" dir="rtl" style="max-width:1160px;margin:20px auto 40px;padding:0 16px;font-family:inherit;color:#f8fafc;">
 
-  <div id="neto-top-status-card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#0c1524,#14253d);border:1px solid rgba(74,222,128,0.42);box-shadow:0 10px 28px rgba(0,0,0,0.28);margin-bottom:16px;">
-    <div id="neto-preview-notice" style="font-size:13.5px;line-height:1.55;color:#f8fafc;">
-      מצב תצוגה מקדימה: ברגע שהלקוח משלם ב-<a href="checkout.html" style="color:#4ade80;font-weight:800;text-decoration:underline;">עמוד התשלום</a>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-      <span id="neto-purchase-status" style="font-size:13px;font-weight:700;color:#facc15;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.35);padding:6px 12px;border-radius:999px;">
-        בודק סטטוס רכישה לחבילה הפעילה...
-      </span>
-      <button type="button" id="neto-cycle-demo-plan" style="cursor:pointer;font-size:12px;font-weight:700;color:#e2e8f0;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:6px 11px;border-radius:999px;">
-        החלף חבילת הדגמה
-      </button>
-    </div>
-  </div>
-
-  <div style="padding:20px;border-radius:18px;background:#0b1220;border:1px solid rgba(148,163,184,0.18);box-shadow:0 12px 32px rgba(0,0,0,0.25);">
-    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px;">
+  <!-- 1. שורת רכישה מהירה וברורה בראש המודול -->
+  <div id="neto-quick-buy-bar" style="padding:18px;border-radius:18px;background:linear-gradient(135deg,#0d1728,#13233b);border:1px solid rgba(74,222,128,0.48);box-shadow:0 12px 30px rgba(0,0,0,0.28);margin-bottom:16px;">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
       <div>
-        <div style="font-size:12px;font-weight:800;letter-spacing:0.3px;color:#4ade80;margin-bottom:4px;">מרכז ניהול, תזרים וחיסכון • NeTo+</div>
-        <h2 style="margin:0;font-size:22px;font-weight:800;color:#ffffff;">סימולטור תזרים פנוי, מאתר דליפות וקופת יעד חכמה</h2>
-        <p style="margin:6px 0 0;font-size:13.5px;color:#cbd5e1;line-height:1.5;">
-          כל נתון שתשנה מתעדכן מיד בכל המדדים והסימולציות, נשמר אוטומטית בדפדפן, וניתן לייצוא מלא לקובץ אקסל (CSV) בעברית.
-        </p>
+        <div style="font-size:12px;font-weight:800;color:#4ade80;">רכישה מהירה ופשוטה • NeTo+</div>
+        <h2 style="margin:2px 0 0;font-size:20px;font-weight:800;color:#ffffff;">בחר חבילה ופתח גישה מלאה לפורטל ולתוצרים</h2>
       </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:8px;" role="tablist" aria-label="בחירת תבנית וחבילה">
-        <button type="button" class="neto-plan-btn" data-plan="basic" style="cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.25);background:#111c30;color:#e2e8f0;font-size:13px;font-weight:700;">
-          תזרים ביתי בסיסי (₪69)
-        </button>
-        <button type="button" class="neto-plan-btn" data-plan="family" style="cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(74,222,128,0.55);background:rgba(74,222,128,0.14);color:#ffffff;font-size:13px;font-weight:800;">
-          ניהול משפחתי מתקדם 360° (₪99)
-        </button>
-        <button type="button" class="neto-plan-btn" data-plan="pro" style="cursor:pointer;padding:10px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.25);background:#111c30;color:#e2e8f0;font-size:13px;font-weight:700;">
-          עצמאי / עסק קטן Pro (₪129)
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span id="neto-purchase-status" style="font-size:12.5px;font-weight:700;color:#facc15;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.35);padding:6px 12px;border-radius:999px;">
+          מצב תצוגה — מוצרים נעולים עד רכישה
+        </span>
+        <button type="button" id="neto-toggle-paid-sim" style="cursor:pointer;font-size:12px;font-weight:800;color:#08101c;background:#4ade80;border:none;padding:7px 12px;border-radius:999px;">
+          סימולציית לקוח: שילם / לא שילם
         </button>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px;">
-      <div style="padding:14px 16px;border-radius:14px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">תזרים חודשי פנוי</div>
-        <div id="neto-kpi-free-flow" style="font-size:22px;font-weight:800;color:#4ade80;">₪0</div>
-        <div id="neto-kpi-savings-rate" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">שיעור חיסכון פוטנציאלי: 0%</div>
-      </div>
-
-      <div style="padding:14px 16px;border-radius:14px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">דליפות וכפילויות שזוהו לחודש</div>
-        <div id="neto-kpi-leaks" style="font-size:22px;font-weight:800;color:#facc15;">₪0</div>
-        <div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">סכום שניתן להחזיר מיד לקופת החיסכון</div>
-      </div>
-
-      <div style="padding:14px 16px;border-radius:14px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">הון צפוי בקופת היעד</div>
-        <div id="neto-kpi-projected-goal" style="font-size:22px;font-weight:800;color:#38bdf8;">₪0</div>
-        <div id="neto-kpi-goal-eta" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">זמן משוער להשגת היעד: —</div>
-      </div>
-
-      <div style="padding:14px 16px;border-radius:14px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;">חבילה פעילה בתצוגה</div>
-        <div id="neto-kpi-active-plan" style="font-size:17px;font-weight:800;color:#ffffff;">ניהול משפחתי מתקדם 360°</div>
-        <div id="neto-kpi-plan-desc" style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">מעקב משותף, קופות יעד ואיתור הוצאות כפולות</div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:18px;">
-      <div style="padding:16px;border-radius:14px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:12px;">1. מחשבון תזרים פנוי והוצאות חודשיות</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            הכנסות נטו לחודש (₪)
-            <input id="neto-in-income" type="number" min="0" step="100" value="18500" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            הוצאות קבועות ודיור (₪)
-            <input id="neto-in-fixed" type="number" min="0" step="100" value="6800" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            כרטיסי אשראי ושוטף (₪)
-            <input id="neto-in-credit" type="number" min="0" step="100" value="5400" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            הפרשה חודשית לחיסכון (₪)
-            <input id="neto-in-save" type="number" min="0" step="100" value="2500" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+      <div style="padding:14px;border-radius:14px;background:#0b1322;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-weight:800;font-size:15px;color:#fff;">תזרים ביתי בסיסי</div>
+          <div style="font-size:21px;font-weight:800;color:#4ade80;margin:4px 0;">₪69</div>
+          <div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">מעקב הכנסות והוצאות, חישוב תזרים פנוי וקופת יעד חודשית.</div>
         </div>
+        <a href="checkout.html?plan=basic" style="text-align:center;text-decoration:none;padding:10px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילה בסיסית</a>
       </div>
 
-      <div style="padding:16px;border-radius:14px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);">
-        <div style="font-size:15px;font-weight:800;color:#ffffff;margin-bottom:12px;">2. סימולטור הון, תשואה וקופת יעד</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            יתרת פתיחה בקופה (₪)
-            <input id="neto-in-initial" type="number" min="0" step="500" value="25000" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            יעד קופת חיסכון (₪)
-            <input id="neto-in-goal" type="number" min="0" step="1000" value="150000" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            תשואה שנתית משוערת (%)
-            <input id="neto-in-rate" type="number" min="0" max="30" step="0.5" value="6" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#cbd5e1;">
-            תקופת סימולציה (שנים)
-            <input id="neto-in-years" type="number" min="1" max="40" step="1" value="3" style="padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;font-size:14px;">
-          </label>
+      <div style="padding:14px;border-radius:14px;background:#102038;border:1px solid rgba(74,222,128,0.65);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;color:#4ade80;">הכי פופולרי</div>
+          <div style="font-weight:800;font-size:15px;color:#fff;">ניהול משפחתי מתקדם 360°</div>
+          <div style="font-size:21px;font-weight:800;color:#4ade80;margin:4px 0;">₪99</div>
+          <div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">מאתר דליפות חודשי, סימולטור הון ויעדים ומעקב התקדמות שמור.</div>
         </div>
+        <a href="checkout.html?plan=family" style="text-align:center;text-decoration:none;padding:10px 12px;border-radius:10px;background:#4ade80;color:#08101c;font-weight:800;font-size:13px;">רכוש חבילת 360°</a>
       </div>
-    </div>
 
-    <div style="padding:16px;border-radius:14px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);margin-bottom:14px;">
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <div style="font-size:15px;font-weight:800;color:#ffffff;">3. מאתר דליפות חודשי (סמן סעיפים שניתן לצמצם מיד)</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" id="neto-export-csv" style="cursor:pointer;padding:8px 13px;border-radius:10px;border:1px solid rgba(74,222,128,0.5);background:rgba(74,222,128,0.16);color:#4ade80;font-size:12.5px;font-weight:800;">
-            הורד דוח אקסל (CSV)
-          </button>
-          <button type="button" id="neto-reset-defaults" style="cursor:pointer;padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.3);background:rgba(255,255,255,0.06);color:#e2e8f0;font-size:12.5px;font-weight:700;">
-            איפוס לברירת מחדל
-          </button>
+      <div style="padding:14px;border-radius:14px;background:#0b1322;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-weight:800;font-size:15px;color:#fff;">עצמאי / עסק קטן Pro</div>
+          <div style="font-size:21px;font-weight:800;color:#4ade80;margin:4px 0;">₪129</div>
+          <div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">ניהול תזרים שוטף, הפרשות מס וחיסכון וייצוא דוחות אקסל.</div>
         </div>
+        <a href="checkout.html?plan=pro" style="text-align:center;text-decoration:none;padding:10px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילת Pro</a>
       </div>
-
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#080e1a;border:1px solid rgba(148,163,184,0.18);font-size:13px;cursor:pointer;">
-          <span><input type="checkbox" class="neto-leak-cb" data-amount="450" checked style="margin-left:8px;">משלוחי אוכל וקפה מחוץ לבית</span>
-          <strong style="color:#facc15;">₪450</strong>
-        </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#080e1a;border:1px solid rgba(148,163,184,0.18);font-size:13px;cursor:pointer;">
-          <span><input type="checkbox" class="neto-leak-cb" data-amount="220" checked style="margin-left:8px;">מנויים ואפליקציות שלא מנוצלים</span>
-          <strong style="color:#facc15;">₪220</strong>
-        </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#080e1a;border:1px solid rgba(148,163,184,0.18);font-size:13px;cursor:pointer;">
-          <span><input type="checkbox" class="neto-leak-cb" data-amount="380" checked style="margin-left:8px;">קניות אימפולסיביות באשראי</span>
-          <strong style="color:#facc15;">₪380</strong>
-        </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#080e1a;border:1px solid rgba(148,163,184,0.18);font-size:13px;cursor:pointer;">
-          <span><input type="checkbox" class="neto-leak-cb" data-amount="190" style="margin-left:8px;">עמלות / ביטוחים / חשמל כפולים</span>
-          <strong style="color:#facc15;">₪190</strong>
-        </label>
-      </div>
-    </div>
-
-    <div id="neto-action-insight" style="padding:12px 15px;border-radius:12px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.35);color:#e0f2fe;font-size:13px;line-height:1.55;">
-      טוען תובנת חיסכון חכמה...
     </div>
   </div>
-</section>
-<!-- NeTo+ Complete Suite End -->
-<!-- NeTo+ Complete Suite Start -->
-<section id="neto-complete-suite" dir="rtl" style="max-width:1160px;margin:18px auto 36px;padding:0 16px;font-family:inherit;color:#f8fafc;">
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:#0e1729;border:1px solid rgba(74,222,128,0.4);margin-bottom:14px;">
-    <div id="neto-lock-banner" style="font-size:13.5px;font-weight:700;">בודק סטטוס רכישה...</div>
-    <button type="button" id="neto-sim-purchase-btn" style="cursor:pointer;padding:7px 13px;border-radius:999px;border:none;background:#4ade80;color:#08101c;font-weight:800;font-size:12px;">החלף מצב רכישה (תצוגה / נרכש)</button>
+
+  <!-- 2. ניווט פשוט בין שני מסכים בלבד: תכנון והתנסות מול מוצרים שמורים -->
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+    <button type="button" class="neto-view-tab" data-view="simulator" style="cursor:pointer;padding:10px 16px;border-radius:12px;border:1px solid rgba(74,222,128,0.65);background:rgba(74,222,128,0.16);color:#ffffff;font-size:13.5px;font-weight:800;">
+      1. סימולטור תזרים, דליפות וקופת יעד
+    </button>
+    <button type="button" class="neto-view-tab" data-view="vault" style="cursor:pointer;padding:10px 16px;border-radius:12px;border:1px solid rgba(148,163,184,0.28);background:#101b2e;color:#e2e8f0;font-size:13.5px;font-weight:800;">
+      2. המוצרים שלי, קצב התקדמות וטיפים
+    </button>
   </div>
-  <div id="neto-vault-box" style="padding:20px;border-radius:18px;background:#0b1220;border:1px solid rgba(148,163,184,0.22);">
-    <h2 style="margin:0 0 8px;font-size:20px;font-weight:800;color:#fff;">המוצרים שלי בפורטל</h2>
-    <p id="neto-vault-status-text" style="margin:0 0 14px;font-size:13.5px;color:#cbd5e1;">המוצרים נעולים עד לרכישה.</p>
-    <div style="background:#101b2e;padding:14px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(56,189,248,0.25);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong style="font-size:14px;">קצב התקדמות שמור ללקוח</strong>
-        <span id="neto-pace-pct" style="font-weight:800;color:#4ade80;">0%</span>
+
+  <!-- מסך 1: סימולטור -->
+  <div id="neto-view-simulator" style="padding:20px;border-radius:18px;background:#0b1220;border:1px solid rgba(148,163,184,0.18);">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <div>
+        <h3 style="margin:0;font-size:19px;font-weight:800;color:#fff;">בדוק את המספרים שלך בזמן אמת</h3>
+        <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">שנה נתון או בחר פרופיל מוכן — הכל נשמר אוטומטית.</p>
       </div>
-      <div style="height:8px;border-radius:999px;background:#070d19;overflow:hidden;margin-bottom:8px;">
-        <div id="neto-pace-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#38bdf8,#4ade80);"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="neto-plan-btn" data-plan="basic" style="cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.25);background:#111c30;color:#e2e8f0;font-size:12.5px;font-weight:700;">פרופיל בסיסי</button>
+        <button type="button" class="neto-plan-btn" data-plan="family" style="cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid rgba(74,222,128,0.6);background:rgba(74,222,128,0.16);color:#fff;font-size:12.5px;font-weight:800;">פרופיל משפחתי 360°</button>
+        <button type="button" class="neto-plan-btn" data-plan="pro" style="cursor:pointer;padding:8px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.25);background:#111c30;color:#e2e8f0;font-size:12.5px;font-weight:700;">פרופיל עצמאי Pro</button>
       </div>
-      <div id="neto-pace-details" style="font-size:12.5px;color:#cbd5e1;margin-bottom:4px;"></div>
-      <div id="neto-next-tip" style="font-size:12.5px;color:#facc15;"></div>
     </div>
-    <div id="neto-products-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+      <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
+        <div style="font-size:12px;color:#94a3b8;">תזרים חודשי פנוי</div>
+        <div id="neto-kpi-free" style="font-size:21px;font-weight:800;color:#4ade80;margin-top:4px;">₪0</div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
+        <div style="font-size:12px;color:#94a3b8;">דליפות שניתן לצמצם</div>
+        <div id="neto-kpi-leaks" style="font-size:21px;font-weight:800;color:#facc15;margin-top:4px;">₪0</div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
+        <div style="font-size:12px;color:#94a3b8;">הון משוער בקופת היעד</div>
+        <div id="neto-kpi-goal-fv" style="font-size:21px;font-weight:800;color:#38bdf8;margin-top:4px;">₪0</div>
+      </div>
+      <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.16);">
+        <div style="font-size:12px;color:#94a3b8;">זמן משוער ליעד</div>
+        <div id="neto-kpi-eta" style="font-size:15px;font-weight:800;color:#fff;margin-top:6px;">—</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px;">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        הכנסות נטו לחודש (₪)
+        <input id="neto-in-income" type="number" min="0" step="100" value="18500" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        הוצאות קבועות ודיור (₪)
+        <input id="neto-in-fixed" type="number" min="0" step="100" value="6800" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        אשראי והוצאות שוטפות (₪)
+        <input id="neto-in-credit" type="number" min="0" step="100" value="5400" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        הפרשה חודשית לחיסכון (₪)
+        <input id="neto-in-save" type="number" min="0" step="100" value="2500" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        יתרה קיימת בקופה (₪)
+        <input id="neto-in-initial" type="number" min="0" step="500" value="25000" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        יעד קופת חיסכון (₪)
+        <input id="neto-in-goal" type="number" min="1" step="1000" value="150000" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        תשואה שנתית משוערת (%)
+        <input id="neto-in-rate" type="number" min="0" max="30" step="0.5" value="6" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:#cbd5e1;">
+        תקופה (שנים)
+        <input id="neto-in-years" type="number" min="1" max="40" step="1" value="3" style="padding:9px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:#080e1a;color:#fff;">
+      </label>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:14px;">
+      <label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);font-size:12.5px;cursor:pointer;">
+        <span><input type="checkbox" class="neto-leak-cb" data-amount="450" checked style="margin-left:8px;">משלוחים וקפה בחוץ</span>
+        <strong style="color:#facc15;">₪450</strong>
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);font-size:12.5px;cursor:pointer;">
+        <span><input type="checkbox" class="neto-leak-cb" data-amount="220" checked style="margin-left:8px;">מנויים לא מנוצלים</span>
+        <strong style="color:#facc15;">₪220</strong>
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);font-size:12.5px;cursor:pointer;">
+        <span><input type="checkbox" class="neto-leak-cb" data-amount="380" checked style="margin-left:8px;">קניות אימפולסיביות</span>
+        <strong style="color:#facc15;">₪380</strong>
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#0e1729;border:1px solid rgba(148,163,184,0.16);font-size:12.5px;cursor:pointer;">
+        <span><input type="checkbox" class="neto-leak-cb" data-amount="190" style="margin-left:8px;">עמלות וכפילויות</span>
+        <strong style="color:#facc15;">₪190</strong>
+      </label>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <div id="neto-tip-live" style="font-size:13px;color:#e0f2fe;"></div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="neto-export-csv" style="cursor:pointer;padding:8px 13px;border-radius:10px;border:1px solid rgba(74,222,128,0.5);background:rgba(74,222,128,0.16);color:#4ade80;font-weight:800;font-size:12.5px;">ייצוא CSV</button>
+        <button type="button" id="neto-reset-btn" style="cursor:pointer;padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.28);background:rgba(255,255,255,0.06);color:#e2e8f0;font-weight:700;font-size:12.5px;">איפוס</button>
+      </div>
+    </div>
   </div>
+
+  <!-- מסך 2: מוצרים שמורים ללקוח לאחר רכישה, קצב התקדמות וטיפים -->
+  <div id="neto-view-vault" style="display:none;padding:20px;border-radius:18px;background:#0b1220;border:1px solid rgba(148,163,184,0.22);">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div>
+        <h3 style="margin:0;font-size:19px;font-weight:800;color:#fff;">המוצרים שלי בפורטל</h3>
+        <p id="neto-vault-desc" style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">נפתחים רק לאחר רכישה ונשמרים עבורך בכל כניסה חוזרת.</p>
+      </div>
+      <a id="neto-vault-cta" href="checkout.html?plan=family" style="text-decoration:none;padding:9px 15px;border-radius:10px;background:#4ade80;color:#08101c;font-weight:800;font-size:13px;">מעבר לרכישה</a>
+    </div>
+
+    <div style="padding:14px 16px;border-radius:14px;background:#101b2e;border:1px solid rgba(56,189,248,0.25);margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong id="neto-vault-meta" style="font-size:13px;color:#e2e8f0;">ממתין לרכישה לפתיחת קצב התקדמות שמור</strong>
+        <span id="neto-vault-pct" style="font-size:16px;font-weight:800;color:#4ade80;">נעול</span>
+      </div>
+      <div style="height:9px;border-radius:999px;background:#070d19;overflow:hidden;margin-bottom:10px;">
+        <div id="neto-vault-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#38bdf8,#4ade80);transition:width 0.25s ease;"></div>
+      </div>
+      <div id="neto-vault-pace" style="font-size:13px;color:#cbd5e1;margin-bottom:4px;"></div>
+      <div id="neto-vault-tip" style="font-size:13px;color:#facc15;font-weight:700;"></div>
+    </div>
+
+    <div id="neto-vault-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;"></div>
+  </div>
+
 </section>
 <!-- NeTo+ Complete Suite End -->
 <script id="neto-complete-engine">
 (function(){
-  const KEY = "neto_customer_saved_state_v1";
-  const PRODUCTS = [
-    { id: "p1", name: "מחשבון תזרים וחיסכון חודשי", file: "neto-cashflow.csv", tip: "הזן הכנסות והוצאות קבועות בתחילת כל חודש ושמור מרווח חיסכון קבוע." },
-    { id: "p2", name: "מאתר דליפות וכפילויות באשראי", file: "neto-leaks.csv", tip: "סמן הוצאות חוזרות או מנויים מיותרים והעבר את הסכום ישירות לקופת היעד." },
-    { id: "p3", name: "סימולטור קופת יעד וקצב צבירה", file: "neto-goal.csv", tip: "בדוק איך הגדלת הפרשה חודשית מקצרת את זמן ההגעה ליעד החיסכון." }
+  if (window.__netoV4Loaded) return;
+  window.__netoV4Loaded = true;
+
+  const SIM_KEY = "neto_sim_v4";
+  const VAULT_KEY = "neto_vault_v4";
+  const PROFILES = {
+    basic:  { income: 12500, fixed: 4800, credit: 3200, save: 1500, initial: 10000, goal: 60000,  rate: 5, years: 2 },
+    family: { income: 18500, fixed: 6800, credit: 5400, save: 2500, initial: 25000, goal: 150000, rate: 6, years: 3 },
+    pro:    { income: 26000, fixed: 8500, credit: 6900, save: 4500, initial: 45000, goal: 250000, rate: 7, years: 4 }
+  };
+  const ITEMS = [
+    { id: "cashflow", title: "גיליון תזרים וחיסכון חודשי", file: "neto-cashflow.csv", tip: "עדכן הכנסות והוצאות קבועות בתחילת החודש ושמור מרווח פנוי חיובי." },
+    { id: "leaks",    title: "מאתר דליפות וכפילויות באשראי", file: "neto-leaks.csv",    tip: "בטל או צמצם סעיף דליפה אחד השבוע והעבר את הסכום לקופת היעד." },
+    { id: "goal",     title: "מחשבון קופת יעד וצבירה",      file: "neto-goal.csv",     tip: "בדוק בכל כניסה כמה קיצרת את הזמן ליעד בעזרת ההפרשה החודשית." }
   ];
-  function loadState(){
-    try { return JSON.parse(localStorage.getItem(KEY) || "null") || { purchased: false, logins: 0, downloaded: [], lastSeen: null }; }
-    catch(_) { return { purchased: false, logins: 0, downloaded: [], lastSeen: null }; }
+
+  const n = (v) => { const x = parseFloat(String(v || "0").replace(/[^0-9.-]/g, "")); return Number.isFinite(x) ? x : 0; };
+  const ils = (v) => new Intl.NumberFormat("he-IL", { style: "currency", currency: "ILS", maximumFractionDigits: 0 }).format(Math.round(Number.isFinite(v) ? v : 0));
+
+  function loadVault() {
+    try { return JSON.parse(localStorage.getItem(VAULT_KEY) || "null") || { purchased: false, plan: "family", logins: 0, downloaded: [], purchasedAt: null }; }
+    catch (_) { return { purchased: false, plan: "family", logins: 0, downloaded: [], purchasedAt: null }; }
   }
-  function saveState(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(_){} }
-  function render(){
+  function saveVault(v) { try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch (_) {} }
+
+  function isPaid() {
     const p = new URLSearchParams(location.search);
-    const s = loadState();
-    if (p.get("paid") === "1") s.purchased = true;
-    if (s.purchased && !window.__netoCounted) {
-      window.__netoCounted = true;
-      s.logins = (s.logins || 0) + 1;
-      s.lastSeen = new Date().toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" });
-      saveState(s);
-    }
-    const banner = document.getElementById("neto-lock-banner");
-    const sub = document.getElementById("neto-vault-status-text");
-    const pctEl = document.getElementById("neto-pace-pct");
-    const barEl = document.getElementById("neto-pace-bar");
-    const detEl = document.getElementById("neto-pace-details");
-    const tipEl = document.getElementById("neto-next-tip");
-    const grid = document.getElementById("neto-products-list");
-    if (!s.purchased) {
-      banner.innerHTML = 'המוצרים נעולים עד לרכישה — <a href="checkout.html" style="color:#4ade80;text-decoration:underline;">מעבר לתשלום</a>';
-      sub.textContent = "לאחר השלמת רכישה המוצרים ייפתחו ויישמרו עבורך בכל כניסה חוזרת.";
-      pctEl.textContent = "נעול";
-      barEl.style.width = "0%";
-      detEl.textContent = "אין גישה למוצרים או למעקב התקדמות לפני רכישה.";
-      tipEl.textContent = "טיפ: השלם רכישה כדי לפתוח את הקבצים ולשמור את קצב ההתקדמות שלך.";
+    const v = loadVault();
+    return p.get("paid") === "1" || localStorage.getItem("neto_paid_status") === "active" || !!v.purchased;
+  }
+
+  function syncSession() {
+    const p = new URLSearchParams(location.search);
+    const v = loadVault();
+    const qp = (p.get("plan") || "").toLowerCase();
+    if (qp === "basic" || qp === "family" || qp === "pro") v.plan = qp;
+    const paid = isPaid();
+    if (paid) {
+      v.purchased = true;
+      if (!v.purchasedAt) v.purchasedAt = new Date().toLocaleDateString("he-IL");
+      if (!window.__netoLoginCounted) {
+        window.__netoLoginCounted = true;
+        v.logins = (v.logins || 0) + 1;
+      }
+      localStorage.setItem("neto_paid_status", "active");
     } else {
-      const pct = Math.min(100, 25 + (s.downloaded.length * 25));
-      banner.innerHTML = 'רכישה פעילה ושמורה • התחברות #' + (s.logins || 1) + (s.lastSeen ? ' • כניסה אחרונה: ' + s.lastSeen : '');
-      sub.textContent = "המוצרים פתוחים ושמורים עבורך בכל כניסה חוזרת לפורטל.";
-      pctEl.textContent = pct + "%";
-      barEl.style.width = pct + "%";
-      detEl.textContent = "קצב התקדמות: הורדת/הפעלת " + s.downloaded.length + " מתוך " + PRODUCTS.length + " מוצרים (" + pct + "%).";
-      const nextProd = PRODUCTS.find(x => !s.downloaded.includes(x.id));
-      tipEl.textContent = nextProd ? ("טיפ להמשך: " + nextProd.tip) : "טיפ להמשך: כל המוצרים פתוחים — עדכן נתונים אחת לחודש לעקביות בקצב הצבירה.";
+      v.purchased = false;
+      localStorage.setItem("neto_paid_status", "preview");
     }
-    grid.innerHTML = PRODUCTS.map(item => {
-      const done = s.downloaded.includes(item.id);
-      return '<div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);">' +
-        '<div style="font-weight:800;margin-bottom:6px;">' + item.name + '</div>' +
-        '<div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">' + (s.purchased ? (done ? "נשמר והורד ללקוח (✓)" : "פתוח ללקוח") : "נעול עד לרכישה") + '</div>' +
-        '<button type="button" data-pid="' + item.id + '" data-file="' + item.file + '" style="width:100%;cursor:pointer;padding:8px 10px;border-radius:9px;border:1px solid rgba(74,222,128,0.4);background:' + (s.purchased ? "rgba(74,222,128,0.16)" : "#1e293b") + ';color:' + (s.purchased ? "#4ade80" : "#94a3b8") + ';font-weight:800;font-size:12px;">' +
-        (s.purchased ? (done ? "הורד שוב (נשמר)" : "פתח והורד מוצר") : "נעול — נפתח לאחר רכישה") +
-        '</button></div>';
-    }).join("");
-    grid.querySelectorAll("button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const cur = loadState();
-        if (!cur.purchased) { location.href = "checkout.html"; return; }
-        const pid = btn.getAttribute("data-pid");
-        if (!cur.downloaded.includes(pid)) cur.downloaded.push(pid);
-        saveState(cur);
-        const blob = new Blob(["﻿מוצר,סטטוס
+    saveVault(v);
+    return { paid, v };
+  }
+
+  function calc() {
+    const income = n(document.getElementById("neto-in-income")?.value);
+    const fixed = n(document.getElementById("neto-in-fixed")?.value);
+    const credit = n(document.getElementById("neto-in-credit")?.value);
+    const save = Math.max(0, n(document.getElementById("neto-in-save")?.value));
+    const initial = Math.max(0, n(document.getElementById("neto-in-initial")?.value));
+    const goal = Math.max(1, n(document.getElementById("neto-in-goal")?.value));
+    const rate = Math.max(0, n(document.getElementById("neto-in-rate")?.value)) / 100;
+    const years = Math.max(1, Math.min(40, Math.round(n(document.getElementById("neto-in-years")?.value) || 1)));
+
+    let leaks = 0;
+    document.querySelectorAll(".neto-leak-cb").forEach((cb) => { if (cb.checked) leaks += n(cb.dataset.amount); });
+
+    const free = income - fixed - credit - save;
+    const mRate = rate / 12;
+    const mAdd = save + leaks;
+    let fv = initial;
+    for (let i = 0; i < years * 12; i++) fv = fv * (1 + mRate) + mAdd;
+
+    let eta = "היעד הושג";
+    if (initial < goal) {
+      if (mAdd > 0 || mRate > 0) {
+        let cur = initial, m = 0;
+        while (cur < goal && m < 600) { cur = cur * (1 + mRate) + mAdd; m++; }
+        if (m >= 600) eta = "מעל 50 שנים";
+        else {
+          const y = Math.floor(m / 12), mo = m % 12;
+          eta = (y ? y + " שנים " : "") + (mo ? (y ? "ו-" : "") + mo + " חודשים" : (!y ? "פחות מחודש" : ""));
+        }
+      } else eta = "הזן הפרשה חודשית";
+    }
+
+    const freeEl = document.getElementById("neto-kpi-free");
+    if (freeEl) { freeEl.textContent = ils(free); freeEl.style.color = free >= 0 ? "#4ade80" : "#f87171"; }
+    const leaksEl = document.getElementById("neto-kpi-leaks");
+    if (leaksEl) leaksEl.textContent = ils(leaks);
+    const fvEl = document.getElementById("neto-kpi-goal-fv");
+    if (fvEl) fvEl.textContent = ils(fv);
+    const etaEl = document.getElementById("neto-kpi-eta");
+    if (etaEl) etaEl.textContent = eta;
+
+    const tipLive = document.getElementById("neto-tip-live");
+    if (tipLive) {
+      tipLive.textContent = free < 0
+        ? "טיפ מיידי: צמצם " + ils(leaks) + " בדליפות כדי לאזן את התזרים החודשי."
+        : "טיפ מיידי: ניתוב " + ils(leaks) + " דליפות לקופה מביא אותך ל-" + ils(fv) + " בעוד " + years + " שנים.";
+    }
+
+    try {
+      const leakChecks = Array.from(document.querySelectorAll(".neto-leak-cb")).map((c) => !!c.checked);
+      localStorage.setItem(SIM_KEY, JSON.stringify({ income, fixed, credit, save, initial, goal, rate: n(document.getElementById("neto-in-rate")?.value), years, leakChecks }));
+    } catch (_) {}
+
+    renderVault({ initial, goal, save, leaks });
+  }
+
+  function renderVault(metrics) {
+    const { paid, v } = syncSession();
+    const statusBadge = document.getElementById("neto-purchase-status");
+    const desc = document.getElementById("neto-vault-desc");
+    const cta = document.getElementById("neto-vault-cta");
+    const meta = document.getElementById("neto-vault-meta");
+    const pctEl = document.getElementById("neto-vault-pct");
+    const bar = document.getElementById("neto-vault-bar");
+    const pace = document.getElementById("neto-vault-pace");
+    const tip = document.getElementById("neto-vault-tip");
+    const grid = document.getElementById("neto-vault-grid");
+
+    if (statusBadge) {
+      statusBadge.textContent = paid ? ("רכישה פעילה ושמורה • התחברות #" + (v.logins || 1)) : "מצב תצוגה — מוצרים נעולים עד רכישה";
+      statusBadge.style.color = paid ? "#4ade80" : "#facc15";
+      statusBadge.style.borderColor = paid ? "rgba(74,222,128,0.45)" : "rgba(250,204,21,0.35)";
+    }
+
+    if (!paid) {
+      if (desc) desc.textContent = "המוצרים נעולים עד לרכישה. לאחר תשלום ייפתחו ויישמרו לך בכל כניסה חוזרת.";
+      if (cta) { cta.textContent = "רכוש עכשיו"; cta.style.display = "inline-block"; }
+      if (meta) meta.textContent = "קצב התקדמות שמור — נפתח לאחר רכישה";
+      if (pctEl) pctEl.textContent = "נעול";
+      if (bar) bar.style.width = "0%";
+      if (pace) pace.textContent = "לאחר הרכישה יישמרו כאן נתוני ההתקדמות שלך בכל כניסה.";
+      if (tip) tip.textContent = "טיפ: בחר חבילה למעלה כדי לעבור לתשלום מהיר ולפתוח את המוצרים.";
+    } else {
+      const ratio = Math.min(100, Math.round((metrics.initial / Math.max(1, metrics.goal)) * 100));
+      const pct = Math.min(100, Math.max(20, Math.round(ratio * 0.6 + (v.downloaded.length * 15))));
+      const nextItem = ITEMS.find((x) => !v.downloaded.includes(x.id));
+      if (desc) desc.textContent = "המוצרים פתוחים ושמורים עבורך בכל כניסה חוזרת לפורטל.";
+      if (cta) cta.style.display = "none";
+      if (meta) meta.textContent = "נרכש בתאריך " + (v.purchasedAt || "היום") + " • התחברות #" + (v.logins || 1);
+      if (pctEl) pctEl.textContent = pct + "%";
+      if (bar) bar.style.width = pct + "%";
+      if (pace) pace.textContent = "קצב התקדמות: צברת " + ils(metrics.initial) + " מתוך " + ils(metrics.goal) + " (" + ratio + "% מהיעד) + הפרשה חודשית " + ils(metrics.save) + ".";
+      if (tip) tip.textContent = nextItem ? ("טיפ להמשך: " + nextItem.tip) : "טיפ להמשך: כל המוצרים הורדו — עדכן יתרות אחת לחודש לשמירה על הקצב.";
+    }
+
+    if (grid) {
+      grid.innerHTML = ITEMS.map((it) => {
+        const done = v.downloaded.includes(it.id);
+        return '<div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">' +
+          '<div><div style="font-weight:800;font-size:14.5px;color:#fff;">' + it.title + '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;margin-top:4px;">' + (paid ? (done ? "נשמר והורד ללקוח (✓)" : "פתוח ללקוח") : "נעול עד לרכישה") + '</div></div>' +
+          '<button type="button" data-id="' + it.id + '" data-file="' + it.file + '" style="cursor:pointer;padding:9px 10px;border-radius:10px;border:1px solid rgba(74,222,128,0.45);background:' + (paid ? "rgba(74,222,128,0.16)" : "#1e293b") + ';color:' + (paid ? "#4ade80" : "#94a3b8") + ';font-weight:800;font-size:12.5px;">' +
+          (paid ? (done ? "הורד שוב (נשמר)" : "הורד ושמור מוצר") : "נעול — זמין לאחר רכישה") +
+          '</button></div>';
+      }).join("");
+
+      grid.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cur = loadVault();
+          if (!isPaid()) { location.href = "checkout.html?plan=" + encodeURIComponent(cur.plan || "family"); return; }
+          const id = btn.getAttribute("data-id");
+          if (!cur.downloaded.includes(id)) { cur.downloaded.push(id); saveVault(cur); }
+          const blob = new Blob(["﻿מוצר,סטטוס
 " + btn.getAttribute("data-file") + ",נשמר ללקוח"], { type: "text/csv;charset=utf-8;" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = btn.getAttribute("data-file");
-        a.click();
-        render();
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = btn.getAttribute("data-file");
+          a.click();
+          calc();
+        });
+      });
+    }
+  }
+
+  function restoreSim() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SIM_KEY) || "null");
+      if (!s) return;
+      const map = { "neto-in-income": s.income, "neto-in-fixed": s.fixed, "neto-in-credit": s.credit, "neto-in-save": s.save, "neto-in-initial": s.initial, "neto-in-goal": s.goal, "neto-in-rate": s.rate, "neto-in-years": s.years };
+      Object.entries(map).forEach(([id, val]) => { const el = document.getElementById(id); if (el && val !== undefined) el.value = val; });
+      if (Array.isArray(s.leakChecks)) {
+        document.querySelectorAll(".neto-leak-cb").forEach((cb, i) => { if (typeof s.leakChecks[i] === "boolean") cb.checked = s.leakChecks[i]; });
+      }
+    } catch (_) {}
+  }
+
+  function init() {
+    restoreSim();
+    document.querySelectorAll(".neto-view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const view = tab.dataset.view;
+        const sim = document.getElementById("neto-view-simulator");
+        const vault = document.getElementById("neto-view-vault");
+        if (sim) sim.style.display = view === "simulator" ? "block" : "none";
+        if (vault) vault.style.display = view === "vault" ? "block" : "none";
+        document.querySelectorAll(".neto-view-tab").forEach((t) => {
+          const active = t.dataset.view === view;
+          t.style.borderColor = active ? "rgba(74,222,128,0.65)" : "rgba(148,163,184,0.28)";
+          t.style.background = active ? "rgba(74,222,128,0.16)" : "#101b2e";
+          t.style.color = active ? "#fff" : "#e2e8f0";
+        });
       });
     });
+
+    document.querySelectorAll(".neto-plan-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.plan || "family";
+        const v = loadVault(); v.plan = key; saveVault(v);
+        const p = PROFILES[key] || PROFILES.family;
+        document.getElementById("neto-in-income").value = p.income;
+        document.getElementById("neto-in-fixed").value = p.fixed;
+        document.getElementById("neto-in-credit").value = p.credit;
+        document.getElementById("neto-in-save").value = p.save;
+        document.getElementById("neto-in-initial").value = p.initial;
+        document.getElementById("neto-in-goal").value = p.goal;
+        document.getElementById("neto-in-rate").value = p.rate;
+        document.getElementById("neto-in-years").value = p.years;
+        calc();
+      });
+    });
+
+    document.getElementById("neto-toggle-paid-sim")?.addEventListener("click", () => {
+      const v = loadVault();
+      const next = !isPaid();
+      v.purchased = next;
+      if (next && !v.purchasedAt) v.purchasedAt = new Date().toLocaleDateString("he-IL");
+      if (next) v.logins = Math.max(1, v.logins || 0);
+      localStorage.setItem("neto_paid_status", next ? "active" : "preview");
+      saveVault(v);
+      calc();
+    });
+
+    document.getElementById("neto-reset-btn")?.addEventListener("click", () => {
+      localStorage.removeItem(SIM_KEY);
+      const p = PROFILES.family;
+      document.getElementById("neto-in-income").value = p.income;
+      document.getElementById("neto-in-fixed").value = p.fixed;
+      document.getElementById("neto-in-credit").value = p.credit;
+      document.getElementById("neto-in-save").value = p.save;
+      document.getElementById("neto-in-initial").value = p.initial;
+      document.getElementById("neto-in-goal").value = p.goal;
+      document.getElementById("neto-in-rate").value = p.rate;
+      document.getElementById("neto-in-years").value = p.years;
+      document.querySelectorAll(".neto-leak-cb").forEach((cb, i) => { cb.checked = i < 3; });
+      calc();
+    });
+
+    document.getElementById("neto-export-csv")?.addEventListener("click", () => {
+      const rows = [
+        ["מדד", "ערך"],
+        ["תזרים חודשי פנוי", document.getElementById("neto-kpi-free")?.textContent || ""],
+        ["דליפות שניתן לצמצם", document.getElementById("neto-kpi-leaks")?.textContent || ""],
+        ["הון משוער בקופת היעד", document.getElementById("neto-kpi-goal-fv")?.textContent || ""],
+        ["זמן משוער ליעד", document.getElementById("neto-kpi-eta")?.textContent || ""]
+      ];
+      const csv = "﻿" + rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(",")).join("
+");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "neto-plus-summary.csv";
+      a.click();
+    });
+
+    document.addEventListener("input", (e) => { if (e.target && e.target.closest("#neto-complete-suite")) calc(); }, true);
+    document.addEventListener("change", (e) => { if (e.target && e.target.closest("#neto-complete-suite")) calc(); }, true);
+    calc();
   }
-  document.getElementById("neto-sim-purchase-btn")?.addEventListener("click", () => {
-    const cur = loadState();
-    cur.purchased = !cur.purchased;
-    if (cur.purchased && !cur.logins) cur.logins = 1;
-    saveState(cur);
-    render();
-  });
-  render();
-})();
-</script>
-<script id="neto-quick-buy-js">
-(function(){
-  const LABELS = {
-    basic: "המשך לרכישה — תזרים ביתי בסיסי (₪69)",
-    family: "המשך לרכישה — ניהול משפחתי מתקדם 360° (₪99)",
-    pro: "המשך לרכישה — עצמאי / עסק קטן Pro (₪129)"
-  };
-  function syncCta(){
-    const plan = localStorage.getItem("neto_active_plan") || "family";
-    const cta = document.getElementById("neto-main-checkout-cta");
-    if (cta) {
-      cta.href = "checkout.html?plan=" + encodeURIComponent(plan);
-      cta.textContent = LABELS[plan] || LABELS.family;
-    }
-  }
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest(".neto-plan-btn");
-    if (btn && btn.dataset.plan) {
-      localStorage.setItem("neto_active_plan", btn.dataset.plan);
-      syncCta();
-    }
-  });
-  syncCta();
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();
 </script>
 </body>

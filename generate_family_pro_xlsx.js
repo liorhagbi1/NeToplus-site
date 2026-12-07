@@ -286,6 +286,35 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   sumRow.getCell(2).numFmt = '0%';
   sumRow.getCell(3).numFmt = '#,##0';
 
+  // בלוק בדיקת החלטה / הוצאה מתוכננת או בלת"ם (שורות 18-20)
+  efWs.getRow(17).height = 10;
+  styleHeaderRow(
+    efWs.addRow(['בדיקה לפני הוצאה / בלת"ם', 'סכום לבדיקה', 'יתרה לאחר הוצאה', 'מה קורה לקופת החירום שלך']),
+    COLORS.navy,
+    28
+  );
+
+  const checkRow = efWs.addRow([
+    'הזן סכום הוצאה או קנייה לבדיקה',
+    1200,
+    { formula: 'B6-B19' },
+    { formula: 'IF(B6>=B19,"אפשר לבצע ללא פגיעה ביעד הבסיסי","זה ינגוס בקופה — שקול לפרוס או להמתין")' }
+  ]);
+  styleRow(checkRow, { fillArgb: COLORS.white, bold: true, height: 30, centerCols: [2, 3] });
+  checkRow.getCell(2).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.amberSoft } };
+  checkRow.getCell(2).numFmt = '#,##0';
+  checkRow.getCell(3).numFmt = '#,##0';
+
+  const afterCoverRow = efWs.addRow([
+    'חודשי הגנה שיישארו אחרי ההוצאה',
+    { formula: 'IF(B4>0,C19/B4,0)' },
+    { formula: 'IF(B8>C19,B8-C19,0)' },
+    'עמודה B: חודשי כיסוי נותרים | עמודה C: פער שייווצר מול יעד קופת החירום'
+  ]);
+  styleRow(afterCoverRow, { fillArgb: COLORS.zebra, bold: false, height: 28, centerCols: [2, 3] });
+  afterCoverRow.getCell(2).numFmt = '0.0';
+  afterCoverRow.getCell(3).numFmt = '#,##0';
+
   // =========================================================================
   // 4. תכנון_12_חודשים — טבלה חודשית ברורה, טבעית ומלאה
   // =========================================================================

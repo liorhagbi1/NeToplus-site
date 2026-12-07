@@ -163,11 +163,11 @@
     <div class="container">
       <div class="card">
         <div class="access-banner" id="accessBanner">
-          <div id="accessBannerText">בודק סטטוס רכישה לחבילה הפעילה...</div>
+          
           <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
         </div>
 
-cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.html
+<< 'EOF' > public/portal.html
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -333,7 +333,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
     <div class="container">
       <div class="card">
         <div class="access-banner" id="accessBanner">
-          <div id="accessBannerText">בודק סטטוס רכישה לחבילה הפעילה...</div>
+          
           <a href="/checkout.html" class="btn btn-ghost" style="padding:7px 13px; font-size:0.82rem;" id="upgradeLink">רכישת / שדרוג חבילה</a>
         </div>
         <div class="plan-tabs" id="portalPlanTabs">
@@ -383,7 +383,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
                 <input type="number" id="pGoalTarget" class="form-input" min="100" step="500" />
               </div>
             </div>
-            <div class="progress-track"><div class="progress-fill" id="pProgressBar"></div></div>
+            <div class="progress-track"></div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.9rem; margin-bottom:14px;">
               <span>נחסך: <strong class="val-emerald" id="pSavedText">₪0</strong></span>
               <span>נשאר ליעד: <strong style="color:var(--gold-bright);" id="pRemainingText">₪0</strong></span>
@@ -401,7 +401,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem;" data-pquick="1000">+₪1,000</button>
               <button type="button" class="btn btn-ghost" style="padding:7px 11px; font-size:0.8rem; color:#fda4af;" id="pResetBtn">איפוס</button>
             </div>
-            <div class="history-list" id="pHistoryList"></div>
+            
           </div>
           <div class="panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
@@ -447,13 +447,13 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
               <button type="button" class="btn btn-gold" id="eaAnalyzeBtn">נתח הוצאות</button>
               <button type="button" class="btn btn-ghost" id="eaSampleBtn">טען דוגמה</button>
             </div>
-            <div class="cat-bar" id="eaCategories"></div>
+            
           </div>
         </div>
       </div>
     </div>
   </section>
-  <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+  
   <script>
     const fmtILS = (n) => "₪" + Math.round(Number(n) || 0).toLocaleString("he-IL");
     function showToast(msg) {
@@ -498,7 +498,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
         upgradeLink.href = "/checkout.html?plan=" + lockedPlanId;
         upgradeLink.textContent = "מעבר / שדרוג חבילה";
       } else {
-        bannerText.innerHTML = `מצב תצוגה מקדימה: ברגע שהלקוח משלם ב-<a href="/checkout.html" style="color:var(--gold-bright); text-decoration:underline;">עמוד התשלום</a>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.`;
+        bannerText.innerHTML = `<a href="/checkout.html" style="color:var(--gold-bright); text-decoration:underline;">עמוד התשלום</a>, הפורטל ננעל אוטומטית לחבילה שבחר בלבד.`;
         upgradeLink.href = "/checkout.html";
         upgradeLink.textContent = "לרכישת חבילה";
       }
@@ -553,7 +553,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
       }
       box.innerHTML = entries.map(([cat, sum]) => {
         const pct = grandTotal > 0 ? Math.min(100, Math.round((sum / grandTotal) * 100)) : 0;
-        return `<div class="cat-row"><div class="cat-top"><span>${cat} (${pct}%)</span><strong>${fmtILS(sum)}</strong></div><div class="progress-track" style="height:7px; margin:0;"><div class="progress-fill" style="width:${pct}%;"></div></div></div>`;
+        return `<div class="cat-row"><div class="cat-top"><span>${cat} (${pct}%)</span><strong>${fmtILS(sum)}</strong></div><div class="progress-track" style="height:7px; margin:0;"></div></div>`;
       }).join("");
       localStorage.setItem("netoplus_last_stmt", JSON.stringify({ statementText: rawText, monthlyIncome: incomeVal || 18000 }));
     }
@@ -849,7 +849,6 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
 </section>
 <!-- /NETOPLUS_CUSTOMER_CLARITY_V1 -->
 
-
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:20px;">
     <div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -869,7 +868,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
   </div>
 
   <!-- שורת KPI עליונה -->
-  <div id="ntKpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px;"></div>
+  
 
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
     <!-- כרטיס 1: תזרים והאצת יעד -->
@@ -890,7 +889,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
       <label style="display:block;font-size:13px;margin-bottom:4px;color:#e2e8f0;">תוספת חיסכון חודשית לבדיקה: <strong id="ntBoostLabel">+500 ₪</strong></label>
       <input id="ntBoost" type="range" min="0" max="4000" step="100" value="500" style="width:100%;margin-bottom:12px;">
 
-      <div id="ntCashSummary" style="background:#0f172a;border-radius:10px;padding:12px;font-size:13px;line-height:1.65;color:#e2e8f0;"></div>
+      
     </div>
 
     <!-- כרטיס 2: מנתח הוצאות ודליפות -->
@@ -899,7 +898,7 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
       <label style="display:block;font-size:13px;margin-bottom:4px;color:#e2e8f0;">חיסכון / השקעה חודשית בפועל (₪)</label>
       <input id="ntSavingsActual" type="number" min="0" step="100" value="2800" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;margin-bottom:10px;box-sizing:border-box;">
 
-      <div id="ntBreakdown" style="background:#0f172a;border-radius:10px;padding:12px;font-size:13px;line-height:1.65;color:#e2e8f0;margin-bottom:12px;"></div>
+      
 
       <h4 style="margin:10px 0 8px;font-size:14px;color:#facc15;">סימולטור "דליפות קטנות" חוזרות</h4>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -912,14 +911,14 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
           <input id="ntLeakFreq" type="number" min="0" max="21" step="1" value="3" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;box-sizing:border-box;">
         </div>
       </div>
-      <div id="ntLeakResult" style="background:#0f172a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;color:#fde68a;"></div>
+      
     </div>
 
     <!-- כרטיס 3: תוכנית פעולה וצקליסט -->
     <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;">
       <div>
         <h3 style="margin:0 0 12px;font-size:16px;color:#4ade80;">3. צ׳קליסט והמלצת פעולה ממוקדת</h3>
-        <div id="ntActionPlan" style="background:#0f172a;border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.6;color:#bae6fd;margin-bottom:12px;"></div>
+        
         <div id="ntChecklist" style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:#e2e8f0;">
           <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" class="nt-chk" data-idx="0"><span>העברת סכום קבוע לחיסכון ביום כניסת המשכורת (לפני הוצאות משתנות)</span></label>
           <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" class="nt-chk" data-idx="1"><span>בדיקת חיובים מתחדשים ומנויים מיותרים בכרטיס האשראי של החודש האחרון</span></label>
@@ -928,8 +927,8 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
         </div>
       </div>
       <div style="margin-top:14px;">
-        <div id="ntChecklistStatus" style="padding:10px 12px;border-radius:10px;background:#0f172a;font-size:13px;color:#86efac;"></div>
-        <div id="ntToast" style="margin-top:8px;font-size:12px;color:#facc15;min-height:18px;"></div>
+        
+        
       </div>
     </div>
   </div>
@@ -1794,11 +1793,11 @@ cd ~/Desktop/plus-chai-site && mkdir -p public && cat << 'EOF' > public/portal.h
         <input id="nsu-life" type="number" min="0" step="50" style="padding:8px 10px;border-radius:8px;border:1px solid #2b364d;background:#121824;color:#fff;font-size:13.5px;">
       </label>
     </div>
-    <div id="nsu-notes" style="margin-top:8px;font-size:12px;color:#94a3b8;"></div>
+    
     <button id="nsu-apply" type="button" style="margin-top:12px;padding:10px 16px;border-radius:10px;border:none;background:#4ade80;color:#07130c;font-weight:900;font-size:13.5px;cursor:pointer;">
       אשר ועדכן את התוכנית האישית שלי ✓
     </button>
-    <div id="nsu-status" style="margin-top:10px;font-size:13px;color:#facc15;font-weight:700;"></div>
+    
   </div>
 </section>
 

@@ -2594,5 +2594,102 @@ a { color: inherit; text-decoration: none; }
   </div>
 </section>
 <!-- NeTo+ Smart Plan Recommendation Guide End -->
+<!-- NeTo+ Smart Need-Based Match & Smooth Navigation Start -->
+<script>
+(function () {
+  if (window.__netoSmartMatchAndFlow) return;
+  window.__netoSmartMatchAndFlow = true;
+
+  function planMetaFromState(goalText, baseExp, netInc) {
+    const g = String(goalText || '').toLowerCase();
+    const exp = Math.max(0, Number(baseExp || 0));
+    const inc = Math.max(0, Number(netInc || 0));
+
+    if (g.includes('עצמאי') || g.includes('עסק') || g.includes('תמחור') || g.includes('ברוטו')) {
+      return {
+        key: 'studio-plus',
+        label: 'עצמאי / עסק קטן Pro (129 ₪)',
+        price: 129,
+        reason: 'מתאים לתזרים משתנה, כרית ביטחון/מס ובלת"מים'
+      };
+    }
+    if (g.includes('משפח') || g.includes('בית') || g.includes('חירום') || g.includes('בלת"ם') || exp >= 7500) {
+      return {
+        key: 'family-pro',
+        label: 'ניהול משפחתי מתקדם 360° (99 ₪)',
+        price: 99,
+        reason: 'מתאים לכרית הגנה, ספיגת בלת"מים ותוכנית 12 חודשים'
+      };
+    }
+    return {
+      key: 'starter',
+      label: 'תזרים ביתי בסיסי (69 ₪)',
+      price: 69,
+      reason: 'מתאים לעצירת דליפות יומיומיות והתחלת חיסכון קבוע'
+    };
+  }
+
+  function syncMatchUi() {
+    const section = Array.from(document.querySelectorAll('section, div, form')).find((el) => {
+      const t = el.innerText || '';
+      return t.includes('התאמה אישית של החבילה לצרכים שלך') || t.includes('מטרה מרכזית כרגע');
+    });
+    if (!section) return;
+
+    const selectEl = section.querySelector('select');
+    const numInputs = Array.from(section.querySelectorAll('input[type="number"], input[inputmode="numeric"]'));
+    const expInput = numInputs[0] || null;
+    const incInput = document.getElementById('npf-income');
+
+    const goalVal = selectEl ? (selectEl.options[selectEl.selectedIndex]?.text || selectEl.value) : '';
+    const baseExp = expInput ? Math.max(0, Number(expInput.value || 8500)) : 8500;
+    const netInc = incInput ? Math.max(0, Number(incInput.value || 12000)) : Math.max(baseExp + 2500, 12000);
+    const meta = planMetaFromState(goalVal, baseExp, netInc);
+    const realisticSave = Math.max(300, Math.round((Math.max(0, netInc - baseExp) * 0.5 + baseExp * 0.12) / 10) * 10);
+
+    let badge = document.getElementById('neto-smart-match-summary');
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'neto-smart-match-summary';
+      badge.style.cssText = 'margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b121c;border:1px solid rgba(74,222,128,0.35);color:#f8fafc;font-size:13.5px;line-height:1.55;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;';
+      section.appendChild(badge);
+    }
+
+    badge.innerHTML = `
+      <div>
+        <div><strong>הבחירה הנכונה עבורך עכשיו:</strong> <span style="color:#4ade80;font-weight:800;">${meta.label}</span></div>
+        <div style="font-size:12.5px;color:#cbd5e1;">${meta.reason} · יעד חיסכון חודשי ריאלי משוער: <strong style="color:#facc15;">₪${realisticSave.toLocaleString('he-IL')}</strong></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="checkout.html?plan=${encodeURIComponent(meta.key)}" style="padding:9px 14px;border-radius:10px;background:#4ade80;color:#07130c;font-weight:900;text-decoration:none;font-size:13px;">
+          המשך עם המסלול המומלץ ←
+        </a>
+        <a href="portal.html?plan=${encodeURIComponent(meta.key)}" style="padding:9px 12px;border-radius:10px;background:#182234;color:#e2e8f0;border:1px solid #2c3b55;font-weight:700;text-decoration:none;font-size:12.5px;">
+          פתח פורטל אישי
+        </a>
+      </div>
+    `;
+
+    try {
+      const prev = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      localStorage.setItem('neto_selected_profile', JSON.stringify(Object.assign({}, prev, {
+        plan: meta.key,
+        planLabel: meta.label,
+        goal: goalVal,
+        baseExpense: baseExp,
+        netIncome: netInc,
+        monthlySaving: realisticSave,
+        updatedAt: new Date().toISOString()
+      })));
+    } catch (e) {}
+  }
+
+  document.addEventListener('input', syncMatchUi, true);
+  document.addEventListener('change', syncMatchUi, true);
+  window.addEventListener('DOMContentLoaded', () => setTimeout(syncMatchUi, 150));
+  setTimeout(syncMatchUi, 350);
+})();
+</script>
+<!-- NeTo+ Smart Need-Based Match & Smooth Navigation End -->
 </body>
 </html>

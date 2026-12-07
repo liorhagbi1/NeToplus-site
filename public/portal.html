@@ -2696,6 +2696,45 @@
 </script>
 <!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
 <!-- NeTo+ Complete Suite Start -->
+<!-- NeTo+ Quick Buy Bar Start -->
+<section id="neto-quick-buy-bar" dir="rtl" style="max-width:1160px;margin:16px auto 10px;padding:16px 18px;border-radius:16px;background:#0e1729;border:1px solid rgba(74,222,128,0.45);color:#f8fafc;font-family:inherit;">
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+      <div style="font-size:12px;font-weight:800;color:#4ade80;">רכישה מהירה וברורה</div>
+      <div style="font-size:18px;font-weight:800;color:#ffffff;">בחר חבילה ועבור לתשלום מאובטח</div>
+    </div>
+    <a id="neto-main-checkout-cta" href="checkout.html?plan=family" style="text-decoration:none;padding:11px 18px;border-radius:12px;background:#4ade80;color:#08101c;font-weight:800;font-size:14px;">
+      המשך לרכישה — ניהול משפחתי מתקדם 360° (₪99)
+    </a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+    <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">תזרים ביתי בסיסי</div>
+        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪69</div>
+        <div style="font-size:12.5px;color:#cbd5e1;">תזרים חודשי, מחשבון קופת יעד וייצוא אקסל.</div>
+      </div>
+      <a href="checkout.html?plan=basic" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילה בסיסית</a>
+    </div>
+    <div style="padding:14px;border-radius:12px;background:#112038;border:1px solid rgba(74,222,128,0.65);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">ניהול משפחתי מתקדם 360°</div>
+        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪99</div>
+        <div style="font-size:12.5px;color:#cbd5e1;">כולל מאתר דליפות, תכנון משפחתי וקצב התקדמות.</div>
+      </div>
+      <a href="checkout.html?plan=family" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:#4ade80;color:#08101c;font-weight:800;font-size:13px;">רכוש חבילת 360°</a>
+    </div>
+    <div style="padding:14px;border-radius:12px;background:#101b2e;border:1px solid rgba(148,163,184,0.2);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-weight:800;font-size:15px;">עצמאי / עסק קטן Pro</div>
+        <div style="font-size:20px;font-weight:800;color:#4ade80;margin:4px 0;">₪129</div>
+        <div style="font-size:12.5px;color:#cbd5e1;">תזרים משולב, הפרשות מס וחיסכון ודוחות מפורטים.</div>
+      </div>
+      <a href="checkout.html?plan=pro" style="text-align:center;text-decoration:none;padding:9px 12px;border-radius:10px;background:rgba(74,222,128,0.16);border:1px solid rgba(74,222,128,0.5);color:#4ade80;font-weight:800;font-size:13px;">רכוש חבילת Pro</a>
+    </div>
+  </div>
+</section>
+<!-- NeTo+ Quick Buy Bar End -->
 <section id="neto-complete-suite" dir="rtl" style="max-width:1160px;margin:18px auto 36px;padding:0 16px;font-family:inherit;color:#f8fafc;">
 
   <div id="neto-top-status-card" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#0c1524,#14253d);border:1px solid rgba(74,222,128,0.42);box-shadow:0 10px 28px rgba(0,0,0,0.28);margin-bottom:16px;">
@@ -2951,6 +2990,31 @@
     render();
   });
   render();
+})();
+</script>
+<script id="neto-quick-buy-js">
+(function(){
+  const LABELS = {
+    basic: "המשך לרכישה — תזרים ביתי בסיסי (₪69)",
+    family: "המשך לרכישה — ניהול משפחתי מתקדם 360° (₪99)",
+    pro: "המשך לרכישה — עצמאי / עסק קטן Pro (₪129)"
+  };
+  function syncCta(){
+    const plan = localStorage.getItem("neto_active_plan") || "family";
+    const cta = document.getElementById("neto-main-checkout-cta");
+    if (cta) {
+      cta.href = "checkout.html?plan=" + encodeURIComponent(plan);
+      cta.textContent = LABELS[plan] || LABELS.family;
+    }
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".neto-plan-btn");
+    if (btn && btn.dataset.plan) {
+      localStorage.setItem("neto_active_plan", btn.dataset.plan);
+      syncCta();
+    }
+  });
+  syncCta();
 })();
 </script>
 </body>

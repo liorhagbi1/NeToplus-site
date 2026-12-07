@@ -89,7 +89,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
 
   addTopBanner(
     startWs,
-    `NeTo+ Pro Studio (${planTier}) — מדריך עבודה מהיר`,
+    `NeTo+ Pro Studio (${planTier}) - מדריך עבודה מהיר`,
     'כלי מסודר לתכנון קופת חירום, מעקב צבירה 12 חודשים והקצאת כסף שנחסך',
     3
   );
@@ -120,19 +120,19 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
 
   addTopBanner(
     overWs,
-    'מבט_על — סיכום מצב וקופת חירום',
+    'מבט_על - סיכום מצב וקופת חירום',
     'מתעדכן אוטומטית מהנתונים בלשוניות קופת_חירום_והקצאה ותכנון_12_חודשים',
     3
   );
   styleHeaderRow(overWs.addRow(['מדד', 'ערך', 'הסבר קצר']), COLORS.navy, 28);
 
   const overData = [
-    ['יעד קופת חירום כולל', { formula: '=קופת_חירום_והקצאה!B8' }, 'הסכום הבסיסי לכיסוי חודשי ההגנה שבחרת'],
-    ['יתרה נוכחית בקופת החירום', { formula: '=קופת_חירום_והקצאה!B6' }, 'כמה כסף כבר שמור בצד היום'],
-    ['חודשי הגנה קיימים כעת', { formula: '=קופת_חירום_והקצאה!B10' }, 'כמה חודשי הוצאות בסיס מכוסים כרגע'],
-    ['סכום חסר לקופת החירום', { formula: '=קופת_חירום_והקצאה!B9' }, 'כמה נותר להשלים עד ליעד קופת החירום'],
-    ['יתרה מצטברת אחרי 12 חודשים', { formula: '=תכנון_12_חודשים!E19' }, 'צבירה צפויה כולל יתרת פתיחה, התאמות וקיזוז בלת"מים'],
-    ['מצב מוכנות להקצאה', { formula: '=IF(קופת_חירום_והקצאה!B9=0,"הקופה מלאה — אפשר להפנות עודף","קודם משלימים קופת חירום")' }, 'סדר פעולות מומלץ לכסף שנחסך']
+    ['יעד קופת חירום כולל', { formula: 'קופת_חירום_והקצאה!B8' }, 'הסכום הבסיסי לכיסוי חודשי ההגנה שבחרת'],
+    ['יתרה נוכחית בקופת החירום', { formula: 'קופת_חירום_והקצאה!B6' }, 'כמה כסף כבר שמור בצד היום'],
+    ['חודשי הגנה קיימים כעת', { formula: 'קופת_חירום_והקצאה!B10' }, 'כמה חודשי הוצאות בסיס מכוסים כרגע'],
+    ['סכום חסר לקופת החירום', { formula: 'קופת_חירום_והקצאה!B9' }, 'כמה נותר להשלים עד ליעד קופת החירום'],
+    ['יתרה מצטברת אחרי 12 חודשים', { formula: 'תכנון_12_חודשים!E19' }, 'צבירה צפויה כולל יתרת פתיחה, התאמות וקיזוז בלת"מים'],
+    ['מוכנות להקצאה (1=מוכן, 0=קודם קופה)', { formula: 'IF(קופת_חירום_והקצאה!B9=0,1,0)' }, '1 אומר שהקופה הבסיסית מלאה ואפשר להפנות עודף']
   ];
 
   overData.forEach((d, idx) => {
@@ -144,9 +144,11 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
       centerCols: [2]
     });
     if (idx === 0 || idx === 1 || idx === 3 || idx === 4) {
-      row.getCell(2).numFmt = '#,##0" ₪"';
+      row.getCell(2).numFmt = '#,##0';
     } else if (idx === 2) {
       row.getCell(2).numFmt = '0.0';
+    } else if (idx === 5) {
+      row.getCell(2).numFmt = '0';
     }
   });
 
@@ -162,17 +164,17 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     'שנה את התאים בכחול בהיר כדי להתאים את קופת החירום ואת חלוקת הצבירה השנתית',
     4
   );
-  styleHeaderRow(efWs.addRow(['פרמטר', 'ערך', 'סכום (₪)', 'הנחיה מעשית']), COLORS.slate, 28);
+  styleHeaderRow(efWs.addRow(['פרמטר', 'ערך', 'סכום', 'הנחיה מעשית']), COLORS.slate, 28);
 
   const efInputs = [
     ['הוצאות חודשיות בסיסיות', 8500, null, 'הוצאות מחיה הכרחיות בחודש'],
     ['חודשי הגנה רצויים', 3, null, 'מספר חודשי הכיסוי הרצוי (למשל 3 או 6)'],
     ['יתרה נוכחית בקופת החירום', 5000, null, 'הסכום שקיים כבר בקופה'],
     ['הפקדה חודשית מתוכננת', 1500, null, 'סכום קבוע שמועבר לחיסכון/קופה מדי חודש'],
-    ['יעד קופת חירום כולל', { formula: '=B4*B5' }, null, 'הוצאות בסיס כפול חודשי הגנה'],
-    ['סכום חסר לקופת החירום', { formula: '=MAX(0,B8-B6)' }, null, 'הפער שנותר עד ליעד'],
-    ['חודשי הגנה קיימים כעת', { formula: '=IF(B4>0,B6/B4,0)' }, null, 'מספר חודשי המחיה המכוסים כיום'],
-    ['חודשים משוערים להשלמת היעד', { formula: '=IF(B7>0,B9/B7,0)' }, null, 'זמן משוער בקצב ההפקדה הנוכחי']
+    ['יעד קופת חירום כולל', { formula: 'B4*B5' }, null, 'הוצאות בסיס כפול חודשי הגנה'],
+    ['סכום חסר לקופת החירום', { formula: 'IF(B8>B6,B8-B6,0)' }, null, 'הפער שנותר עד ליעד'],
+    ['חודשי הגנה קיימים כעת', { formula: 'IF(B4>0,B6/B4,0)' }, null, 'מספר חודשי המחיה המכוסים כיום'],
+    ['חודשים משוערים להשלמת היעד', { formula: 'IF(B7>0,B9/B7,0)' }, null, 'זמן משוער בקצב ההפקדה הנוכחי']
   ];
 
   efInputs.forEach((r, idx) => {
@@ -189,7 +191,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     } else if (idx === 6 || idx === 7) {
       row.getCell(2).numFmt = '0.0';
     } else {
-      row.getCell(2).numFmt = '#,##0" ₪"';
+      row.getCell(2).numFmt = '#,##0';
     }
   });
 
@@ -200,9 +202,9 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   );
 
   const allocData = [
-    ['נזילות / פיקדון / קרן כספית', 0.5, { formula: '=MAX(0,תכנון_12_חודשים!E19-B4)*B13' }, 'לכסף נזיל ובטוח לטווח קצר או להשלמת קופת החירום'],
-    ['צמיחה ארוכת טווח (מדד / מניות)', 0.35, { formula: '=MAX(0,תכנון_12_חודשים!E19-B4)*B14' }, 'לטווח ארוך ולמי שמוכן לתנודתיות'],
-    ['כרית בלת"מים / יעד קרוב', 0.15, { formula: '=MAX(0,תכנון_12_חודשים!E19-B4)*B15' }, 'להכלה של הוצאות נקודתיות בלי לפגוע ביעד המרכזי']
+    ['נזילות / פיקדון / קרן כספית', 0.5, { formula: 'IF(תכנון_12_חודשים!E19>B4,(תכנון_12_חודשים!E19-B4)*B13,0)' }, 'לכסף נזיל ובטוח לטווח קצר או להשלמת קופת החירום'],
+    ['צמיחה ארוכת טווח (מדד / מניות)', 0.35, { formula: 'IF(תכנון_12_חודשים!E19>B4,(תכנון_12_חודשים!E19-B4)*B14,0)' }, 'לטווח ארוך ולמי שמוכן לתנודתיות'],
+    ['כרית בלת"מים / יעד קרוב', 0.15, { formula: 'IF(תכנון_12_חודשים!E19>B4,(תכנון_12_חודשים!E19-B4)*B15,0)' }, 'להכלה של הוצאות נקודתיות בלי לפגוע ביעד המרכזי']
   ];
 
   allocData.forEach((a, idx) => {
@@ -214,20 +216,20 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     });
     row.getCell(2).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.blueSoft } };
     row.getCell(2).numFmt = '0%';
-    row.getCell(3).numFmt = '#,##0" ₪"';
+    row.getCell(3).numFmt = '#,##0';
   });
 
   const sumRow = efWs.addRow([
     'סה"כ הקצאה',
-    { formula: '=SUM(B13:B15)' },
-    { formula: '=SUM(C13:C15)' },
-    { formula: '=IF(B16=1,"100% — חלוקה מאוזנת","בדוק שסך האחוזים שווה ל-100%")' }
+    { formula: 'SUM(B13:B15)' },
+    { formula: 'SUM(C13:C15)' },
+    'מומלץ שסך האחוזים יהיה 100%'
   ]);
   styleRow(sumRow, { fillArgb: COLORS.zebra, bold: true, height: 27, centerCols: [2, 3] });
   sumRow.getCell(2).numFmt = '0%';
-  sumRow.getCell(3).numFmt = '#,##0" ₪"';
+  sumRow.getCell(3).numFmt = '#,##0';
 
-  // 4. תכנון_12_חודשים
+  // 4. תכנון_12_חודשים (sheet4.xml) — נוסחאות נקיות ופשוטות ללא פונקציות מיוחדות בעייתיות
   const planWs = wb.addWorksheet('תכנון_12_חודשים', {
     views: [{ rightToLeft: true }]
   });
@@ -238,13 +240,13 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     { width: 17 },
     { width: 19 },
     { width: 19 },
-    { width: 24 }
+    { width: 20 }
   ];
 
   addTopBanner(
     planWs,
     'תכנון וצבירה ל-12 חודשים',
-    'עדכן פרמטרים בשורה 5 ועדכן בלת"ם/חריגה בעמודה ג׳ בחודשים שבהם נוצר פער',
+    'עדכן פרמטרים בשורה 5 ועדכן בלת"ם/חריגה בעמודה C בחודשים שבהם נוצר פער',
     7
   );
 
@@ -254,16 +256,16 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     26
   );
 
-  const pRow = planWs.addRow(['פתיחה', 5000, 'חודשי', 1800, 'התאמה', 0, 'הזן ערכים בצהוב/כחול']);
+  const pRow = planWs.addRow(['פתיחה', 5000, 'חודשי', 1800, 'התאמה', 0, 'הזן ערכים בכחול']);
   styleRow(pRow, { fillArgb: COLORS.blueSoft, bold: true, height: 26, centerCols: [1, 2, 3, 4, 5, 6] });
-  pRow.getCell(2).numFmt = '#,##0" ₪"';
-  pRow.getCell(4).numFmt = '#,##0" ₪"';
-  pRow.getCell(6).numFmt = '+#,##0" ₪";-#,##0" ₪";0" ₪"';
+  pRow.getCell(2).numFmt = '#,##0';
+  pRow.getCell(4).numFmt = '#,##0';
+  pRow.getCell(6).numFmt = '#,##0';
 
   planWs.getRow(6).height = 10;
 
   styleHeaderRow(
-    planWs.addRow(['חודש', 'הפקדה מתוכננת', 'בלת"ם / חריגה', 'צבירה נטו', 'יתרה מצטברת', 'יעד מצטבר', 'סטטוס']),
+    planWs.addRow(['חודש', 'הפקדה מתוכננת', 'בלת"ם / חריגה', 'צבירה נטו', 'יתרה מצטברת', 'יעד מצטבר', 'הפרש מול יעד']),
     COLORS.green,
     28
   );
@@ -271,17 +273,17 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   const sampleBuffer = [0, 0, 450, 0, 0, 250, 0, 0, 0, 300, 0, 0];
   for (let m = 1; m <= 12; m++) {
     const r = 7 + m;
-    const prevCum = m === 1 ? '=$B$5' : `=E${r - 1}`;
-    const prevTarget = m === 1 ? '=$B$5' : `=F${r - 1}`;
+    const prevCum = m === 1 ? '$B$5' : `E${r - 1}`;
+    const prevTarget = m === 1 ? '$B$5' : `F${r - 1}`;
 
     const row = planWs.addRow([
       `חודש ${m}`,
-      { formula: '=$D$5' },
+      { formula: '$D$5' },
       sampleBuffer[m - 1],
-      { formula: `=MAX(0,B${r}-C${r})` },
-      { formula: `=${prevCum}+D${r}` },
-      { formula: `=${prevTarget}+MAX(0,$D$5+$F$5)` },
-      { formula: `=IF(E${r}>=F${r},"במסלול","קיים פער")` }
+      { formula: `IF(B${r}>C${r},B${r}-C${r},0)` },
+      { formula: `${prevCum}+D${r}` },
+      { formula: `${prevTarget}+$D$5+$F$5` },
+      { formula: `E${r}-F${r}` }
     ]);
 
     styleRow(row, {
@@ -290,8 +292,8 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
       centerCols: [1, 2, 3, 4, 5, 6, 7]
     });
     row.getCell(3).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.amberSoft } };
-    ['B', 'C', 'D', 'E', 'F'].forEach((col) => {
-      row.getCell(col).numFmt = '#,##0" ₪"';
+    ['B', 'C', 'D', 'E', 'F', 'G'].forEach((col) => {
+      row.getCell(col).numFmt = '#,##0';
     });
   }
 

@@ -1769,5 +1769,183 @@ a { color: inherit; text-decoration: none; }
   actionRow.appendChild(btn);
 })();
 </script>
+<!-- NeTo+ Quick 3-Question Package Matcher Start -->
+<div id="neto-quick-match-modal" dir="rtl" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(4,8,15,0.82);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;font-family:'Heebo',Arial,sans-serif;">
+  <div style="width:100%;max-width:520px;background:#121722;color:#f8fafc;border-radius:18px;border:1px solid rgba(250,204,21,0.35);padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.6);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span id="nqm-badge" style="font-size:12px;font-weight:800;color:#facc15;background:rgba(250,204,21,0.12);padding:4px 10px;border-radius:999px;">התאמה אישית ב-30 שניות</span>
+      <button id="nqm-close" type="button" style="background:transparent;border:none;color:#94a3b8;font-size:20px;cursor:pointer;line-height:1;">✕</button>
+    </div>
+    <h3 id="nqm-title" style="margin:0 0 6px;font-size:20px;font-weight:900;">נתאים את החבילה בדיוק למצב שלך</h3>
+    <p id="nqm-sub" style="margin:0 0 16px;font-size:13px;color:#cbd5e1;line-height:1.5;">
+      ענה על 3 שאלות קצרות כדי שהמערכת והקובץ יתחילו כבר עם הנתונים, היעד והקצב שמתאימים לך — בלי למלא טבלה ריקה.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#e2e8f0;font-weight:700;">
+        1. מה המטרה הכי חשובה לך כרגע?
+        <select id="nqm-goal" style="padding:10px 12px;border-radius:10px;border:1px solid #2b354b;background:#0b0e15;color:#fff;font-size:14px;">
+          <option value="בניית קופת חירום ושקט מול בלת&quot;מים">בניית קופת חירום ושקט מול בלת"מים</option>
+          <option value="צמצום הוצאות ודליפות חודשיות">צמצום הוצאות ודליפות חודשיות</option>
+          <option value="הגדלת הכנסות והאצת חיסכון">הגדלת הכנסות והאצת חיסכון</option>
+          <option value="בניית יעד קרוב או צמיחה לטווח ארוך">בניית יעד קרוב או צמיחה לטווח ארוך</option>
+        </select>
+      </label>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#e2e8f0;font-weight:700;">
+          2. הוצאות בסיס חודשיות (₪)
+          <input id="nqm-exp" type="number" min="0" step="100" value="8500" style="padding:10px 12px;border-radius:10px;border:1px solid #2b354b;background:#0b0e15;color:#fff;font-size:14px;">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:13px;color:#e2e8f0;font-weight:700;">
+          3. כמה תרצה לחסוך/לצבור בחודש (₪)?
+          <input id="nqm-save" type="number" min="0" step="100" value="1500" style="padding:10px 12px;border-radius:10px;border:1px solid #2b354b;background:#0b0e15;color:#fff;font-size:14px;">
+        </label>
+      </div>
+    </div>
+
+    <div id="nqm-preview" style="margin-top:14px;padding:11px 13px;border-radius:11px;background:#0b0e15;border:1px solid rgba(74,222,128,0.25);font-size:13px;color:#e2e8f0;line-height:1.5;">
+      בקצב הזה תצבור כ-<strong>₪18,000</strong> בשנה לפני בלת"מים, והמערכת תכוון אותך מיד ליעד.
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button id="nqm-continue" type="button" style="flex:1;padding:12px 14px;border-radius:11px;border:none;background:#facc15;color:#090d16;font-weight:900;font-size:14px;cursor:pointer;">
+        המשך עם התאמה אישית ←
+      </button>
+      <button id="nqm-skip" type="button" style="padding:12px 14px;border-radius:11px;border:1px solid #2b354b;background:transparent;color:#cbd5e1;font-weight:700;font-size:13px;cursor:pointer;">
+        המשך ישירות
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const modal = document.getElementById('neto-quick-match-modal');
+  if (!modal) return;
+
+  const closeBtn = document.getElementById('nqm-close');
+  const skipBtn = document.getElementById('nqm-skip');
+  const contBtn = document.getElementById('nqm-continue');
+  const goalEl = document.getElementById('nqm-goal');
+  const expEl = document.getElementById('nqm-exp');
+  const saveEl = document.getElementById('nqm-save');
+  const prevEl = document.getElementById('nqm-preview');
+  const badgeEl = document.getElementById('nqm-badge');
+
+  let pendingAction = null;
+  let selectedPlan = 'family-pro';
+
+  function refreshPreview() {
+    const exp = Math.max(0, Number(expEl.value || 0));
+    const save = Math.max(0, Number(saveEl.value || 0));
+    const yearly = save * 12;
+    const months3 = exp * 3;
+    prevEl.innerHTML = `יעד הגנה של 3 חודשים ≈ <strong>₪${months3.toLocaleString('he-IL')}</strong> | צבירה שנתית בקצב שבחרת ≈ <strong>₪${yearly.toLocaleString('he-IL')}</strong>.`;
+  }
+
+  function saveProfileChoice() {
+    const profile = {
+      plan: selectedPlan,
+      focusGoal: goalEl.value,
+      baseExpense: Math.max(0, Number(expEl.value || 0)),
+      monthlySaving: Math.max(0, Number(saveEl.value || 0))
+    };
+    try {
+      localStorage.setItem('neto_selected_profile', JSON.stringify(profile));
+    } catch (e) {}
+    if (window.fetch) {
+      fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(profile)
+      }).catch(() => {});
+    }
+    return profile;
+  }
+
+  function executePending(profile) {
+    const act = pendingAction;
+    pendingAction = null;
+    modal.style.display = 'none';
+    if (!act) return;
+    if (act.type === 'href' && act.href) {
+      const sep = act.href.includes('?') ? '&' : '?';
+      window.location.href = `${act.href}${sep}plan=${encodeURIComponent(selectedPlan)}&goal=${encodeURIComponent(profile.focusGoal)}`;
+    } else if (act.type === 'click' && act.el) {
+      act.el.dataset.netoMatched = '1';
+      act.el.click();
+    }
+  }
+
+  function openForPlan(planName, actionObj) {
+    selectedPlan = planName || 'family-pro';
+    pendingAction = actionObj;
+    const labelMap = {
+      starter: 'בסיסי (69 ₪) — שליטה וצמצום זליגות',
+      'family-pro': 'משפחתי 360° (99 ₪) — קופת חירום ויעדים',
+      'studio-plus': 'עצמאי / עסק קטן Pro (129 ₪) — תזרים, מס וצמיחה'
+    };
+    badgeEl.textContent = labelMap[selectedPlan] || 'התאמה אישית ב-30 שניות';
+    refreshPreview();
+    modal.style.display = 'flex';
+  }
+
+  closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    pendingAction = null;
+  });
+
+  skipBtn.addEventListener('click', () => {
+    const p = saveProfileChoice();
+    executePending(p);
+  });
+
+  contBtn.addEventListener('click', () => {
+    const p = saveProfileChoice();
+    executePending(p);
+  });
+
+  expEl.addEventListener('input', refreshPreview);
+  saveEl.addEventListener('input', refreshPreview);
+
+  document.addEventListener('click', (ev) => {
+    const target = ev.target.closest('a, button');
+    if (!target || target.closest('#neto-quick-match-modal')) return;
+    if (target.dataset.netoMatched === '1') {
+      delete target.dataset.netoMatched;
+      return;
+    }
+
+    const txt = (target.innerText || target.textContent || '').trim();
+    const href = target.getAttribute('href') || '';
+    const isPlanBtn =
+      txt.includes('בחירת בסיסי') ||
+      txt.includes('בחירת משפחתי') ||
+      txt.includes('בחירת עצמאי') ||
+      txt.includes('בחר חבילה') ||
+      href.includes('checkout');
+
+    if (!isPlanBtn) return;
+
+    let planKey = 'family-pro';
+    if (txt.includes('בסיסי') || href.includes('starter') || href.includes('basic')) {
+      planKey = 'starter';
+    } else if (txt.includes('עצמאי') || href.includes('studio') || href.includes('freelancer')) {
+      planKey = 'studio-plus';
+    }
+
+    ev.preventDefault();
+    ev.stopPropagation();
+
+    if (href) {
+      openForPlan(planKey, { type: 'href', href });
+    } else {
+      openForPlan(planKey, { type: 'click', el: target });
+    }
+  }, true);
+})();
+</script>
+<!-- NeTo+ Quick 3-Question Package Matcher End -->
 </body>
 </html>

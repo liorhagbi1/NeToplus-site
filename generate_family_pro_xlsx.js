@@ -109,6 +109,8 @@ function normalizeProfile(profile = {}, planTier = 'Family Pro') {
   const protectionMonths = Math.max(1, Math.min(12, Math.round(numOr(profile.protectionMonths, base.months))));
   const currentBalance = numOr(profile.currentBalance, base.opening);
   const monthlySaving = numOr(profile.monthlySaving, base.monthlySave);
+  const monthlyBuffer = numOr(profile.monthlyBuffer, Math.round(baseExpense * 0.08));
+  const audienceType = String(profile.audienceType || '').trim();
   const focusGoal = String(profile.focusGoal || 'השלמת קופת חירום וצבירה יציבה').trim();
   const customerName = String(profile.customerName || 'הלקוח').trim();
 
@@ -128,6 +130,8 @@ function normalizeProfile(profile = {}, planTier = 'Family Pro') {
     protectionMonths,
     currentBalance,
     monthlySaving,
+    monthlyBuffer,
+    audienceType,
     alloc
   };
 }

@@ -301,6 +301,7 @@ app.post('/api/webhooks/payment', async (req, res) => {
 
 // אחסון פרופיל לקוח לזיכרון בין מכשירים והורדות חוזרות
 const customerProfiles = new Map();
+let latestDefaultProfile = null;
 
 function normalizeLookupKey(raw) {
   return String(raw || '').trim().toLowerCase();
@@ -314,19 +315,18 @@ app.get('/api/profile', (req, res) => {
     (emailKey && customerProfiles.get('email:' + emailKey)) ||
     null;
 
-  if (!hit) {
+  const resolved = hit || latestDefaultProfile;
+  if (!resolved) {
     return res.status(404).json({ ok: false, found: false, error: 'Profile not found' });
   }
-  return res.json({ ok: true, found: true, profile: hit });
+  return res.json({ ok: true, found: true, profile: resolved });
 });
 
 app.post('/api/profile', (req, res) => {
   const body = req.body || {};
   const emailKey = normalizeLookupKey(body.email);
   const orderKey = normalizeLookupKey(body.orderId);
-  if (!emailKey && !orderKey) {
-    return res.status(400).json({ ok: false, error: 'email or orderId is required' });
-  }
+  // מאפשר שמירת פרופיל גם כפרופיל אחרון כשמשתמש מתאים חבילה לפני הזמנה
 
   const profileData = {
     email: body.email || '',
@@ -341,6 +341,7 @@ app.post('/api/profile', (req, res) => {
     updatedAt: new Date().toISOString()
   };
 
+  latestDefaultProfile = profileData;
   if (orderKey) customerProfiles.set('order:' + orderKey, profileData);
   if (emailKey) customerProfiles.set('email:' + emailKey, profileData);
 

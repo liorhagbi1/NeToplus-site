@@ -531,5 +531,36 @@ a { color: inherit; text-decoration: none; }
   </details>
 </section>
 <!-- /NETOPLUS_SUPPORT_LEGAL_V1 -->
+<script>
+(function () {
+  function attachProfileToInputs() {
+    const raw = localStorage.getItem('neto_selected_profile');
+    if (!raw) return;
+    let profile = null;
+    try { profile = JSON.parse(raw); } catch (e) { return; }
+    if (!profile) return;
+
+    document.querySelectorAll('form').forEach((form) => {
+      let hidden = form.querySelector('input[name="profileJson"]');
+      if (!hidden) {
+        hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'profileJson';
+        form.appendChild(hidden);
+      }
+      hidden.value = JSON.stringify(profile);
+    });
+  }
+
+  ['fit-goal', 'fit-base-exp', 'fit-monthly-save'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('change', attachProfileToInputs);
+      el.addEventListener('input', attachProfileToInputs);
+    }
+  });
+  attachProfileToInputs();
+})();
+</script>
 </body>
 </html>

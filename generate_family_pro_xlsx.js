@@ -462,6 +462,84 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro', rawProfile 
     totalRow.getCell(col).numFmt = '#,##0';
   });
 
+  // 6. שגרה_ותרחישים — תרחישי האצה, צ'קליסט חודשי וערך ללקוח
+  const routineWs = wb.addWorksheet('שגרה_ותרחישים', {
+    views: [{ rightToLeft: true }]
+  });
+  routineWs.columns = [{ width: 34 }, { width: 22 }, { width: 22 }, { width: 52 }];
+
+  addTopBanner(
+    routineWs,
+    'שגרה חודשית וסימולטור תרחישים',
+    'איך להפוך את התוכנית להרגל קבוע שמחזיר הרבה יותר ממה שהשקעת בקנייה',
+    4
+  );
+
+  styleHeaderRow(
+    routineWs.addRow(['תרחיש / מהלך', 'תוספת חודשית (₪)', 'אפקט שנתי משוער', 'מה זה משנה עבורך בפועל']),
+    COLORS.green,
+    28
+  );
+
+  const scenarios = [
+    [
+      'האצת צבירה קבועה (הפקדה + תוספת)',
+      500,
+      { formula: 'B5*12' },
+      'מקרב משמעותית את השלמת קופת החירום ומגדיל את הכרית השנתית'
+    ],
+    [
+      'שילוב חיסכון מזליגות + תוספת הכנסה',
+      1200,
+      { formula: 'B6*12' },
+      'משלב שליטה בהוצאות עם יותר כסף נכנס — הדרך המהירה ביותר לבנות מרווח נשימה'
+    ],
+    [
+      'התמודדות מבוקרת עם בלת"ם שנתי',
+      { formula: '-ROUND(תכנון_12_חודשים!F5/12,0)' },
+      { formula: '-תכנון_12_חודשים!F5' },
+      'מראה בדיוק איך בלת"ם שנתי משפיע על השנה כדי שתוכל לתכנן מראש ולא להילחץ'
+    ]
+  ];
+
+  scenarios.forEach((sc, idx) => {
+    const row = routineWs.addRow(sc);
+    styleRow(row, {
+      fillArgb: idx % 2 === 1 ? COLORS.zebra : COLORS.white,
+      height: 29,
+      centerCols: [2, 3]
+    });
+    if (idx < 2) {
+      row.getCell(2).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.amberSoft } };
+    }
+    row.getCell(2).numFmt = '#,##0';
+    row.getCell(3).numFmt = '#,##0';
+  });
+
+  routineWs.getRow(8).height = 10;
+
+  styleHeaderRow(
+    routineWs.addRow(['מתי עושים מה', 'זמן מומלץ', 'סטטוס', 'פעולה פרקטית שמייצרת תוצאות']),
+    COLORS.navy,
+    28
+  );
+
+  const checklist = [
+    ['תחילת חודש', '5 דקות', 'קבוע', 'לוודא שההפקדה החודשית לקופה/חיסכון יצאה ולבדוק שאין מנוי מיותר'],
+    ['אמצע חודש', '3 דקות', 'מעקב', 'לבדוק אם יש חריגה במשלוחים/קניות ולעדכן בלת"ם אם הופיעה הוצאה לא צפויה'],
+    ['לפני קנייה משמעותית', '2 דקות', 'בדיקה', 'לבדוק בלשונית קופת_חירום_והקצאה אם ההוצאה פוגעת בחודשי ההגנה'],
+    ['סוף חודש', '5 דקות', 'סגירה', 'לעדכן את הנתונים בחודש הרלוונטי ולבחון איפה אפשר להגדיל הכנסה בחודש הבא']
+  ];
+
+  checklist.forEach((item, idx) => {
+    const row = routineWs.addRow(item);
+    styleRow(row, {
+      fillArgb: idx % 2 === 1 ? COLORS.zebra : COLORS.white,
+      height: 27,
+      centerCols: [2, 3]
+    });
+  });
+
   fs.mkdirSync(path.dirname(targetPath), { recursive: true });
   await wb.xlsx.writeFile(targetPath);
   return targetPath;

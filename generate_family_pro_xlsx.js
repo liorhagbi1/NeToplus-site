@@ -16,11 +16,9 @@ const COLORS = {
   greenSoft: 'FFDCFCE7',
   blueSoft: 'FFDBEAFE',
   amberSoft: 'FFFEF3C7',
-  redSoft: 'FFFEE2E2',
   zebra: 'FFF8FAFC',
   border: 'FFCBD5E1',
   text: 'FF0F172A',
-  muted: 'FF475569',
   white: 'FFFFFFFF'
 };
 
@@ -93,47 +91,87 @@ function styleRow(row, { fillArgb = COLORS.white, bold = false, height = 26, cen
   });
 }
 
-async function generateWorkbook(targetPath, planTier = 'Family Pro') {
+function normalizeProfile(profile = {}, planTier = 'Family Pro') {
+  const tierMap = {
+    starter: { label: 'NeTo+ Starter', months: 3, monthlySave: 1000, baseExpense: 7000, opening: 2000 },
+    'family-pro': { label: 'NeTo+ Family Pro', months: 4, monthlySave: 1800, baseExpense: 9000, opening: 5000 },
+    'studio-plus': { label: 'NeTo+ Studio Plus', months: 6, monthlySave: 2500, baseExpense: 10000, opening: 8000 }
+  };
+  const key = String(profile.plan || planTier || 'family-pro').toLowerCase();
+  const base = tierMap[key] || tierMap['family-pro'];
+
+  const numOr = (val, fallback) => {
+    const n = Number(val);
+    return Number.isFinite(n) && n >= 0 ? n : fallback;
+  };
+
+  const baseExpense = numOr(profile.baseExpense, base.baseExpense);
+  const protectionMonths = Math.max(1, Math.min(12, Math.round(numOr(profile.protectionMonths, base.months))));
+  const currentBalance = numOr(profile.currentBalance, base.opening);
+  const monthlySaving = numOr(profile.monthlySaving, base.monthlySave);
+  const focusGoal = String(profile.focusGoal || 'השלמת קופת חירום וצבירה יציבה').trim();
+  const customerName = String(profile.customerName || 'הלקוח').trim();
+
+  // התאמת אחוזי הקצאה ברירת מחדל לפי מטרה עיקרית
+  let alloc = { liquid: 0.5, growth: 0.35, buffer: 0.15 };
+  if (focusGoal.includes('צמיחה') || focusGoal.includes('השקעה')) {
+    alloc = { liquid: 0.35, growth: 0.5, buffer: 0.15 };
+  } else if (focusGoal.includes('בלת"ם') || focusGoal.includes('פער') || focusGoal.includes('חירום')) {
+    alloc = { liquid: 0.6, growth: 0.2, buffer: 0.2 };
+  }
+
+  return {
+    planLabel: profile.planLabel || base.label,
+    customerName,
+    focusGoal,
+    baseExpense,
+    protectionMonths,
+    currentBalance,
+    monthlySaving,
+    alloc
+  };
+}
+
+async function generateWorkbook(targetPath, planTier = 'Family Pro', rawProfile = {}) {
+  const cfg = normalizeProfile(rawProfile, planTier);
   const wb = new ExcelJS.Workbook();
   wb.creator = 'NeTo+ Pro Studio';
   wb.created = new Date();
 
-  // =========================================================================
-  // 1. התחל_כאן — מפת פעולה ברורה ולא עמוסה
-  // =========================================================================
+  // 1. התחל_כאן
   const startWs = wb.addWorksheet('התחל_כאן', {
     views: [{ rightToLeft: true }]
   });
-  startWs.columns = [{ width: 10 }, { width: 26 }, { width: 70 }];
+  startWs.columns = [{ width: 10 }, { width: 28 }, { width: 70 }];
 
   addTopBanner(
     startWs,
-    `NeTo+ Pro Studio (${planTier}) - מדריך עבודה פרקטי`,
-    'תאים בצבע תכלת = נתונים שלך | תאים בצבע צהוב = בלת"ם או חריגה נקודתית | שאר התאים מחושבים אוטומטית',
+    `${cfg.planLabel} — מפת עבודה אישית עבור ${cfg.customerName}`,
+    `מטרה מרכזית: ${cfg.focusGoal} | כחול = קלט שלך | צהוב = בלת"ם או בדיקת הוצאה | ירוק = סיכום`,
     3
   );
-  styleHeaderRow(startWs.addRow(['שלב', 'איפה למלא', 'איך להפיק מזה תועלת אמיתית']), COLORS.green, 28);
+  styleHeaderRow(startWs.addRow(['שלב', 'איפה עובדים', 'מה עושים בפועל כדי להתקדם בקלות']), COLORS.green, 28);
 
   const steps = [
     [
       '1',
       'קופת_חירום_והקצאה',
-      'מלא את ההוצאות החודשיות הבסיסיות שלך (שכירות/משכנתא, אוכל, חשבונות ותחבורה), כמה חודשי הגנה חשובים לך, כמה כסף כבר יש לך בצד וכמה אתה מתכנן להפריש כל חודש. תראה מיד כמה חודשי ביטחון יש לך ומהו סכום העודף שניתן להקצות.'
+      'הנתונים שלך כבר הוזנו כהתחלה. בדוק את ההוצאות החודשיות הבסיסיות ואת חודשי ההגנה, ותראה כמה חודשי ביטחון יש לך ומה סכום העודף שאפשר לחלק.'
     ],
     [
       '2',
       'תכנון_12_חודשים',
-      'הגדר למעלה את יתרת הפתיחה והיעד החודשי שלך. בכל חודש עדכן רק את עמודת הבלת"ם/חריגה אם קרתה הוצאה לא מתוכננת. הטבלה מחשבת אוטומטית את הצבירה הנכונה, הפער מול היעד והסיכום השנתי.'
+      'עקוב אחרי הצבירה החודשית מינואר עד דצמבר. אם קרה בלת"ם או חריגה בחודש מסוים, הזן את הסכום בתא הצהוב באותה שורה — הטבלה תעדכן מיד את היתרה והפער.'
     ],
     [
       '3',
-      'מה עושים עם הכסף שנחסך',
-      'בלשונית קופת_חירום_והקצאה תוכל לכוון אחוזים בין נזילות/פיקדון/קרן כספית (שמירה על כסף זמין ובטוח), צמיחה ארוכת טווח (מדד/מניות לטווח ארוך) ויעד/בלת"מים — בלי להסתבך בטבלאות נפרדות.'
+      'בדיקה לפני הוצאה',
+      'לפני קנייה או הוצאה לא שגרתית, הזן את הסכום בתא הצהוב בלשונית קופת_חירום_והקצאה ובדוק אם נשארת כרית ביטחון מספקת.'
     ],
     [
       '4',
       'מבט_על',
-      'דף סיכום מרכזי שמציג לך בשורה אחת איפה אתה עומד, כמה חסר לקופת החירום והאם הבסיס מוכן להפניית כסף לצמיחה.'
+      'סיכום מהיר שמראה את יעד קופת החירום, היתרה הצפויה לסוף השנה והאם הבסיס מוכן להפניית כסף לצמיחה.'
     ]
   ];
 
@@ -141,16 +179,14 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     const row = startWs.addRow(s);
     styleRow(row, {
       fillArgb: idx % 2 === 1 ? COLORS.zebra : COLORS.white,
-      height: 44,
+      height: 42,
       centerCols: [1]
     });
     row.getCell(1).font = { name: 'Arial', bold: true, size: 12, color: { argb: COLORS.green } };
     row.getCell(2).font = { name: 'Arial', bold: true, size: 11, color: { argb: COLORS.navy } };
   });
 
-  // =========================================================================
-  // 2. מבט_על — תמונת מצב מרוכזת וברורה
-  // =========================================================================
+  // 2. מבט_על
   const overWs = wb.addWorksheet('מבט_על', {
     views: [{ rightToLeft: true }]
   });
@@ -159,18 +195,18 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   addTopBanner(
     overWs,
     'מבט_על - מצב קופת החירום והצבירה השנתית',
-    'מתעדכן אוטומטית בכל שינוי של קלט בלשוניות האחרות',
+    `מותאם למסלול ${cfg.planLabel} ולמטרה: ${cfg.focusGoal}`,
     3
   );
   styleHeaderRow(overWs.addRow(['מדד', 'ערך', 'מה זה אומר עבורך']), COLORS.navy, 28);
 
   const overData = [
-    ['יעד קופת חירום כולל', { formula: 'קופת_חירום_והקצאה!B8' }, 'הסכום שמכסה את חודשי ההוצאות הבסיסיות שהגדרת'],
-    ['יתרה נוכחית בקופת החירום', { formula: 'קופת_חירום_והקצאה!B6' }, 'הסכום הזמין שלך היום בקופה'],
-    ['חודשי הגנה מכוסים כרגע', { formula: 'קופת_חירום_והקצאה!B10' }, 'כמה חודשי מחיה בסיסיים מכוסים כבר עכשיו (יעד נפוץ: 3-6 חודשים)'],
-    ['סכום חסר להשלמת קופת החירום', { formula: 'קופת_חירום_והקצאה!B9' }, 'כמה נשאר לצבור כדי להשלים את קופת החירום'],
-    ['יתרה מצטברת בסוף 12 חודשים', { formula: 'תכנון_12_חודשים!E19' }, 'היתרה המצטברת הצפויה לאחר קיזוז בלת"מים והתאמות'],
-    ['פער מצטבר בסוף 12 חודשים מול היעד', { formula: 'תכנון_12_חודשים!G19' }, '0 או חיובי = עמידה ביעד | שלילי = פער מצטבר שנותר'],
+    ['יעד קופת חירום כולל', { formula: 'קופת_חירום_והקצאה!B8' }, 'הסכום המלא לכיסוי חודשי ההגנה שבחרת'],
+    ['יתרה נוכחית בקופת החירום', { formula: 'קופת_חירום_והקצאה!B6' }, 'היתרה הקיימת שלך כעת'],
+    ['חודשי הגנה מכוסים כרגע', { formula: 'קופת_חירום_והקצאה!B10' }, 'כמה חודשי מחיה בסיסיים מכוסים כבר היום'],
+    ['סכום חסר להשלמת קופת החירום', { formula: 'קופת_חירום_והקצאה!B9' }, 'כמה נותר להשלים עד ליעד קופת החירום'],
+    ['יתרה מצטברת בסוף 12 חודשים', { formula: 'תכנון_12_חודשים!E19' }, 'היתרה הצפויה אחרי קיזוז בלת"מים'],
+    ['פער מצטבר בסוף 12 חודשים מול היעד', { formula: 'תכנון_12_חודשים!G19' }, '0 או חיובי = עמידה ביעד | שלילי = פער שנותר'],
     ['מוכנות להפניית עודפים (1=כן, 0=קודם קופה)', { formula: 'IF(קופת_חירום_והקצאה!B9=0,1,0)' }, 'כאשר הסכום החסר לקופה הוא 0, קל יותר להפנות עודף לצמיחה']
   ];
 
@@ -191,9 +227,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     }
   });
 
-  // =========================================================================
-  // 3. קופת_חירום_והקצאה — קופת חירום + חלוקת כסף שנחסך
-  // =========================================================================
+  // 3. קופת_חירום_והקצאה
   const efWs = wb.addWorksheet('קופת_חירום_והקצאה', {
     views: [{ rightToLeft: true }]
   });
@@ -202,16 +236,16 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   addTopBanner(
     efWs,
     'קופת חירום והקצאת כסף שנחסך',
-    'מלא את הנתונים בתכלת למעלה ובדוק כיצד לחלק את הצבירה השנתית העודפת',
+    'עדכן נתונים בכחול למעלה | בדוק הוצאה מתוכננת בצהוב | כוון אחוזי הקצאה לעודפים',
     4
   );
   styleHeaderRow(efWs.addRow(['פרמטר לקופת החירום', 'ערך', 'הערה', 'הסבר פרקטי']), COLORS.slate, 28);
 
   const efInputs = [
-    ['הוצאות חודשיות בסיסיות', 8500, 'שכירות, מזון, חשבונות', 'בסיס החישוב לקופת החירום'],
-    ['חודשי הגנה רצויים', 3, '3 או 6 חודשים', 'כמה חודשי מחיה בסיסיים תרצה שיהיו מכוסים'],
-    ['יתרה נוכחית בקופת החירום', 5000, 'כסף קיים בצד', 'היתרה שכבר קיימת היום'],
-    ['הפקדה חודשית מתוכננת', 1500, 'הפרשה חודשית', 'כמה כסף אתה מעביר לחיסכון/קופה מדי חודש'],
+    ['הוצאות חודשיות בסיסיות', cfg.baseExpense, 'שכירות, מזון, חשבונות', 'הוצאות מחיה הכרחיות בחודש'],
+    ['חודשי הגנה רצויים', cfg.protectionMonths, 'לפי בחירתך', 'כמה חודשי מחיה בסיסיים תרצה שיהיו מכוסים'],
+    ['יתרה נוכחית בקופת החירום', cfg.currentBalance, 'כסף קיים בצד', 'היתרה שכבר קיימת היום'],
+    ['הפקדה חודשית מתוכננת', cfg.monthlySaving, 'הפרשה חודשית', 'סכום הצבירה/הפרשה החודשי המתוכנן'],
     ['יעד קופת חירום כולל', { formula: 'B4*B5' }, 'יעד מלא', 'הסכום המלא הנדרש לחודשי ההגנה שבחרת'],
     ['סכום חסר לקופת החירום', { formula: 'IF(B8>B6,B8-B6,0)' }, 'נותר להשלמה', 'כמה חסר עד ליעד קופת החירום'],
     ['חודשי הגנה קיימים כעת', { formula: 'IF(B4>0,B6/B4,0)' }, 'כיסוי נוכחי', 'כמה חודשי מחיה מכוסים כבר היום'],
@@ -242,25 +276,24 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     28
   );
 
-  // חישוב עודף שנתי מעל קופת החירום הבסיסית: MAX(0, תכנון_12_חודשים!E19 - B8)
   const allocData = [
     [
       'נזילות: פיקדון בנקאי או קרן כספית',
-      0.5,
+      cfg.alloc.liquid,
       { formula: 'IF(תכנון_12_חודשים!E19>B8,(תכנון_12_חודשים!E19-B8)*B13,0)' },
       'מתאים לכסף שצריך להיות זמין ובטוח לטווח קצר או להשלמת ביטחון'
     ],
     [
       'צמיחה: השקעה ארוכת טווח (מדד / מניות)',
-      0.35,
+      cfg.alloc.growth,
       { formula: 'IF(תכנון_12_חודשים!E19>B8,(תכנון_12_חודשים!E19-B8)*B14,0)' },
       'מתאים לכסף לטווח ארוך ולמי שמוכן לתנודות שוק'
     ],
     [
       'מטרה קרובה או כרית בלת"מים',
-      0.15,
+      cfg.alloc.buffer,
       { formula: 'IF(תכנון_12_חודשים!E19>B8,(תכנון_12_חודשים!E19-B8)*B15,0)' },
-      'שומר על מטרות קרובות (נסיעה, רכב, אירוע) בלי לפגוע ביעד המרכזי'
+      'שומר על מטרות קרובות בלי לפגוע ביעד המרכזי'
     ]
   ];
 
@@ -286,7 +319,6 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   sumRow.getCell(2).numFmt = '0%';
   sumRow.getCell(3).numFmt = '#,##0';
 
-  // בלוק בדיקת החלטה / הוצאה מתוכננת או בלת"ם (שורות 18-20)
   efWs.getRow(17).height = 10;
   styleHeaderRow(
     efWs.addRow(['בדיקה לפני הוצאה / בלת"ם', 'סכום לבדיקה', 'יתרה לאחר הוצאה', 'מה קורה לקופת החירום שלך']),
@@ -296,7 +328,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
 
   const checkRow = efWs.addRow([
     'הזן סכום הוצאה או קנייה לבדיקה',
-    1200,
+    1000,
     { formula: 'B6-B19' },
     { formula: 'IF(B6>=B19,"אפשר לבצע ללא פגיעה ביעד הבסיסי","זה ינגוס בקופה — שקול לפרוס או להמתין")' }
   ]);
@@ -315,9 +347,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
   afterCoverRow.getCell(2).numFmt = '0.0';
   afterCoverRow.getCell(3).numFmt = '#,##0';
 
-  // =========================================================================
-  // 4. תכנון_12_חודשים — טבלה חודשית ברורה, טבעית ומלאה
-  // =========================================================================
+  // 4. תכנון_12_חודשים
   const planWs = wb.addWorksheet('תכנון_12_חודשים', {
     views: [{ rightToLeft: true }]
   });
@@ -338,7 +368,6 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     7
   );
 
-  // שורה 4: כותרות הגדרות עליונות (ברורות, בלי כפילות מבלבלת)
   styleHeaderRow(
     planWs.addRow([
       'הגדרות',
@@ -353,11 +382,10 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     27
   );
 
-  // שורה 5: ערכי הגדרות (B5 = יתרת פתיחה, C5 = יעד חודשי, D5 = התאמת קצב)
   const pRow = planWs.addRow([
     'הזן כאן',
-    5000,
-    1800,
+    cfg.currentBalance,
+    cfg.monthlySaving,
     0,
     { formula: 'SUM(D8:D19)' },
     { formula: 'SUM(C8:C19)' },
@@ -375,7 +403,6 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
 
   planWs.getRow(6).height = 10;
 
-  // שורה 7: כותרות 12 החודשים
   styleHeaderRow(
     planWs.addRow([
       'חודש',
@@ -390,8 +417,6 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     28
   );
 
-  // שורות 8-19: חודשים ינואר-דצמבר
-  const sampleBuffer = [0, 0, 450, 0, 0, 250, 0, 0, 0, 300, 0, 0];
   for (let m = 0; m < 12; m++) {
     const r = 8 + m;
     const prevCum = m === 0 ? 'B5' : `E${r - 1}`;
@@ -400,7 +425,7 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     const row = planWs.addRow([
       HEBREW_MONTHS[m],
       { formula: 'C5' },
-      sampleBuffer[m],
+      0,
       { formula: `IF(B${r}>C${r},B${r}-C${r},0)` },
       { formula: `${prevCum}+D${r}` },
       { formula: `${prevTarget}+C5+D5` },
@@ -418,7 +443,6 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
     });
   }
 
-  // שורה 20: שורת סיכום תחתונה לטבלה
   const totalRow = planWs.addRow([
     'סה"כ שנה',
     { formula: 'SUM(B8:B19)' },
@@ -446,11 +470,11 @@ async function generateWorkbook(targetPath, planTier = 'Family Pro') {
 if (require.main === module) {
   const defaultOut = path.join(__dirname, 'public', 'files', 'family-pro.xlsx');
   generateWorkbook(defaultOut, 'Family Pro')
-    .then((p) => console.log('Generated practical workbook:', p))
+    .then((p) => console.log('Generated tailored workbook:', p))
     .catch((err) => {
       console.error(err);
       process.exit(1);
     });
 }
 
-module.exports = { generateWorkbook };
+module.exports = { generateWorkbook, normalizeProfile };

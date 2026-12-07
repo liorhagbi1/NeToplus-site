@@ -2201,5 +2201,501 @@
 })();
 </script>
 <!-- NeTo+ Smart Need-Based Match & Smooth Navigation End -->
+<!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync Start -->
+<script>
+(function () {
+  if (window.__netoUnifiedPortalController) return;
+  window.__netoUnifiedPortalController = true;
+
+  const PLANS = {
+    'starter': {
+      key: 'starter',
+      label: 'תזרים ביתי בסיסי (69 ₪)',
+      file: 'starter.xlsx',
+      defaultGoalName: 'קרן חיסכון ראשונית',
+      defaultTarget: 25000,
+      defaultSaved: 0,
+      defaultMonthlySaving: 1000,
+      defaultMonths: 1,
+      defaultIncome: 9500,
+      defaultFixed: 4200,
+      defaultVar: 2800,
+      defaultPlannedDeposit: 1000
+    },
+    'family-pro': {
+      key: 'family-pro',
+      label: 'ניהול משפחתי מתקדם 360° (99 ₪)',
+      file: 'family-pro.xlsx',
+      defaultGoalName: 'קרן חירום משפחתית',
+      defaultTarget: 100000,
+      defaultSaved: 0,
+      defaultMonthlySaving: 2000,
+      defaultMonths: 2,
+      defaultIncome: 22000,
+      defaultFixed: 10500,
+      defaultVar: 6200,
+      defaultPlannedDeposit: 2000
+    },
+    'studio-plus': {
+      key: 'studio-plus',
+      label: 'עצמאי / עסק קטן Pro (129 ₪)',
+      file: 'studio-plus.xlsx',
+      defaultGoalName: 'כרית עסק, מס ויעד',
+      defaultTarget: 120000,
+      defaultSaved: 0,
+      defaultMonthlySaving: 2500,
+      defaultMonths: 2,
+      defaultIncome: 18000,
+      defaultFixed: 6800,
+      defaultVar: 4500,
+      defaultPlannedDeposit: 2500
+    }
+  };
+
+  function getCustomerId() {
+    const params = new URLSearchParams(window.location.search);
+    const q = (params.get('email') || params.get('customer') || params.get('orderId') || '').trim().toLowerCase();
+    if (q) {
+      try { localStorage.setItem('neto_active_customer_id', q); } catch (e) {}
+      return q;
+    }
+    try {
+      const id = localStorage.getItem('neto_active_customer_id');
+      if (id) return id;
+      const prof = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      if (prof.email) return String(prof.email).trim().toLowerCase();
+      if (prof.orderId) return String(prof.orderId).trim().toLowerCase();
+    } catch (e) {}
+    return 'default-customer';
+  }
+
+  function resolveInitialPlan() {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get('plan') || params.get('product') || params.get('tier') || '').toLowerCase();
+    if (raw.includes('studio') || raw.includes('129')) return 'studio-plus';
+    if (raw.includes('starter') || raw.includes('basic') || raw.includes('69')) return 'starter';
+    if (raw.includes('family') || raw.includes('99')) return 'family-pro';
+    try {
+      const prof = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      if (prof.plan && PLANS[prof.plan]) return prof.plan;
+    } catch (e) {}
+    return 'family-pro';
+  }
+
+  function parseNum(val, fallback = 0) {
+    if (typeof val === 'number') return Number.isFinite(val) ? val : fallback;
+    const cleaned = String(val || '').replace(/[^\d.-]/g, '');
+    const n = parseFloat(cleaned);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function fmtILS(n) {
+    const num = Math.round(Number(n) || 0);
+    return `₪${num.toLocaleString('he-IL')}`;
+  }
+
+  function classifyExpenseRow(line) {
+    const t = line.toLowerCase();
+    if (t.includes('wolt') || t.includes('אוכל') || t.includes('רמי לוי') || t.includes('סופר') || t.includes('קנייה') || t.includes('מזון') || t.includes('מאפייה') || t.includes('פיצה')) {
+      return 'אוכל וקניות שוטפות';
+    }
+    if (t.includes('חשמל') || t.includes('דלק') || t.includes('פארם') || t.includes('ביטוח') || t.includes('ארנונה') || t.includes('מים') || t.includes('מנויים') || t.includes('סלולר')) {
+      return 'חשבונות ומנויים';
+    }
+    return 'הוצאות משתנות נוספות';
+  }
+
+  function parseExpenseLines(rawText) {
+    const lines = String(rawText || '').split(/?
+/).map((s) => s.trim()).filter(Boolean);
+    const items = [];
+    let total = 0;
+    const byCat = {
+      'אוכל וקניות שוטפות': 0,
+      'חשבונות ומנויים': 0,
+      'הוצאות משתנות נוספות': 0
+    };
+
+    for (const line of lines) {
+      const matches = line.match(/(\d+(?:[.,]\d{1,2})?)/g);
+      if (!matches || !matches.length) continue;
+      const amount = parseNum(matches[matches.length - 1], 0);
+      if (amount > 0 && amount < 10000000) {
+        const cat = classifyExpenseRow(line);
+        items.push({ line, amount, cat });
+        total += amount;
+        byCat[cat] = (byCat[cat] || 0) + amount;
+      }
+    }
+    return { items, total, byCat };
+  }
+
+  function findInputsByProximity() {
+    const allInputs = Array.from(document.querySelectorAll('input, textarea')).filter((el) => {
+      if (!el || el.type === 'hidden' || el.type === 'file') return false;
+      if (el.closest('#neto-statement-uploader, #neto-quick-match-modal')) return false;
+      return true;
+    });
+
+    const goalNameInput = allInputs.find((el) => /שם היעד|goalName|goal_name/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[0] || null;
+    const goalTargetInput = allInputs.find((el) => /יעד חיסכון|target|goalTarget/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || '')) && el !== goalNameInput) || allInputs[1] || null;
+    const goalDeltaInput = allInputs.find((el) => /הפקדה או משיכה|למשל 500|delta|txAmount/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[2] || null;
+    const planMonthlySavingInput = allInputs.find((el) => /חיסכון חודשי מהתוכנית|monthlySaving/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[3] || null;
+    const planMonthsInput = allInputs.find((el) => /חודשי שימוש|months/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[4] || null;
+    const expenseTextarea = allInputs.find((el) => el.tagName === 'TEXTAREA') || null;
+    const incomeInput = allInputs.find((el) => /הכנסה חודשית|income/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[5] || null;
+    const fixedExpInput = allInputs.find((el) => /הוצאות קבועות|fixed/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[6] || null;
+    const plannedSaveInput = allInputs.find((el) => /הפקדה \/ חיסכון מתוכנן|planned/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[7] || null;
+    const varExpInput = allInputs.find((el) => /הוצאות משתנות משוערות|variable/i.test((el.placeholder || '') + ' ' + (el.id || '') + ' ' + (el.name || ''))) || allInputs[8] || null;
+
+    return {
+      allInputs,
+      goalNameInput,
+      goalTargetInput,
+      goalDeltaInput,
+      planMonthlySavingInput,
+      planMonthsInput,
+      expenseTextarea,
+      incomeInput,
+      fixedExpInput,
+      plannedSaveInput,
+      varExpInput
+    };
+  }
+
+  const customerId = getCustomerId();
+  let activePlanKey = resolveInitialPlan();
+
+  function stateStorageKey(planKey) {
+    return `neto_v2_state::${customerId}::${planKey}`;
+  }
+
+  function defaultStateFor(planKey) {
+    const cfg = PLANS[planKey] || PLANS['family-pro'];
+    return {
+      planKey: cfg.key,
+      goalName: cfg.defaultGoalName,
+      goalTarget: cfg.defaultTarget,
+      goalSaved: cfg.defaultSaved,
+      planMonthlySaving: cfg.defaultMonthlySaving,
+      planMonths: cfg.defaultMonths,
+      manualDeposits: 0,
+      expenseText: '01/11/2026 רמי לוי קנייה שבועית 890.00
+03/11/2026 Wolt משפחתי 210.00
+06/11/2026 חברת החשמל 640.00
+10/11/2026 סופר פארם 320.00
+14/11/2026 דור אלון דלק 410.00',
+      income: cfg.defaultIncome,
+      fixedExp: cfg.defaultFixed,
+      plannedSave: cfg.defaultPlannedDeposit,
+      varExp: cfg.defaultVar,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function loadPlanState(planKey) {
+    const base = defaultStateFor(planKey);
+    try {
+      const raw = localStorage.getItem(stateStorageKey(planKey));
+      if (raw) return Object.assign({}, base, JSON.parse(raw));
+    } catch (e) {}
+    return base;
+  }
+
+  let currentState = loadPlanState(activePlanKey);
+
+  function savePlanState() {
+    currentState.planKey = activePlanKey;
+    currentState.updatedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(stateStorageKey(activePlanKey), JSON.stringify(currentState));
+      const prevProf = JSON.parse(localStorage.getItem('neto_selected_profile') || '{}');
+      const allByPlan = Object.assign({}, prevProf.portalPlans || {}, { [activePlanKey]: currentState });
+      localStorage.setItem('neto_selected_profile', JSON.stringify(Object.assign({}, prevProf, {
+        plan: activePlanKey,
+        customerId,
+        portalPlans: allByPlan
+      })));
+    } catch (e) {}
+
+    if (window.fetch) {
+      fetch('/api/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: customerId.includes('@') ? customerId : '',
+          orderId: !customerId.includes('@') ? customerId : '',
+          plan: activePlanKey,
+          portalPlanKey: activePlanKey,
+          portalState: currentState
+        })
+      }).catch(() => {});
+    }
+  }
+
+  function syncValuesFromInputs() {
+    const refs = findInputsByProximity();
+    if (refs.goalNameInput) currentState.goalName = refs.goalNameInput.value;
+    if (refs.goalTargetInput) currentState.goalTarget = Math.max(0, parseNum(refs.goalTargetInput.value, currentState.goalTarget));
+    if (refs.planMonthlySavingInput) currentState.planMonthlySaving = Math.max(0, parseNum(refs.planMonthlySavingInput.value, currentState.planMonthlySaving));
+    if (refs.planMonthsInput) currentState.planMonths = Math.max(1, Math.round(parseNum(refs.planMonthsInput.value, currentState.planMonths)));
+    if (refs.expenseTextarea) currentState.expenseText = refs.expenseTextarea.value;
+    if (refs.incomeInput) currentState.income = Math.max(0, parseNum(refs.incomeInput.value, currentState.income));
+    if (refs.fixedExpInput) currentState.fixedExp = Math.max(0, parseNum(refs.fixedExpInput.value, currentState.fixedExp));
+    if (refs.plannedSaveInput) currentState.plannedSave = Math.max(0, parseNum(refs.plannedSaveInput.value, currentState.plannedSave));
+    if (refs.varExpInput) currentState.varExp = Math.max(0, parseNum(refs.varExpInput.value, currentState.varExp));
+  }
+
+  function applyStateToInputs() {
+    const refs = findInputsByProximity();
+    if (refs.goalNameInput && refs.goalNameInput.value !== String(currentState.goalName || '')) {
+      refs.goalNameInput.value = currentState.goalName || '';
+    }
+    if (refs.goalTargetInput && parseNum(refs.goalTargetInput.value, -1) !== currentState.goalTarget) {
+      refs.goalTargetInput.value = String(currentState.goalTarget ?? '');
+    }
+    if (refs.planMonthlySavingInput && parseNum(refs.planMonthlySavingInput.value, -1) !== currentState.planMonthlySaving) {
+      refs.planMonthlySavingInput.value = String(currentState.planMonthlySaving ?? '');
+    }
+    if (refs.planMonthsInput && parseNum(refs.planMonthsInput.value, -1) !== currentState.planMonths) {
+      refs.planMonthsInput.value = String(currentState.planMonths ?? '');
+    }
+    if (refs.expenseTextarea && refs.expenseTextarea.value !== String(currentState.expenseText || '')) {
+      refs.expenseTextarea.value = currentState.expenseText || '';
+    }
+    if (refs.incomeInput && parseNum(refs.incomeInput.value, -1) !== currentState.income) {
+      refs.incomeInput.value = String(currentState.income ?? '');
+    }
+    if (refs.fixedExpInput && parseNum(refs.fixedExpInput.value, -1) !== currentState.fixedExp) {
+      refs.fixedExpInput.value = String(currentState.fixedExp ?? '');
+    }
+    if (refs.plannedSaveInput && parseNum(refs.plannedSaveInput.value, -1) !== currentState.plannedSave) {
+      refs.plannedSaveInput.value = String(currentState.plannedSave ?? '');
+    }
+    if (refs.varExpInput && parseNum(refs.varExpInput.value, -1) !== currentState.varExp) {
+      refs.varExpInput.value = String(currentState.varExp ?? '');
+    }
+  }
+
+  function renderLiveReadouts() {
+    const cfg = PLANS[activePlanKey] || PLANS['family-pro'];
+    const planAccumulated = (currentState.planMonthlySaving || 0) * (currentState.planMonths || 0);
+    const totalInGoal = Math.max(0, (currentState.goalSaved || 0) + (currentState.manualDeposits || 0));
+    const remainingToGoal = Math.max(0, (currentState.goalTarget || 0) - totalInGoal);
+    const pctDone = currentState.goalTarget > 0 ? Math.min(100, Math.round((totalInGoal / currentState.goalTarget) * 100)) : 0;
+
+    const expParsed = parseExpenseLines(currentState.expenseText);
+    const totalOutflow = (currentState.fixedExp || 0) + (currentState.plannedSave || 0) + (currentState.varExp || 0);
+    const freeCashflow = (currentState.income || 0) - totalOutflow;
+    const freePct = currentState.income > 0 ? Math.round((freeCashflow / currentState.income) * 100) : 0;
+
+    let bar = document.getElementById('neto-live-sync-strip');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'neto-live-sync-strip';
+      bar.style.cssText = 'position:sticky;bottom:10px;z-index:40;max-width:1160px;margin:16px auto 0;padding:10px 14px;border-radius:12px;background:#0c1420;border:1px solid rgba(250,204,21,0.35);color:#f8fafc;font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(0,0,0,0.45);';
+      document.body.appendChild(bar);
+    }
+
+    bar.innerHTML = `
+      <div>
+        <strong style="color:#facc15;">מסלול פעיל:</strong> ${cfg.label}
+        · <strong style="color:#4ade80;">נחסך בקופה:</strong> ${fmtILS(totalInGoal)} (${pctDone}%) · <strong>נותר ליעד:</strong> ${fmtILS(remainingToGoal)}
+      </div>
+      <div>
+        <strong>צבירה מהתוכנית:</strong> ${fmtILS(planAccumulated)}
+        · <strong>תזרים פנוי:</strong> <span style="color:${freeCashflow >= 0 ? '#4ade80' : '#f87171'};font-weight:800;">${fmtILS(freeCashflow)} (${freePct}%)</span>
+        · <strong>הוצאות מנותחות:</strong> ${fmtILS(expParsed.total)}
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;">נשמר אוטומטית ללקוח ולמוצר</div>
+    `;
+
+    const allEls = Array.from(document.querySelectorAll('div, span, p, strong, b'));
+    allEls.forEach((el) => {
+      if (el.children.length > 0) return;
+      const txt = (el.textContent || '').trim();
+      if (/^\d+%\s*(הושג|פנוי)$/.test(txt)) {
+        el.textContent = txt.includes('הושג') ? `${pctDone}% הושג` : `${freePct}% פנוי`;
+      }
+    });
+  }
+
+  function exportGoalAndPlanCsv() {
+    const cfg = PLANS[activePlanKey] || PLANS['family-pro'];
+    const expParsed = parseExpenseLines(currentState.expenseText);
+    const totalInGoal = Math.max(0, (currentState.goalSaved || 0) + (currentState.manualDeposits || 0));
+    const totalOutflow = (currentState.fixedExp || 0) + (currentState.plannedSave || 0) + (currentState.varExp || 0);
+    const freeCashflow = (currentState.income || 0) - totalOutflow;
+
+    const rows = [
+      ['מסלול', cfg.label],
+      ['שם היעד', currentState.goalName || ''],
+      ['יעד חיסכון (₪)', currentState.goalTarget || 0],
+      ['נחסך בקופה (₪)', totalInGoal],
+      ['חיסכון חודשי מהתוכנית (₪)', currentState.planMonthlySaving || 0],
+      ['חודשי שימוש בתוכנית', currentState.planMonths || 0],
+      ['הכנסה חודשית נטו (₪)', currentState.income || 0],
+      ['הוצאות קבועות (₪)', currentState.fixedExp || 0],
+      ['הוצאות משתנות משוערות (₪)', currentState.varExp || 0],
+      ['הפקדה / חיסכון מתוכנן (₪)', currentState.plannedSave || 0],
+      ['תזרים פנוי (₪)', freeCashflow],
+      ['סה"כ הוצאות מנותחות (₪)', expParsed.total]
+    ];
+
+    const csv = '﻿' + rows.map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('
+');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `NeToPlus-${activePlanKey}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function switchPlan(newKey) {
+    if (!PLANS[newKey]) return;
+    syncValuesFromInputs();
+    savePlanState();
+    activePlanKey = newKey;
+    currentState = loadPlanState(activePlanKey);
+    applyStateToInputs();
+    renderLiveReadouts();
+    savePlanState();
+  }
+
+  function handleActionClick(ev) {
+    const target = ev.target.closest('button, a');
+    if (!target) return;
+    const label = (target.innerText || target.textContent || '').trim();
+
+    if (label.includes('תזרים ביתי בסיסי') || label.includes('69 ₪')) {
+      ev.preventDefault();
+      switchPlan('starter');
+      return;
+    }
+    if (label.includes('ניהול משפחתי מתקדם') || label.includes('99 ₪')) {
+      ev.preventDefault();
+      switchPlan('family-pro');
+      return;
+    }
+    if (label.includes('עצמאי / עסק קטן') || label.includes('129 ₪')) {
+      ev.preventDefault();
+      switchPlan('studio-plus');
+      return;
+    }
+
+    const refs = findInputsByProximity();
+
+    if (/\+250|250\+/i.test(label)) {
+      ev.preventDefault();
+      currentState.manualDeposits = (currentState.manualDeposits || 0) + 250;
+      if (refs.goalDeltaInput) refs.goalDeltaInput.value = '250';
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (/\+500|500\+/i.test(label)) {
+      ev.preventDefault();
+      currentState.manualDeposits = (currentState.manualDeposits || 0) + 500;
+      if (refs.goalDeltaInput) refs.goalDeltaInput.value = '500';
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (/1,000\+|1000\+/i.test(label)) {
+      ev.preventDefault();
+      currentState.manualDeposits = (currentState.manualDeposits || 0) + 1000;
+      if (refs.goalDeltaInput) refs.goalDeltaInput.value = '1000';
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('איפוס')) {
+      ev.preventDefault();
+      currentState.manualDeposits = 0;
+      currentState.goalSaved = 0;
+      if (refs.goalDeltaInput) refs.goalDeltaInput.value = '';
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('עדכן קופה')) {
+      ev.preventDefault();
+      syncValuesFromInputs();
+      const delta = parseNum(refs.goalDeltaInput ? refs.goalDeltaInput.value : 0, 0);
+      currentState.manualDeposits = (currentState.manualDeposits || 0) + delta;
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('העבר חיסכון חודשי לקופה')) {
+      ev.preventDefault();
+      syncValuesFromInputs();
+      const transfer = Math.max(0, currentState.plannedSave || currentState.planMonthlySaving || 0);
+      currentState.manualDeposits = (currentState.manualDeposits || 0) + transfer;
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('נתח הוצאות')) {
+      ev.preventDefault();
+      syncValuesFromInputs();
+      const parsed = parseExpenseLines(currentState.expenseText);
+      if (refs.varExpInput && parsed.total > 0) {
+        currentState.varExp = Math.round(parsed.total);
+        refs.varExpInput.value = String(currentState.varExp);
+      }
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('טען דוגמה')) {
+      ev.preventDefault();
+      const sample = '01/11/2026 רמי לוי קנייה שבועית 890.00
+03/11/2026 Wolt משפחתי 210.00
+06/11/2026 חברת החשמל 640.00
+10/11/2026 סופר פארם 320.00
+14/11/2026 דור אלון דלק 410.00';
+      currentState.expenseText = sample;
+      if (refs.expenseTextarea) refs.expenseTextarea.value = sample;
+      savePlanState();
+      renderLiveReadouts();
+      return;
+    }
+    if (label.includes('הורד קובץ החבילה שלך') || label.includes('ייצוא ניתוח פירוט')) {
+      ev.preventDefault();
+      syncValuesFromInputs();
+      savePlanState();
+      exportGoalAndPlanCsv();
+      return;
+    }
+  }
+
+  document.addEventListener('click', handleActionClick, true);
+  document.addEventListener('input', () => {
+    syncValuesFromInputs();
+    savePlanState();
+    renderLiveReadouts();
+  }, true);
+  document.addEventListener('change', () => {
+    syncValuesFromInputs();
+    savePlanState();
+    renderLiveReadouts();
+  }, true);
+
+  window.addEventListener('DOMContentLoaded', () => {
+    applyStateToInputs();
+    renderLiveReadouts();
+  });
+  setTimeout(() => {
+    applyStateToInputs();
+    renderLiveReadouts();
+  }, 200);
+})();
+</script>
+<!-- NeTo+ Unified Portal Buttons, Calculations & Live Sync End -->
 </body>
 </html>
